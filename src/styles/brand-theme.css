@@ -1,0 +1,29 @@
+/* Cuaderno tokens: generated from design/tokens.json by scripts/brand/build-tokens.mjs. Do not edit by hand. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-grid: var(--grid);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-correct: var(--correct);
+  --color-correct-soft: var(--correct-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --color-focus: var(--focus);
+  --font-serif: Newsreader, Georgia, 'Times New Roman', serif;
+  --font-ui: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-math: KaTeX_Main, 'Times New Roman', serif;
+  --radius-sheet: 6px;
+  --radius-control: 8px;
+  --radius-button: 10px;
+  --radius-card: 14px;
+  --radius-full: 999px;
+  --shadow-none: none;
+  --shadow-lift: 0 1px 2px rgb(26 36 33 / 0.06), 0 4px 16px rgb(26 36 33 / 0.06);
+  --ease-cuaderno: var(--motion-ease);
+}

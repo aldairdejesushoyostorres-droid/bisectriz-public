@@ -1,0 +1,345 @@
+// Chapter 12: Quadratic and Polynomial Functions (Advanced Math)
+// Original questions from Aldair Hoyos Torres's own material (2026),
+// adapted for this app. See scripts/sat-bank/README.md.
+
+export default [
+  {
+    "id": "ch12-01",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle g(x) = x^2 + 38$\nWhat is the minimum value of the given function?",
+    "options": [
+      "$0$",
+      "$38$",
+      "$76$",
+      "$1{,}444$"
+    ],
+    "correctAnswer": "$38$",
+    "hint": "$x^2$ is never negative. What is its smallest possible value?",
+    "explanation": "$x^2 \\ge 0$, so the smallest value is $0 + 38 = 38$, at $x = 0$.\nWhy the other choices are wrong: A is where the minimum occurs, not its value.",
+    "origin": "book"
+  },
+  {
+    "id": "ch12-02",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "A ball is thrown from a rooftop. The following equation represents this situation, where $h$ is the height of the ball above the ground, in meters, $t$ seconds after it is thrown.\n$h = -4.9t^2 + 11t + 14$\nWhich number represents the height, in meters, from which the ball was thrown?",
+    "options": [
+      "$0$",
+      "$4.9$",
+      "$11$",
+      "$14$"
+    ],
+    "correctAnswer": "$14$",
+    "hint": "The ball is thrown at $t = 0$. What is $h$ then?",
+    "explanation": "At $t = 0$, $h = 14$.\nWhy the other choices are wrong: C is the initial upward speed.",
+    "origin": "book"
+  },
+  {
+    "id": "ch12-03",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "$\\displaystyle f(x) = 6x^2 - 45x + 80$\nThe given equation defines the function $f$. For what value of $x$ does $f(x)$ reach its minimum?",
+    "correctAnswer": "3.75",
+    "hint": "The minimum of $ax^2 + bx + c$ (with $a > 0$) is at $x = -\\dfrac{b}{2a}$.",
+    "explanation": "$x = -\\tfrac{b}{2a} = \\tfrac{45}{12} = 3.75$. Enter 15/4 or 3.75.",
+    "origin": "book"
+  },
+  {
+    "id": "ch12-04",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "$\\displaystyle y = x^2 - 18x + 50$\nAt what value of $x$ is $y$ smallest?",
+    "correctAnswer": "9",
+    "hint": "Use $x = -\\dfrac{b}{2a}$.",
+    "explanation": "$x = \\tfrac{18}{2} = 9$.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-05",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle f(x) = (x - 8)(x + 15)$\nAt which value of $x$ does $f$ take its least value?",
+    "options": [
+      "$-120$",
+      "$-15$",
+      "$-\\dfrac{23}{2}$",
+      "$-\\dfrac{7}{2}$"
+    ],
+    "correctAnswer": "$-\\dfrac{7}{2}$",
+    "hint": "A parabola's vertex is halfway between its two zeros.",
+    "explanation": "The vertex is halfway between the zeros 8 and $-15$: $\\tfrac{8 + (-15)}{2} = -\\tfrac72$.\nWhy the other choices are wrong: C averages with the wrong sign; A is $f(0)$.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-06",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "A toy car rolls along a curved track. Its height above the floor, in inches, $x$ seconds after it starts is given by the following function for $0 \\le x \\le 10$.\n$f(x) = \\dfrac{1}{4}(x - 5)^2 + 6$\nWhat does the vertex of the graph of $y = f(x)$ represent?",
+    "options": [
+      "The toy car's minimum height was 6 inches above the floor.",
+      "The toy car's minimum height was 5 inches above the floor.",
+      "The toy car's height was 6 inches above the floor when it started moving.",
+      "The toy car's height was 5 inches above the floor when it started moving."
+    ],
+    "correctAnswer": "The toy car's minimum height was 6 inches above the floor.",
+    "hint": "The vertex is $(5, 6)$. Which coordinate is a time and which is a height? Does the parabola open up or down?",
+    "explanation": "The vertex is $(5, 6)$; since $a > 0$ it is a minimum, and its $y$-value 6 is the height.\nWhy the other choices are wrong: B uses the $x$-coordinate, which is a time.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-07",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "$\\displaystyle f(x) = (x - 4)(x + 11)$\nFind the value of $x$ at which $f(x)$ is as small as possible.",
+    "correctAnswer": "-3.5",
+    "hint": "Average the two zeros, 4 and $-11$.",
+    "explanation": "Average of the zeros: $\\tfrac{4 + (-11)}{2} = -\\tfrac72$. Enter -7/2 or -3.5.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-08",
+    "chapter": 12,
+    "skill": "Vertex, minimum, and maximum",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "The graph of the quadratic function $y = f(x)$ is shown. What is the vertex of the graph?",
+    "image": "/question-images/sat/ch12-08.svg",
+    "options": [
+      "$(0, -4)$",
+      "$(0, 4)$",
+      "$(-2, 0)$",
+      "$(2, 0)$"
+    ],
+    "correctAnswer": "$(0, 4)$",
+    "hint": "The vertex is the highest point of this parabola.",
+    "explanation": "The highest point of the parabola is $(0, 4)$.\nWhy the other choices are wrong: C and D are $x$-intercepts.",
+    "origin": "book"
+  },
+  {
+    "id": "ch12-09",
+    "chapter": 12,
+    "skill": "Zeros and factors",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "The graph of $y = f(x)$ is shown, where $f$ is defined below and $a$, $b$, $c$, and $d$ are constants. For how many values of $x$ does $f(x) = 0$?\n$f(x) = ax^3 + bx^2 + cx + d$",
+    "image": "/question-images/sat/ch12-09.svg",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "correctAnswer": "Two",
+    "hint": "Count the distinct points where the graph meets the $x$-axis. Touching the axis counts.",
+    "explanation": "The graph meets the $x$-axis at $x = -3$ (crossing) and $x = 2$ (touching). Touching counts as a zero.\nWhy the other choices are wrong: C assumes every cubic has three zeros.",
+    "origin": "book"
+  },
+  {
+    "id": "ch12-10",
+    "chapter": 12,
+    "skill": "Zeros and factors",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "The function $g$ is defined by the following equation, where $t$ is a constant.\n$g(x) = (x + 9)(t - x)$\nIn the $xy$-plane, the graph of $y = g(x)$ passes through the point $(15, 0)$. What is the value of $g(0)$?",
+    "correctAnswer": "135",
+    "hint": "Substitute $x = 15$ and $g(15) = 0$ to find $t$.",
+    "explanation": "$g(15) = 24(t - 15) = 0$, so $t = 15$. Then $g(0) = 9 \\cdot 15 = 135$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch12-11",
+    "chapter": 12,
+    "skill": "Zeros and factors",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Hard",
+    "type": "multiple-choice",
+    "question": "The graph of the following equation crosses the $x$-axis at $x = 5$ and $x = -2$, where $a$, $b$, and $c$ are constants.\n$y = ax^2 + bx + c$\nIf $a$ is an integer and $a > 1$, which value could $a + b$ have?",
+    "options": [
+      "$-4$",
+      "$-2$",
+      "$3$",
+      "$6$"
+    ],
+    "correctAnswer": "$-4$",
+    "hint": "Write $y = a(x - 5)(x + 2)$, expand, and express $a + b$ in terms of $a$.",
+    "explanation": "$f(x) = a(x - 5)(x + 2) = a(x^2 - 3x - 10)$, so $b = -3a$ and $a + b = -2a$. With $a = 2$: $-4$.\nWhy the other choices are wrong: B would need $a = 1$.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-12",
+    "chapter": 12,
+    "skill": "Zeros and factors",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Hard",
+    "type": "free-response",
+    "question": "The function $g$ is defined by the following equation.\n$g(x) = x(x - 3)(x + 5)^2$\nFor a constant $w$, $g(9 - w) = 0$. What is the sum of all possible values of $w$?",
+    "correctAnswer": "29",
+    "hint": "$9 - w$ must equal one of the zeros of $g$.",
+    "explanation": "$9 - w$ must be a zero of $g$: $0$, $3$, or $-5$. So $w = 9$, $6$, or $14$, with sum 29.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-13",
+    "chapter": 12,
+    "skill": "Zeros and factors",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "What is an $x$-coordinate of an $x$-intercept of the graph of the following equation in the $xy$-plane?\n$y = 2(x - 11)(x + 6)(x + 3)$",
+    "correctAnswer": "11",
+    "acceptedAnswers": [
+      "-6",
+      "-3"
+    ],
+    "hint": "Set any factor equal to 0.",
+    "explanation": "Each factor gives a zero: $11$, $-6$, $-3$. Any one earns credit.",
+    "origin": "book"
+  },
+  {
+    "id": "ch12-14",
+    "chapter": 12,
+    "skill": "Coefficients from graphs and points",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Hard",
+    "type": "multiple-choice",
+    "question": "A parabola in the $xy$-plane has its vertex at $(6, -10)$ and crosses the $x$-axis twice. Its equation can be written in the following form, for constants $a$, $b$, and $c$.\n$y = ax^2 + bx + c$\nWhich of the following could equal $a + b + c$?",
+    "options": [
+      "$-19$",
+      "$-15$",
+      "$-10$",
+      "$-8$"
+    ],
+    "correctAnswer": "$-8$",
+    "hint": "$a + b + c$ is the $y$-value at $x = 1$. Does the parabola open up or down?",
+    "explanation": "The vertex is below the axis and the parabola crosses it, so it opens up: $a > 0$. Now $a + b + c = f(1) = a(1 - 6)^2 - 10 = 25a - 10 > -10$.\nWhy the other choices are wrong: C would need $a = 0$.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-15",
+    "chapter": 12,
+    "skill": "Coefficients from graphs and points",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "The graph shows the parabola with the following equation, where $b$ and $c$ are constants. Find the product $bc$.\n$y = 2x^2 + bx + c$",
+    "image": "/question-images/sat/ch12-15.svg",
+    "correctAnswer": "-48",
+    "hint": "Read the zeros from the graph and write $y = 2(x - r)(x - s)$.",
+    "explanation": "Zeros 1 and 3 give $y = 2(x - 1)(x - 3) = 2x^2 - 8x + 6$. So $bc = (-8)(6) = -48$. Check: the $y$-intercept is 6.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-16",
+    "chapter": 12,
+    "skill": "Modeling with quadratics and polynomials",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "Each side of square $P$ is $x$ inches long. The perimeter of square $Q$ is 96 inches more than the perimeter of square $P$. If $f(x)$ is the area of square $Q$, in square inches, which equation defines $f$?",
+    "options": [
+      "$f(x) = (x + 24)^2$",
+      "$f(x) = (x + 96)^2$",
+      "$f(x) = (96x + 24)^2$",
+      "$f(x) = (96x + 96)^2$"
+    ],
+    "correctAnswer": "$f(x) = (x + 24)^2$",
+    "hint": "The extra 96 inches of perimeter is shared by 4 sides.",
+    "explanation": "96 more inches of perimeter spread over 4 sides adds 24 to each side.\nWhy the other choices are wrong: B adds the whole 96 to one side.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-17",
+    "chapter": 12,
+    "skill": "Modeling with quadratics and polynomials",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "A box shaped like a rectangular prism is 5 inches tall. Its base is $x$ inches long and is 4 inches narrower than it is long. Which function gives the box's volume $V$, in cubic inches, in terms of $x$?",
+    "options": [
+      "$V(x) = x(x + 5)(x + 4)$",
+      "$V(x) = x(x + 5)(x - 4)$",
+      "$V(x) = 5x(x + 4)$",
+      "$V(x) = 5x(x - 4)$"
+    ],
+    "correctAnswer": "$V(x) = 5x(x - 4)$",
+    "hint": "The width is 4 less than the length. Volume is length times width times height.",
+    "explanation": "Width $= x - 4$, so $V = 5 \\cdot x \\cdot (x - 4)$.\nWhy the other choices are wrong: C adds 4 to the length instead of subtracting it for the width.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-18",
+    "chapter": 12,
+    "skill": "Modeling with quadratics and polynomials",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle h(t) = -16t^2 + b$\nA stone is dropped from the top of a cliff. Its height above the water, in feet, $t$ seconds later is modeled by the function above, where $b$ is a constant. The model gives a height of 1,936 feet at the moment the stone is dropped. About how many seconds does the stone take to reach the water?",
+    "options": [
+      "$5.5$",
+      "$11$",
+      "$44$",
+      "$121$"
+    ],
+    "correctAnswer": "$11$",
+    "hint": "At $t = 0$ the height is $b$. Then set $h(t) = 0$.",
+    "explanation": "At $t = 0$, $h = b$, so $b = 1{,}936$. The stone reaches the water when $h(t) = 0$: $16t^2 = 1{,}936$, so $t^2 = 121$ and $t = 11$ seconds.\nWhy the other choices are wrong: D is $t^2$; C is $\\sqrt{1{,}936}$; A halves the answer.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch12-19",
+    "chapter": 12,
+    "skill": "Modeling with quadratics and polynomials",
+    "satSkill": "nonlinear-functions",
+    "category": "Advanced Math",
+    "difficulty": "Hard",
+    "type": "free-response",
+    "question": "A small underwater drone dives and then returns to the surface. A quadratic function $g$ models its depth below the surface, in meters, $t$ minutes after it goes under. The drone is deepest, 90 meters down, after 5 minutes, and it is back at the surface after 10 minutes. According to the model, how deep, to the nearest meter, is the drone after 8 minutes?",
+    "correctAnswer": "58",
+    "hint": "Use vertex form $g(t) = -k(t - 5)^2 + 90$, and use $g(10) = 0$ to find $k$.",
+    "explanation": "The vertex is $(5, 90)$, so $g(t) = -k(t - 5)^2 + 90$. Since $g(10) = 0$: $-25k + 90 = 0$, so $k = 3.6$. Then $g(8) = -3.6(3)^2 + 90 = 90 - 32.4 = 57.6$, about 58 meters.",
+    "origin": "rewritten"
+  }
+];

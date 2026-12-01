@@ -1,0 +1,64 @@
+{
+  "name": "sat-fixed",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:ci": "vite build --mode production",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "tokens": "node scripts/brand/build-tokens.mjs",
+    "tokens:check": "node scripts/brand/build-tokens.mjs --check",
+    "check:originality": "node scripts/sat-bank/verify-originality-manifest.mjs",
+    "check:public": "node scripts/release/check-public.mjs",
+    "sat:coverage": "node scripts/sat-bank/coverage.mjs",
+    "olimpiada:coverage": "node scripts/olimpiada/coverage.mjs"
+  },
+  "dependencies": {
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/newsreader": "5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@sentry/react": "^11.8.0",
+    "@supabase/supabase-js": "^2.95.3",
+    "@vercel/analytics": "1.5.0",
+    "katex": "^0.19.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.6.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "@vitest/coverage-v8": "^5.0.5",
+    "axe-core": "^4.14.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "jsdom": "^26.1.0",
+    "playwright": "^1.58.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.8.3",
+    "vite": "^7.2.4",
+    "vite-plugin-pwa": "^1.2.0",
+    "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "14.0.6"
+    }
+  }
+}

@@ -1,0 +1,345 @@
+// Chapter 20: Area, Perimeter, Volume, and Scale Factors (Geometry & Trigonometry)
+// Original questions from Aldair Hoyos Torres's own material (2026),
+// adapted for this app. See scripts/sat-bank/README.md.
+
+export default [
+  {
+    "id": "ch20-01",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "A square has a side length of 13 centimeters. What is the perimeter, in centimeters, of the square?",
+    "correctAnswer": "52",
+    "hint": "A square has 4 equal sides.",
+    "explanation": "$4 \\times 13 = 52$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-02",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "A rectangle has a length of 14 centimeters and a width of 9 centimeters. What is the area, in square centimeters, of the rectangle?",
+    "correctAnswer": "126",
+    "hint": "Area of a rectangle is length times width.",
+    "explanation": "$14 \\times 9 = 126$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-03",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "Square P has a side length of 9 centimeters. The perimeter of square Q is 3 times the perimeter of square P. What is the length, in centimeters, of one side of square Q?",
+    "options": [
+      "$3$",
+      "$12$",
+      "$18$",
+      "$27$"
+    ],
+    "correctAnswer": "$27$",
+    "hint": "If the perimeter triples, what happens to each side?",
+    "explanation": "Tripling the perimeter triples each side: $3 \\times 9 = 27$.\nWhy the other choices are wrong: B adds 3.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-04",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "What is the area of the right triangle shown?",
+    "image": "/question-images/sat/ch20-04.svg",
+    "correctAnswer": "60",
+    "hint": "Use the Pythagorean theorem to find the missing leg, then area $= \\tfrac{1}{2} \\times \\text{leg} \\times \\text{leg}$.",
+    "explanation": "Missing leg: $\\sqrt{17^2 - 8^2} = \\sqrt{225} = 15$. Area $= \\tfrac12(8)(15) = 60$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-05",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "Rectangle R has an area of 96 square inches. If a rectangle with an area of 35 square inches is removed from rectangle R, what is the area, in square inches, of the resulting figure?",
+    "options": [
+      "$131$",
+      "$96$",
+      "$70$",
+      "$61$"
+    ],
+    "correctAnswer": "$61$",
+    "hint": "Removing a piece subtracts its area.",
+    "explanation": "$96 - 35 = 61$.\nWhy the other choices are wrong: A adds the areas.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-06",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "A round coaster has a radius of 3.4 inches. Its area can be written as $b\\pi$ square inches. Find $b$.",
+    "correctAnswer": "11.56",
+    "hint": "Area of a circle is $\\pi r^2$, so $b = r^2$.",
+    "explanation": "$A = \\pi r^2 = 3.4^2\\pi = 11.56\\pi$.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch20-07",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "A triangle has a perimeter of 23 centimeters, and two of its sides are 5 centimeters and 9 centimeters long. How long, in centimeters, is the third side?",
+    "options": [
+      "$4$",
+      "$9$",
+      "$14$",
+      "$37$"
+    ],
+    "correctAnswer": "$9$",
+    "hint": "Perimeter is the sum of all three sides.",
+    "explanation": "$23 - 5 - 9 = 9$.\nWhy the other choices are wrong: C is the sum of the two given sides.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch20-08",
+    "chapter": 20,
+    "skill": "Perimeter and area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "A rectangle has a length of 12 meters and a width of 7.5 meters. What is the perimeter, in meters, of the rectangle?",
+    "options": [
+      "$19.5$",
+      "$39$",
+      "$90$",
+      "$180$"
+    ],
+    "correctAnswer": "$39$",
+    "hint": "Perimeter of a rectangle: $2(\\text{length} + \\text{width})$.",
+    "explanation": "$2(12 + 7.5) = 39$.\nWhy the other choices are wrong: A adds only one length and one width; C is the area.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-09",
+    "chapter": 20,
+    "skill": "Volume and surface area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Hard",
+    "type": "multiple-choice",
+    "question": "A hollow wooden cube with 20-inch edges holds a ball of radius 10 inches that fits exactly inside it, touching the middle of every face. To the nearest cubic inch, how much of the space inside the cube is not filled by the ball?",
+    "options": [
+      "$3{,}811$",
+      "$4{,}189$",
+      "$7{,}581$",
+      "$8{,}000$"
+    ],
+    "correctAnswer": "$3{,}811$",
+    "hint": "Subtract the volume of the ball, $\\tfrac{4}{3}\\pi r^3$, from the volume of the cube.",
+    "explanation": "Cube: $20^3 = 8{,}000$ cubic inches. Ball: $\\tfrac{4}{3}\\pi(10)^3 = \\tfrac{4{,}000}{3}\\pi \\approx 4{,}188.8$ cubic inches. Empty space: $8{,}000 - 4{,}188.8 \\approx 3{,}811$ cubic inches.\nWhy the other choices are wrong: B is the ball's volume; C uses $r^2$ instead of $r^3$; D is the cube's volume.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch20-10",
+    "chapter": 20,
+    "skill": "Volume and surface area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "A cube has an edge length of 23 inches. What is the volume, in cubic inches, of the cube?",
+    "options": [
+      "$92$",
+      "$529$",
+      "$3{,}174$",
+      "$12{,}167$"
+    ],
+    "correctAnswer": "$12{,}167$",
+    "hint": "Volume of a cube is the edge length cubed.",
+    "explanation": "$23^3 = 12{,}167$.\nWhy the other choices are wrong: B is the area of one face; C is the surface area.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-11",
+    "chapter": 20,
+    "skill": "Volume and surface area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Hard",
+    "type": "multiple-choice",
+    "question": "A cube has an edge length of 4 centimeters. A right rectangular prism has dimensions 2 centimeters by 4 centimeters by 8 centimeters. Which statement correctly compares the two solids?",
+    "options": [
+      "They have the same volume and the same surface area.",
+      "They have the same volume, and the surface area of the prism is 16 square centimeters greater.",
+      "The volume of the prism is greater, and they have the same surface area.",
+      "They have the same volume, and the surface area of the cube is 16 square centimeters greater."
+    ],
+    "correctAnswer": "They have the same volume, and the surface area of the prism is 16 square centimeters greater.",
+    "hint": "Compute both volumes and both surface areas. A prism has 3 pairs of matching faces.",
+    "explanation": "Volumes: $64$ and $64$. Surface areas: cube $6(16) = 96$; prism $2(8 + 16 + 32) = 112$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-12",
+    "chapter": 20,
+    "skill": "Volume and surface area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "A right circular cylinder has a radius of 4 inches and a height of 9 inches. What is the volume, in cubic inches, of the cylinder?",
+    "options": [
+      "$36\\pi$",
+      "$72\\pi$",
+      "$144\\pi$",
+      "$288\\pi$"
+    ],
+    "correctAnswer": "$144\\pi$",
+    "hint": "Cylinder volume: $\\pi r^2 h$.",
+    "explanation": "$V = \\pi r^2 h = 16 \\cdot 9\\,\\pi = 144\\pi$.\nWhy the other choices are wrong: B uses $2r$ instead of $r^2$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-13",
+    "chapter": 20,
+    "skill": "Volume and surface area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "A storage bin is shaped like a cube with edges 15 inches long, but it has no lid. What is the total outside surface area, in square inches, of the bin?",
+    "correctAnswer": "1125",
+    "hint": "A cube has 6 square faces. Without a lid, how many are left?",
+    "explanation": "Five square faces remain: $5 \\times 15^2 = 5 \\times 225 = 1{,}125$ square inches. Enter 1125.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch20-14",
+    "chapter": 20,
+    "skill": "Volume and surface area",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "A right circular cylinder has a volume of $72\\pi$ cubic centimeters and a radius of 3 centimeters. What is the height, in centimeters, of the cylinder?",
+    "options": [
+      "$3$",
+      "$8$",
+      "$24$",
+      "$216$"
+    ],
+    "correctAnswer": "$8$",
+    "hint": "Set $\\pi(3)^2 h = 72\\pi$ and solve for $h$.",
+    "explanation": "$9\\pi h = 72\\pi$, so $h = 8$.\nWhy the other choices are wrong: C divides by 3 instead of $3^2$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-15",
+    "chapter": 20,
+    "skill": "Scale factors",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "For a positive constant $n$, circle A has radius $4n$ and circle B has radius $92n$. How many times as large as the area of circle A is the area of circle B?",
+    "options": [
+      "$23$",
+      "$46$",
+      "$92$",
+      "$529$"
+    ],
+    "correctAnswer": "$529$",
+    "hint": "Find the ratio of the radii, then square it for areas.",
+    "explanation": "The radius ratio is 23, so the area ratio is $23^2 = 529$.\nWhy the other choices are wrong: A uses the length ratio.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch20-16",
+    "chapter": 20,
+    "skill": "Scale factors",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "The length and width of rectangle R are each 4 times the length and width of rectangle S, respectively. The area of rectangle R is how many times the area of rectangle S?",
+    "options": [
+      "$4$",
+      "$8$",
+      "$16$",
+      "$64$"
+    ],
+    "correctAnswer": "$16$",
+    "hint": "Scaling lengths by $k$ scales areas by $k^2$.",
+    "explanation": "Area scales by $4^2 = 16$.\nWhy the other choices are wrong: D is the volume factor.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-17",
+    "chapter": 20,
+    "skill": "Scale factors",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "A photograph that measures 8 inches by 10 inches is enlarged so that each side of the enlarged photograph is 2.5 times the corresponding side of the original. What is the area, in square inches, of the enlarged photograph?",
+    "correctAnswer": "500",
+    "hint": "Find the original area, then multiply by $2.5^2$.",
+    "explanation": "Original area $80$; area factor $2.5^2 = 6.25$; $80 \\times 6.25 = 500$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch20-18",
+    "chapter": 20,
+    "skill": "Scale factors",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Hard",
+    "type": "free-response",
+    "question": "Two boxes, X and Y, are similar rectangular prisms. Box X has a surface area of 24 square centimeters, and box Y has a surface area of 600 square centimeters. If box X has a volume of 8 cubic centimeters, what is the volume of box Y, in cubic centimeters?",
+    "correctAnswer": "1000",
+    "hint": "The area ratio is $k^2$. Find the length ratio $k$, then use $k^3$ for volume.",
+    "explanation": "Area ratio $\\tfrac{600}{24} = 25 = k^2$, so $k = 5$. Volume ratio $k^3 = 125$; $8 \\times 125 = 1{,}000$.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch20-19",
+    "chapter": 20,
+    "skill": "Scale factors",
+    "satSkill": "area-volume",
+    "category": "Geometry & Trigonometry",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "A garden has an area of 900 square meters. A designer creates a scale model of the garden, where the length of each side of the model is $\\dfrac{1}{20}$ times the length of the corresponding side of the garden. What is the area, in square meters, of the model?",
+    "options": [
+      "$2.25$",
+      "$4.5$",
+      "$45$",
+      "$90$"
+    ],
+    "correctAnswer": "$2.25$",
+    "hint": "Lengths scale by $\\tfrac{1}{20}$, so areas scale by $\\left(\\tfrac{1}{20}\\right)^2$.",
+    "explanation": "Area factor $\\left(\\tfrac{1}{20}\\right)^2 = \\tfrac{1}{400}$; $\\tfrac{900}{400} = 2.25$.\nWhy the other choices are wrong: C uses the length factor.",
+    "origin": "book"
+  }
+];

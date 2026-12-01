@@ -1,0 +1,455 @@
+// Chapter 3: Linear Equations in One Variable (Algebra)
+// Original questions from Aldair Hoyos Torres's own material (2026),
+// adapted for this app. See scripts/sat-bank/README.md.
+
+export default [
+  {
+    "id": "ch03-01",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle 5x + 7 = 42$\nWhich equation has the same solution as the given equation?",
+    "options": [
+      "$5x = 294$",
+      "$5x = 49$",
+      "$5x = 35$",
+      "$5x = 6$"
+    ],
+    "correctAnswer": "$5x = 35$",
+    "hint": "Undo the $+7$ first. Do the same thing to both sides.",
+    "explanation": "Subtract 7 from both sides: $5x = 35$.\nWhy the other choices are wrong: A multiplies $42\\cdot 7$; B adds 7 instead of subtracting; D divides $42 \\div 7$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-02",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "$\\displaystyle 6x + 7 = 223$\nWhat is the solution to the given equation?",
+    "correctAnswer": "36",
+    "hint": "Subtract 7 from both sides, then divide by 6.",
+    "explanation": "$6x = 216$, so $x = 36$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-03",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "$\\displaystyle x + 57 = 131$\nWhat value of $x$ is the solution to the given equation?",
+    "correctAnswer": "74",
+    "hint": "To isolate $x$, subtract 57 from both sides.",
+    "explanation": "$x = 131 - 57 = 74$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-04",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle m + 15 = 402$\nWhat is the solution to the given equation?",
+    "options": [
+      "$26.8$",
+      "$387$",
+      "$417$",
+      "$6{,}030$"
+    ],
+    "correctAnswer": "$387$",
+    "hint": "15 is added to $m$, so undo it by subtracting 15.",
+    "explanation": "$m = 402 - 15 = 387$.\nWhy the other choices are wrong: A divides, C adds, D multiplies: each applies the wrong inverse operation.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-05",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle 6(3x - 4) = 54$\nWhich equation has the same solution as the given equation?",
+    "options": [
+      "$3x - 4 = 9$",
+      "$3x - 4 = 48$",
+      "$3x - 24 = 54$",
+      "$3x - 24 = 48$"
+    ],
+    "correctAnswer": "$3x - 4 = 9$",
+    "hint": "Instead of distributing, divide both sides by 6. The parentheses stay intact.",
+    "explanation": "Divide both sides by 6: $3x - 4 = 9$.\nWhy the other choices are wrong: B subtracts 6 instead of dividing; C and D distribute the 6 onto only one term.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-06",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "$\\displaystyle 3.4 + x = 3.9$\nWhat value of $x$ is the solution to the given equation?",
+    "correctAnswer": "0.5",
+    "acceptedAnswers": [
+      "1/2"
+    ],
+    "hint": "Subtract 3.4 from both sides.",
+    "explanation": "$x = 3.9 - 3.4 = 0.5$. Enter .5, 0.5, or 1/2.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-07",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle 12x + 45 = 213$\nWhich equation has the same solution as the given equation?",
+    "options": [
+      "$12x = 45$",
+      "$12x = 123$",
+      "$12x = 168$",
+      "$12x = 213$"
+    ],
+    "correctAnswer": "$12x = 168$",
+    "hint": "Which single step removes the $+45$ from the left side?",
+    "explanation": "$12x = 213 - 45 = 168$.\nWhy the other choices are wrong: B subtracts 45 twice; D ignores the 45; A mistakes the constant for the product.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-08",
+    "chapter": 3,
+    "skill": "Solving and equivalent equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle p + 6 = 438$\nWhat value of $p$ is the solution to the given equation?",
+    "options": [
+      "$73$",
+      "$432$",
+      "$444$",
+      "$2{,}628$"
+    ],
+    "correctAnswer": "$432$",
+    "hint": "Undo the addition: subtract 6 from both sides.",
+    "explanation": "$p = 438 - 6 = 432$.\nWhy the other choices are wrong: A divides by 6; C adds 6; D multiplies by 6.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-09",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "If the following equation is true, what is the value of $12x + 20$?\n$3x + 5 = 17$",
+    "options": [
+      "$48$",
+      "$60$",
+      "$68$",
+      "$72$"
+    ],
+    "correctAnswer": "$68$",
+    "hint": "Compare $12x + 20$ with $3x + 5$. Is one a multiple of the other?",
+    "explanation": "$12x + 20 = 4(3x + 5) = 4(17) = 68$.\nWhy the other choices are wrong: A is the value of $12x$ alone (the $+20$ is forgotten); B and D are arithmetic slips after finding $x = 4$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-10",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "If $5 + x = 13$, what is the value of $20 + 4x$?",
+    "correctAnswer": "52",
+    "hint": "$20 + 4x$ is 4 times something you already know.",
+    "explanation": "$20 + 4x = 4(5 + x) = 4(13) = 52$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-11",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "If the following equation is true, what is the value of $x - 9$?\n$3x - 27 = -18$",
+    "options": [
+      "$-18$",
+      "$-15$",
+      "$-6$",
+      "$-3$"
+    ],
+    "correctAnswer": "$-6$",
+    "hint": "Factor the left side: $3x - 27 = 3(x - 9)$.",
+    "explanation": "Divide by 3: $x - 9 = -6$.\nWhy the other choices are wrong: A copies the right side; D divides $-18 + 9$ by 3; B is an arithmetic slip.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-12",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "If $7n = 21$, what is the value of $n + 5$?",
+    "correctAnswer": "8",
+    "hint": "Find $n$ first, then add 5.",
+    "explanation": "$n = 3$, so $n + 5 = 8$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-13",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Normal",
+    "type": "free-response",
+    "question": "If the following equation is true, what is the value of $5p$?\n$\\dfrac{5}{8}p + 14 = 44$",
+    "correctAnswer": "240",
+    "hint": "Get $\\tfrac{5}{8}p$ by itself, then multiply by 8 to reach $5p$ directly.",
+    "explanation": "$\\tfrac{5}{8}p = 30$, so $p = 48$ and $5p = 240$. Faster: multiply $\\tfrac{5}{8}p = 30$ by 8 to get $5p = 240$ directly.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-14",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "If $6x = 5$, what is the value of $54x$?",
+    "options": [
+      "$4$",
+      "$20$",
+      "$45$",
+      "$59$"
+    ],
+    "correctAnswer": "$45$",
+    "hint": "How many times does 6 go into 54? Scale $6x = 5$ by that number.",
+    "explanation": "$54x = 9(6x) = 9(5) = 45$.\nWhy the other choices are wrong: D adds $54 + 5$; A and B are arithmetic slips on $54 \\div 6$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-15",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Hard",
+    "type": "free-response",
+    "question": "If the following equations are true, what is the value of $k$?\n$\\begin{aligned}\\dfrac{a}{b} &= 5\\\\\\dfrac{35a}{kb} &= 7\\end{aligned}$",
+    "correctAnswer": "25",
+    "hint": "Rewrite $\\dfrac{35a}{kb}$ as $\\dfrac{35}{k}\\cdot\\dfrac{a}{b}$ and substitute $\\dfrac{a}{b} = 5$.",
+    "explanation": "$\\dfrac{35a}{kb} = \\dfrac{35}{k}\\cdot 5 = \\dfrac{175}{k} = 7$, so $k = 25$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-16",
+    "chapter": 3,
+    "skill": "Solve for the expression",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Hard",
+    "type": "multiple-choice",
+    "question": "If the following equation is true, what is the value of $5 - 2x$?\n$7(5 - 2x) + 3 = 6(5 - 2x) + 15$",
+    "options": [
+      "$-12$",
+      "$-3$",
+      "$3$",
+      "$12$"
+    ],
+    "correctAnswer": "$12$",
+    "hint": "Treat $5 - 2x$ as a single quantity $u$ and solve for $u$ without expanding.",
+    "explanation": "Let $u = 5 - 2x$: $7u + 3 = 6u + 15$, so $u = 12$.\nWhy the other choices are wrong: A has the wrong sign; B and C are slips made after expanding instead of substituting.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-17",
+    "chapter": 3,
+    "skill": "How many solutions?",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Hard",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle -6x + 18kx = 54$\nFor the equation shown, $k$ is a constant. If no value of $x$ makes the equation true, what is the value of $k$?",
+    "options": [
+      "$0$",
+      "$\\dfrac{1}{3}$",
+      "$3$",
+      "$9$"
+    ],
+    "correctAnswer": "$\\dfrac{1}{3}$",
+    "hint": "Factor out $x$. A linear equation has no solution when the $x$-terms cancel but the constants do not.",
+    "explanation": "Factor: $(18k - 6)x = 54$. If $18k - 6 = 0$, the left side is always 0 while the right side is 54, so no $x$ works. That happens when $k = \\tfrac{6}{18} = \\tfrac{1}{3}$.\nWhy the other choices are wrong: A makes the coefficient $-6$, giving exactly one solution, $x = -9$; C solves $6k = 18$ backwards; D is $54 \\div 6$.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch03-18",
+    "chapter": 3,
+    "skill": "How many solutions?",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "$\\displaystyle 9(x + 2) = 9x + 18$\nHow many solutions does the given equation have?",
+    "options": [
+      "Exactly one",
+      "Exactly two",
+      "Infinitely many",
+      "Zero"
+    ],
+    "correctAnswer": "Infinitely many",
+    "hint": "Distribute the 9 and compare the two sides.",
+    "explanation": "Distributing gives $9x + 18 = 9x + 18$, which is true for every $x$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-19",
+    "chapter": 3,
+    "skill": "From words to equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "Marco bought packs of notebooks and some pens for \\$58. Each pack of notebooks cost \\$4, and each pen cost \\$1. If Marco bought 9 packs of notebooks, how many pens did he buy?",
+    "correctAnswer": "22",
+    "hint": "The notebooks cost $4 \\times 9$ dollars. The rest of the \\$58 went to pens.",
+    "explanation": "$4(9) + p = 58$, so $p = 22$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-20",
+    "chapter": 3,
+    "skill": "From words to equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "A rain barrel contains 23 liters of water. When the spigot is open, the amount of water in the barrel decreases by 1 liter every 3 hours. If 8 liters of water remain in the barrel, for how many hours has the spigot been open?",
+    "options": [
+      "$5$",
+      "$24$",
+      "$45$",
+      "$69$"
+    ],
+    "correctAnswer": "$45$",
+    "hint": "First find how many liters drained, then convert liters to hours.",
+    "explanation": "Water lost: $23 - 8 = 15$ liters, at 3 hours each: $45$ hours.\nWhy the other choices are wrong: A divides by 3; B multiplies the remaining amount by 3; D multiplies the full amount by 3.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-21",
+    "chapter": 3,
+    "skill": "From words to equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "5 more than 6 times a number $x$ is equal to 77. Which equation represents this situation?",
+    "options": [
+      "$(5)(6)x = 77$",
+      "$6x = 77 + 5$",
+      "$5x + 6 = 77$",
+      "$6x + 5 = 77$"
+    ],
+    "correctAnswer": "$6x + 5 = 77$",
+    "hint": "Translate piece by piece: “6 times a number” first, then “5 more than” that.",
+    "explanation": "“6 times $x$” is $6x$; “5 more than” adds 5: $6x + 5 = 77$.\nWhy the other choices are wrong: C swaps the roles of 5 and 6.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-22",
+    "chapter": 3,
+    "skill": "From words to equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "free-response",
+    "question": "Priya bought 8 lamps that were each the same price. She used a coupon for \\$48 off the entire purchase. The cost of the entire purchase after the coupon was \\$152. What was the original price, in dollars, of 1 lamp?",
+    "correctAnswer": "25",
+    "hint": "Write $8c - 48 = 152$, where $c$ is the price of one lamp.",
+    "explanation": "$8c - 48 = 152$, so $8c = 200$ and $c = 25$.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-23",
+    "chapter": 3,
+    "skill": "From words to equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "A school print shop has 4,500 sheets of paper at the start of the term and uses about 75 sheets each school day. If it keeps using paper at this rate, after how many school days will exactly 1,500 sheets be left?",
+    "options": [
+      "$20$",
+      "$40$",
+      "$60$",
+      "$75$"
+    ],
+    "correctAnswer": "$40$",
+    "hint": "Find how many sheets must be used up, then divide by the daily usage.",
+    "explanation": "The shop must use $4{,}500 - 1{,}500 = 3{,}000$ sheets. At 75 sheets a day: $3{,}000 \\div 75 = 40$ school days.\nWhy the other choices are wrong: A is $1{,}500 \\div 75$, the days the leftover paper would last; C is $4{,}500 \\div 75$, the days until the paper runs out; D repeats the daily rate.",
+    "origin": "rewritten"
+  },
+  {
+    "id": "ch03-24",
+    "chapter": 3,
+    "skill": "From words to equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Easy",
+    "type": "multiple-choice",
+    "question": "A total of 212 people attended a museum event as either members or guests. If 147 people attended as members, how many attended as guests?",
+    "options": [
+      "$65$",
+      "$147$",
+      "$212$",
+      "$359$"
+    ],
+    "correctAnswer": "$65$",
+    "hint": "Everyone is either a member or a guest. Subtract the members from the total.",
+    "explanation": "$212 - 147 = 65$.\nWhy the other choices are wrong: D adds instead of subtracting.",
+    "origin": "book"
+  },
+  {
+    "id": "ch03-25",
+    "chapter": 3,
+    "skill": "From words to equations",
+    "satSkill": "linear-one-var",
+    "category": "Algebra",
+    "difficulty": "Normal",
+    "type": "multiple-choice",
+    "question": "A feeder holds 26 cups of birdseed. When the feeder is in use, the amount of birdseed decreases by 1 cup every 2 days. If 11 cups remain, for how many days has the feeder been in use?",
+    "options": [
+      "$11$",
+      "$15$",
+      "$30$",
+      "$52$"
+    ],
+    "correctAnswer": "$30$",
+    "hint": "How many cups were eaten? Each cup takes 2 days.",
+    "explanation": "Lost: $26 - 11 = 15$ cups, at 2 days each: $30$ days.\nWhy the other choices are wrong: A uses the remaining amount; B forgets to convert cups to days; D doubles the full amount.",
+    "origin": "book"
+  }
+];

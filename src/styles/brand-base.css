@@ -1,0 +1,72 @@
+/* Cuaderno: the few styles Tailwind utilities can't express. Hand-written; tokens live in
+   design/tokens.json. */
+
+/* Graph paper behind a problem statement (Sheet). The cell shrinks on phones. */
+.cuaderno-grid {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-cell-phone) var(--grid-cell-phone);
+}
+@media (min-width: 640px) {
+  .cuaderno-grid { background-size: var(--grid-cell) var(--grid-cell); }
+}
+
+/* Dotted leader between an index entry and its page number (IndexRow). */
+.cuaderno-leader {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  border-bottom: 1.5px dotted var(--line);
+  transform: translateY(-0.3em);
+}
+
+/* Motion is short and quiet; students who ask for reduced motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A question figure: drawn for white paper, so it sits on a white plate in both
+   themes (a printed figure pasted into the notebook) and never loses its lines in dark. */
+.cuaderno-figure {
+  background-color: #fff;
+  border-radius: var(--radius-control);
+  padding: 12px;
+}
+
+/* Math (MathText). A formula inside a sentence never breaks, so an operator is never
+   left at the end of a line. A formula on its own line (a function, a system, a table)
+   is centered, with a line of space between it and the prose around it. */
+.math-inline { white-space: nowrap; }
+.math-display {
+  display: block;
+  margin: 1.25em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+.math-display-first { margin-top: 0.25em; }
+.math-display-last { margin-bottom: 0.25em; }
+.math-display + .math-display { margin-top: -0.75em; }
+.math-display .katex-display { margin: 0; padding: 0.25em 0; }
+
+/* A long unbroken word (a repeated pattern in a problem) must not push a phone's page sideways. */
+body {
+  overflow-wrap: break-word;
+}
+
+/* A statement balances its last lines, so a word (or a "?") is not left alone on one. */
+.type-statement, .type-statement-kids { text-wrap: pretty; }
+.cuaderno-score {
+  container-type: inline-size;
+}
+
+.cuaderno-score > .type-score {
+  font-size: min(clamp(96px, calc(10vw + 40px), 180px), 32cqi);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}

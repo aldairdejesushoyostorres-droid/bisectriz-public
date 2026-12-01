@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+/* The new app (PLAN F2-3): only the Cuaderno system, none of the old app's
+   compatibility styles in src/index.css. */
+@import '../styles/brand-tokens.css' layer(base);
+@import '../styles/brand-theme.css';
+@import '../styles/brand-base.css';
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+}

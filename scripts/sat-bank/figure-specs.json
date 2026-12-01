@@ -1,0 +1,2910 @@
+{
+ "ch04-16": {
+  "kind": "graph",
+  "lines": [
+   [
+    "1.5*x+3",
+    -8,
+    6
+   ]
+  ],
+  "xr": [
+   -6,
+   6
+  ],
+  "yr": [
+   -6,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch04-17": {
+  "kind": "graph",
+  "lines": [
+   [
+    "-2*x+6",
+    -4,
+    8
+   ]
+  ],
+  "xr": [
+   -4,
+   8
+  ],
+  "yr": [
+   -8,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch04-18": {
+  "kind": "graph",
+  "lines": [
+   [
+    "2.5*x-6",
+    -2,
+    7
+   ]
+  ],
+  "xr": [
+   -2,
+   8
+  ],
+  "yr": [
+   -8,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch04-22": {
+  "kind": "graph",
+  "lines": [
+   [
+    "2*x/3+4",
+    -10,
+    4
+   ]
+  ],
+  "xr": [
+   -10,
+   4
+  ],
+  "yr": [
+   -4,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch04-25": {
+  "kind": "graph",
+  "lines": [
+   [
+    "3*x-4",
+    -2,
+    5
+   ]
+  ],
+  "xr": [
+   -4,
+   6
+  ],
+  "yr": [
+   -10,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch04-42": {"wide":1.4,
+  "kind": "graph",
+  "lines": [
+   [
+    "0.8*x+2.5",
+    0,
+    9
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   0,
+   10
+  ],
+  "step": 1,
+  "noTicks": true,
+  "xlabel": "Hours of work",
+  "ylabel": "Total charge (dollars)"
+ },
+ "ch04-48": {
+  "kind": "graph",
+  "lines": [
+   [
+    "-x/3+3",
+    -10,
+    10
+   ]
+  ],
+  "xr": [
+   -10,
+   10
+  ],
+  "yr": [
+   -10,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch05-13": {
+  "kind": "graph",
+  "lines": [
+   [
+    "30-0.6*x",
+    0,
+    50
+   ]
+  ],
+  "xr": [
+   0,
+   60
+  ],
+  "yr": [
+   0,
+   40
+  ],
+  "step": 10,
+  "ystep": 10,
+  "xlabel": "Brand A",
+  "ylabel": "Brand B"
+ },
+ "ch06-18": {
+  "kind": "graph",
+  "lines": [
+   [
+    "2*x-3",
+    0,
+    6.5
+   ],
+   [
+    "-2*x+9",
+    1.5,
+    6
+   ]
+  ],
+  "xr": [
+   0,
+   7
+  ],
+  "yr": [
+   -3,
+   7
+  ],
+  "step": 1,
+  "ystep": 1,
+  "extra": "",
+  "opts": ""
+ },
+ "ch06-19": {
+  "kind": "graph",
+  "lines": [
+   [
+    "-2*x+5",
+    -1,
+    6
+   ],
+   [
+    "-0.5*x-1",
+    -6,
+    6
+   ]
+  ],
+  "xr": [
+   -6,
+   6
+  ],
+  "yr": [
+   -6,
+   6
+  ],
+  "step": 1,
+  "ystep": 1,
+  "extra": "",
+  "opts": ""
+ },
+ "ch06-23": {
+  "kind": "graph",
+  "lines": [
+   [
+    "-x/3+4",
+    -6,
+    10
+   ],
+   [
+    "x/2-1",
+    -6,
+    10
+   ]
+  ],
+  "xr": [
+   -6,
+   10
+  ],
+  "yr": [
+   -6,
+   8
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch10-10": {
+  "kind": "graph",
+  "lines": [
+   [
+    "x^2-11",
+    3.32,
+    4.7,
+    30
+   ],
+   [
+    "-2*x+13",
+    2,
+    9
+   ]
+  ],
+  "xr": [
+   0,
+   9
+  ],
+  "yr": [
+   0,
+   9
+  ],
+  "step": 1,
+  "ystep": 1,
+  "extra": "",
+  "opts": ""
+ },
+ "ch10-12": {
+  "kind": "graph",
+  "lines": [
+   [
+    "abs(x)+3",
+    -4,
+    6
+   ],
+   [
+    "-2*x+8",
+    -1,
+    5
+   ]
+  ],
+  "xr": [
+   -4,
+   6
+  ],
+  "yr": [
+   0,
+   10
+  ],
+  "step": 1,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-14": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x-5)^2",
+    2,
+    8,
+    40
+   ]
+  ],
+  "xr": [
+   -2,
+   10
+  ],
+  "yr": [
+   -2,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-15": {
+  "kind": "graph",
+  "lines": [
+   [
+    "2^(x+2)+3",
+    -10,
+    1.6,
+    60
+   ]
+  ],
+  "xr": [
+   -10,
+   10
+  ],
+  "yr": [
+   -2,
+   10
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-16": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x+1)^2-4",
+    -4,
+    2,
+    40
+   ]
+  ],
+  "xr": [
+   -6,
+   6
+  ],
+  "yr": [
+   -6,
+   6
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-17": {
+  "kind": "graph",
+  "lines": [
+   [
+    "10-2.5*x^2",
+    0,
+    2,
+    40
+   ]
+  ],
+  "xr": [
+   0,
+   3
+  ],
+  "yr": [
+   0,
+   12
+  ],
+  "step": 1,
+  "ystep": 3,
+  "extra": "",
+  "opts": ",xlabel={Time (seconds)},ylabel={Height (m)},xlabel style={at={(axis description cs:0.5,-0.15)},anchor=north},ylabel style={at={(axis description cs:-0.22,0.5)},rotate=90,anchor=south}"
+ },
+ "ch11-18": {
+  "kind": "graph",
+  "lines": [
+   [
+    "-5*(x-2)^2+30",
+    0,
+    4.45,
+    50
+   ]
+  ],
+  "xr": [
+   0,
+   6
+  ],
+  "yr": [
+   0,
+   35
+  ],
+  "step": 1,
+  "ystep": 5,
+  "extra": "",
+  "opts": ",xlabel={Time (seconds)},ylabel={Height (m)},xlabel style={at={(axis description cs:0.5,-0.15)},anchor=north},ylabel style={at={(axis description cs:-0.22,0.5)},rotate=90,anchor=south}"
+ },
+ "ch11-19": {
+  "kind": "graph",
+  "lines": [
+   [
+    "-0.25*(x-4)^2+9",
+    0,
+    6,
+    40
+   ]
+  ],
+  "xr": [
+   0,
+   6
+  ],
+  "yr": [
+   0,
+   12
+  ],
+  "step": 1,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-20": {
+  "kind": "graph",
+  "lines": [
+   [
+    "x^3/8-3",
+    -4,
+    4,
+    40
+   ]
+  ],
+  "xr": [
+   -4,
+   4
+  ],
+  "yr": [
+   -10,
+   6
+  ],
+  "step": 1,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-21": {
+  "kind": "graph",
+  "lines": [
+   [
+    "480*0.92^x",
+    0,
+    24,
+    50
+   ]
+  ],
+  "xr": [
+   0,
+   24
+  ],
+  "yr": [
+   0,
+   500
+  ],
+  "step": 4,
+  "ystep": 100,
+  "extra": "",
+  "opts": ",xlabel={Months after purchase},ylabel={Value (\\$)},xlabel style={at={(axis description cs:0.5,-0.15)},anchor=north},ylabel style={at={(axis description cs:-0.28,0.5)},rotate=90,anchor=south}"
+ },
+ "ch11-28": {
+  "kind": "graph",
+  "lines": [
+   [
+    "8/(x+2)",
+    -10,
+    -2.8,
+    60
+   ]
+  ],
+  "xr": [
+   -10,
+   0
+  ],
+  "yr": [
+   -10,
+   1
+  ],
+  "step": 1,
+  "ystep": 1,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-29": {
+  "kind": "graph",
+  "lines": [
+   [
+    "6/(x+1)-2",
+    0,
+    10,
+    60
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   -4,
+   12
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-29-A": {
+  "kind": "graph",
+  "lines": [
+   [
+    "6/(x+1)+3",
+    0,
+    10,
+    60
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   -4,
+   12
+  ],
+  "step": 2,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch11-29-B": {
+  "kind": "graph",
+  "lines": [
+   [
+    "6/(x+1)-7",
+    0,
+    10,
+    60
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   -12,
+   4
+  ],
+  "step": 2,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch11-29-C": {
+  "kind": "graph",
+  "lines": [
+   [
+    "6/(x+6)-2",
+    0,
+    10,
+    60
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   -4,
+   12
+  ],
+  "step": 2,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch11-29-D": {
+  "kind": "graph",
+  "lines": [
+   [
+    "6/(x+1)",
+    0,
+    10,
+    60
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   -4,
+   12
+  ],
+  "step": 2,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch11-32": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x-2)^2-5",
+    -2,
+    6,
+    50
+   ]
+  ],
+  "xr": [
+   -4,
+   8
+  ],
+  "yr": [
+   -8,
+   8
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch11-32-A": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x-2)^2-2",
+    -2,
+    6,
+    50
+   ]
+  ],
+  "xr": [
+   -4,
+   8
+  ],
+  "yr": [
+   -8,
+   8
+  ],
+  "step": 4,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch11-32-B": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x-2)^2-8",
+    -1,
+    5,
+    50
+   ]
+  ],
+  "xr": [
+   -4,
+   8
+  ],
+  "yr": [
+   -8,
+   8
+  ],
+  "step": 4,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch11-32-C": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x+1)^2-5",
+    -4,
+    3,
+    50
+   ]
+  ],
+  "xr": [
+   -4,
+   8
+  ],
+  "yr": [
+   -8,
+   8
+  ],
+  "step": 4,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch11-32-D": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x-5)^2-5",
+    1,
+    8,
+    50
+   ]
+  ],
+  "xr": [
+   -4,
+   8
+  ],
+  "yr": [
+   -8,
+   8
+  ],
+  "step": 4,
+  "ystep": 4,
+  "mini": true
+ },
+ "ch12-08": {
+  "kind": "graph",
+  "lines": [
+   [
+    "4-x^2",
+    -3.4,
+    3.4,
+    40
+   ]
+  ],
+  "xr": [
+   -4,
+   4
+  ],
+  "yr": [
+   -8,
+   6
+  ],
+  "step": 1,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch12-09": {
+  "kind": "graph",
+  "lines": [
+   [
+    "(x+3)*(x-2)^2/4",
+    -4.2,
+    4,
+    60
+   ]
+  ],
+  "xr": [
+   -5,
+   5
+  ],
+  "yr": [
+   -6,
+   8
+  ],
+  "step": 1,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch12-15": {
+  "kind": "graph",
+  "lines": [
+   [
+    "2*x^2-8*x+6",
+    -0.4,
+    4.4,
+    50
+   ]
+  ],
+  "xr": [
+   -2,
+   6
+  ],
+  "yr": [
+   -4,
+   10
+  ],
+  "step": 1,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch13-04": {
+  "kind": "graph",
+  "lines": [
+   [
+    "8*0.5^x",
+    -1.5,
+    6,
+    50
+   ]
+  ],
+  "xr": [
+   -2,
+   6
+  ],
+  "yr": [
+   0,
+   12
+  ],
+  "step": 1,
+  "ystep": 2,
+  "extra": "",
+  "opts": ""
+ },
+ "ch16-01": {
+  "kind": "line",
+  "xs": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020
+  ],
+  "ys": [
+   12,
+   9,
+   14,
+   7,
+   10,
+   13
+  ],
+  "ymin": 0,
+  "ymax": 16,
+  "ystep": 4,
+  "xlabel": "Year built",
+  "ylabel": "Percent of homes",
+  "yfmt": "\\%"
+ },
+ "ch16-02": {
+  "kind": "bar",
+  "cats": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "vals": [
+   25,
+   45,
+   35,
+   50,
+   40,
+   30,
+   55,
+   20,
+   45,
+   35
+  ],
+  "ymax": 60,
+  "ystep": 10,
+  "xlabel": "Group",
+  "ylabel": "Number of books"
+ },
+ "ch16-03": {
+  "kind": "bar",
+  "cats": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "vals": [
+   30,
+   15,
+   40,
+   25,
+   20
+  ],
+  "ymax": 45,
+  "ystep": 5,
+  "xlabel": "Field trip",
+  "ylabel": "Number of students"
+ },
+ "ch16-04": {
+  "kind": "line",
+  "xs": [
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011
+  ],
+  "ys": [
+   420,
+   380,
+   450,
+   500,
+   470,
+   520,
+   610,
+   560,
+   490,
+   530,
+   540
+  ],
+  "ymin": 300,
+  "ymax": 700,
+  "ystep": 100,
+  "xlabel": "Year",
+  "ylabel": "Estimated deer",
+  "yfmt": ""
+ },
+ "ch16-05": {
+  "kind": "bar",
+  "cats": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6
+  ],
+  "vals": [
+   5,
+   3,
+   6,
+   4,
+   1,
+   1
+  ],
+  "ymax": 7,
+  "ystep": 1,
+  "xlabel": "Hours studied",
+  "ylabel": "Number of days"
+ },
+ "ch16-16": {
+  "kind": "dot",
+  "counts": {
+   "31": 1,
+   "32": 2,
+   "33": 3,
+   "34": 4,
+   "35": 5
+  },
+  "lo": 31,
+  "hi": 35,
+  "title": "Data Set A",
+  "xlabel": "Value"
+ },
+ "ch16-19": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "hist",
+    "edges": [
+     20,
+     30,
+     40,
+     50
+    ],
+    "freqs": [
+     4,
+     6,
+     7,
+     8
+    ],
+    "ymax": 10,
+    "ystep": 2,
+    "title": "Data Set A",
+    "xlabel": "Integer"
+   },
+   {
+    "kind": "hist",
+    "edges": [
+     20,
+     30,
+     40,
+     50
+    ],
+    "freqs": [
+     4,
+     6,
+     7,
+     8
+    ],
+    "ymax": 10,
+    "ystep": 2,
+    "title": "Data Set B",
+    "xlabel": "Integer"
+   }
+  ],
+  "note": false
+ },
+ "ch16-20": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "dot",
+    "counts": {
+     "10": 1,
+     "11": 4,
+     "12": 2,
+     "13": 3,
+     "14": 1,
+     "15": 3,
+     "16": 2
+    },
+    "lo": 10,
+    "hi": 16,
+    "title": "Data Set A",
+    "xlabel": "Value"
+   },
+   {
+    "kind": "dot",
+    "counts": {
+     "10": 2,
+     "11": 3,
+     "12": 1,
+     "13": 3,
+     "14": 2,
+     "15": 4,
+     "16": 1
+    },
+    "lo": 10,
+    "hi": 16,
+    "title": "Data Set B",
+    "xlabel": "Value"
+   }
+  ],
+  "note": false
+ },
+ "ch16-21": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "dot",
+    "counts": {
+     "2": 1,
+     "3": 2,
+     "4": 3,
+     "5": 4,
+     "6": 5,
+     "7": 3,
+     "8": 2
+    },
+    "lo": 2,
+    "hi": 8,
+    "title": "Class A",
+    "xlabel": "Number of pencils"
+   },
+   {
+    "kind": "dot",
+    "counts": {
+     "22": 1,
+     "23": 2,
+     "24": 3,
+     "25": 4,
+     "26": 5,
+     "27": 3,
+     "28": 2
+    },
+    "lo": 22,
+    "hi": 28,
+    "title": "Class B",
+    "xlabel": "Number of pencils"
+   }
+  ],
+  "note": false
+ },
+ "ch17-01": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    10.4
+   ],
+   [
+    2,
+    8.3
+   ],
+   [
+    3,
+    7.6
+   ],
+   [
+    4,
+    5.6
+   ],
+   [
+    5,
+    4.8
+   ],
+   [
+    6,
+    2.8
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    8,
+    0.5
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   0,
+   12
+  ],
+  "xs": 1,
+  "ys": 2,
+  "fline": null,
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-02": {
+  "kind": "scatter",
+  "points": [
+   [
+    2,
+    1.9
+   ],
+   [
+    3,
+    2.8
+   ],
+   [
+    4,
+    5.4
+   ],
+   [
+    5,
+    6.5
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    10.1
+   ],
+   [
+    8,
+    12.6
+   ],
+   [
+    9,
+    13.7
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   -4,
+   16
+  ],
+  "xs": 1,
+  "ys": 2,
+  "fline": [
+   "-2.2+1.8*x",
+   0,
+   10
+  ],
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-03": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    13.9
+   ],
+   [
+    2,
+    12.5
+   ],
+   [
+    3,
+    12.2
+   ],
+   [
+    4,
+    10.6
+   ],
+   [
+    5,
+    10.4
+   ],
+   [
+    6,
+    8.9
+   ],
+   [
+    7,
+    8.6
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    9,
+    6.8
+   ],
+   [
+    10,
+    5.4
+   ]
+  ],
+  "xr": [
+   0,
+   11
+  ],
+  "yr": [
+   0,
+   16
+  ],
+  "xs": 1,
+  "ys": 2,
+  "fline": [
+   "14.6-0.9*x",
+   0,
+   11
+  ],
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-04": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    2.3
+   ],
+   [
+    2,
+    2.5
+   ],
+   [
+    3,
+    3.9
+   ],
+   [
+    4,
+    4.1
+   ],
+   [
+    5,
+    5.5
+   ],
+   [
+    6,
+    5.8
+   ],
+   [
+    7,
+    7.1
+   ],
+   [
+    8,
+    7.3
+   ],
+   [
+    9,
+    8.7
+   ],
+   [
+    10,
+    9
+   ]
+  ],
+  "xr": [
+   0,
+   10
+  ],
+  "yr": [
+   0,
+   10
+  ],
+  "xs": 1,
+  "ys": 1,
+  "fline": null,
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-05": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    2.9
+   ],
+   [
+    2,
+    3.6
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    6.5
+   ],
+   [
+    5,
+    8.8
+   ],
+   [
+    6,
+    9.6
+   ],
+   [
+    7,
+    11.8
+   ],
+   [
+    8,
+    12.4
+   ]
+  ],
+  "xr": [
+   0,
+   8
+  ],
+  "yr": [
+   0,
+   14
+  ],
+  "xs": 1,
+  "ys": 2,
+  "fline": [
+   "1+1.5*x",
+   0,
+   8
+  ],
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-06": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    15.6
+   ],
+   [
+    2,
+    13.9
+   ],
+   [
+    3,
+    13.5
+   ],
+   [
+    4,
+    11.8
+   ],
+   [
+    5,
+    11.6
+   ],
+   [
+    7,
+    8.9
+   ],
+   [
+    8,
+    8.5
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    11,
+    5.4
+   ],
+   [
+    13,
+    3.5
+   ]
+  ],
+  "xr": [
+   0,
+   16
+  ],
+  "yr": [
+   0,
+   18
+  ],
+  "xs": 2,
+  "ys": 2,
+  "fline": [
+   "16.2-x",
+   0,
+   16
+  ],
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-07": {
+  "kind": "scatter",
+  "points": [],
+  "xr": [
+   0,
+   800
+  ],
+  "yr": [
+   0,
+   40
+  ],
+  "xs": 100,
+  "ys": 5,
+  "fline": [
+   "0.05*x",
+   0,
+   800
+  ],
+  "xlabel": "Temperature (kelvins)",
+  "ylabel": "Volume (liters)",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-08": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    1.5
+   ],
+   [
+    2,
+    1.6
+   ],
+   [
+    3,
+    3.4
+   ],
+   [
+    4,
+    3.5
+   ],
+   [
+    5,
+    5.6
+   ],
+   [
+    6,
+    5.4
+   ],
+   [
+    7,
+    6.5
+   ],
+   [
+    8,
+    8.7
+   ],
+   [
+    9,
+    8.4
+   ],
+   [
+    10,
+    9.6
+   ]
+  ],
+  "xr": [
+   0,
+   11
+  ],
+  "yr": [
+   0,
+   11
+  ],
+  "xs": 1,
+  "ys": 1,
+  "fline": [
+   "x",
+   0,
+   11
+  ],
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-09": {
+  "kind": "scatter",
+  "points": [
+   [
+    0,
+    73
+   ],
+   [
+    1500,
+    62
+   ],
+   [
+    3000,
+    56
+   ],
+   [
+    4500,
+    44
+   ],
+   [
+    6000,
+    37
+   ],
+   [
+    7500,
+    27
+   ]
+  ],
+  "xr": [
+   0,
+   8000
+  ],
+  "yr": [
+   0,
+   80
+  ],
+  "xs": 2000,
+  "ys": 10,
+  "fline": [
+   "72-0.006*x",
+   0,
+   8000
+  ],
+  "xlabel": "Altitude (feet)",
+  "ylabel": "Temperature ($^\\circ$F)",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-10": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    300
+   ],
+   [
+    2,
+    450
+   ],
+   [
+    3,
+    680
+   ],
+   [
+    4,
+    1000
+   ],
+   [
+    5,
+    1500
+   ],
+   [
+    6,
+    2300
+   ],
+   [
+    7,
+    3400
+   ]
+  ],
+  "xr": [
+   0,
+   8
+  ],
+  "yr": [
+   0,
+   4000
+  ],
+  "xs": 1,
+  "ys": 1000,
+  "fline": null,
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-10-A": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    300
+   ],
+   [
+    2,
+    450
+   ],
+   [
+    3,
+    680
+   ],
+   [
+    4,
+    1000
+   ],
+   [
+    5,
+    1500
+   ],
+   [
+    6,
+    2300
+   ],
+   [
+    7,
+    3400
+   ]
+  ],
+  "xr": [
+   0,
+   8
+  ],
+  "yr": [
+   0,
+   4000
+  ],
+  "xs": 1,
+  "ys": 1000,
+  "fline": [
+   "510*x-600",
+   1.2,
+   7.5,
+   60
+  ],
+  "xlabel": "",
+  "ylabel": "",
+  "mini": true,
+  "extra": ""
+ },
+ "ch17-10-B": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    300
+   ],
+   [
+    2,
+    450
+   ],
+   [
+    3,
+    680
+   ],
+   [
+    4,
+    1000
+   ],
+   [
+    5,
+    1500
+   ],
+   [
+    6,
+    2300
+   ],
+   [
+    7,
+    3400
+   ]
+  ],
+  "xr": [
+   0,
+   8
+  ],
+  "yr": [
+   0,
+   4000
+  ],
+  "xs": 1,
+  "ys": 1000,
+  "fline": [
+   "4000*0.7^x",
+   0.5,
+   7.5,
+   60
+  ],
+  "xlabel": "",
+  "ylabel": "",
+  "mini": true,
+  "extra": ""
+ },
+ "ch17-10-C": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    300
+   ],
+   [
+    2,
+    450
+   ],
+   [
+    3,
+    680
+   ],
+   [
+    4,
+    1000
+   ],
+   [
+    5,
+    1500
+   ],
+   [
+    6,
+    2300
+   ],
+   [
+    7,
+    3400
+   ]
+  ],
+  "xr": [
+   0,
+   8
+  ],
+  "yr": [
+   0,
+   4000
+  ],
+  "xs": 1,
+  "ys": 1000,
+  "fline": [
+   "200*1.5^x",
+   0.5,
+   7.5,
+   60
+  ],
+  "xlabel": "",
+  "ylabel": "",
+  "mini": true,
+  "extra": ""
+ },
+ "ch17-10-D": {
+  "kind": "scatter",
+  "points": [
+   [
+    1,
+    300
+   ],
+   [
+    2,
+    450
+   ],
+   [
+    3,
+    680
+   ],
+   [
+    4,
+    1000
+   ],
+   [
+    5,
+    1500
+   ],
+   [
+    6,
+    2300
+   ],
+   [
+    7,
+    3400
+   ]
+  ],
+  "xr": [
+   0,
+   8
+  ],
+  "yr": [
+   0,
+   4000
+  ],
+  "xs": 1,
+  "ys": 1000,
+  "fline": [
+   "1500+0*x",
+   0.5,
+   7.5,
+   60
+  ],
+  "xlabel": "",
+  "ylabel": "",
+  "mini": true,
+  "extra": ""
+ },
+ "ch17-11": {
+  "kind": "scatter",
+  "points": [
+   [
+    2,
+    15.5
+   ],
+   [
+    4,
+    19.2
+   ],
+   [
+    6,
+    26
+   ],
+   [
+    8,
+    29.3
+   ],
+   [
+    10,
+    35.4
+   ],
+   [
+    12,
+    39.2
+   ],
+   [
+    14,
+    45.1
+   ],
+   [
+    16,
+    49.8
+   ]
+  ],
+  "xr": [
+   0,
+   18
+  ],
+  "yr": [
+   0,
+   55
+  ],
+  "xs": 2,
+  "ys": 5,
+  "fline": [
+   "10+2.5*x",
+   0,
+   18
+  ],
+  "xlabel": "$x$",
+  "ylabel": "$y$",
+  "mini": false,
+  "extra": ""
+ },
+ "ch17-12": {
+  "kind": "scatter",
+  "points": [
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    4,
+    21
+   ],
+   [
+    5,
+    20
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "xr": [
+   0,
+   8
+  ],
+  "yr": [
+   0,
+   24
+  ],
+  "xs": 1,
+  "ys": 2,
+  "fline": null,
+  "xlabel": "Time (minutes)",
+  "ylabel": "Temperature ($^\\circ$C)",
+  "mini": false,
+  "extra": ""
+ },
+ "ch20-04": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "poly",
+    "pts": {
+     "A": [
+      0,
+      0
+     ],
+     "B": [
+      3.2,
+      0
+     ],
+     "C": [
+      0,
+      1.6
+     ]
+    },
+    "labels": [
+     [
+      "A",
+      "below left"
+     ],
+     [
+      "B",
+      "below right"
+     ],
+     [
+      "C",
+      "above left"
+     ]
+    ],
+    "sides": [
+     [
+      "B",
+      "C",
+      "17",
+      "above right"
+     ],
+     [
+      "A",
+      "C",
+      "8",
+      "left"
+     ]
+    ],
+    "right": [
+     "A",
+     "B",
+     "C"
+    ],
+    "note": true,
+    "extra": ""
+   }
+  ],
+  "note": true
+ },
+ "ch21-01": {
+  "kind": "parallel",
+  "theta": 58,
+  "labels": [
+   [
+    "top",
+    "ur",
+    "$58^\\circ$"
+   ],
+   [
+    "bot",
+    "ul",
+    "$x^\\circ$"
+   ]
+  ],
+  "names": [
+   "s",
+   "t",
+   "c"
+  ],
+  "note": true
+ },
+ "ch21-02": {
+  "kind": "parallel",
+  "theta": 41,
+  "labels": [
+   [
+    "top",
+    "ur",
+    "$41^\\circ$"
+   ],
+   [
+    "bot",
+    "lr",
+    "$x^\\circ$"
+   ]
+  ],
+  "names": [
+   "m",
+   "n",
+   "t"
+  ],
+  "note": true
+ },
+ "ch21-03": {
+  "kind": "parallel",
+  "theta": 114,
+  "labels": [
+   [
+    "top",
+    "ll",
+    "$(3x)^\\circ$"
+   ],
+   [
+    "bot",
+    "ur",
+    "$114^\\circ$"
+   ]
+  ],
+  "names": [
+   "m",
+   "n",
+   "t"
+  ],
+  "note": true
+ },
+ "ch21-04": {
+  "kind": "parallel",
+  "theta": 80,
+  "labels": [
+   [
+    "top",
+    "ur",
+    "$x^\\circ$"
+   ],
+   [
+    "bot",
+    "ll",
+    "$y^\\circ$"
+   ],
+   [
+    "bot",
+    "ul",
+    "$z^\\circ$"
+   ]
+  ],
+  "names": [
+   "m",
+   "n",
+   "t"
+  ],
+  "note": true
+ },
+ "ch21-05": {
+  "kind": "parallel",
+  "theta": 67,
+  "labels": [
+   [
+    "top",
+    "ur",
+    "$67^\\circ$"
+   ],
+   [
+    "bot",
+    "ul",
+    "$x^\\circ$"
+   ]
+  ],
+  "names": [
+   "p",
+   "q",
+   "r"
+  ],
+  "note": true
+ },
+ "ch21-06": {
+  "kind": "xangles",
+  "top": "1",
+  "bottom": "2",
+  "note": true
+ },
+ "ch21-16": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "poly",
+    "pts": {
+     "P": [
+      0,
+      0
+     ],
+     "R": [
+      2.4,
+      0
+     ],
+     "Q": [
+      2.4,
+      1.3
+     ]
+    },
+    "labels": [
+     [
+      "P",
+      "below left"
+     ],
+     [
+      "R",
+      "below right"
+     ],
+     [
+      "Q",
+      "above right"
+     ]
+    ],
+    "sides": [],
+    "right": [
+     "R",
+     "P",
+     "Q"
+    ],
+    "note": true,
+    "extra": ""
+   },
+   {
+    "kind": "poly",
+    "pts": {
+     "S": [
+      0,
+      0
+     ],
+     "U": [
+      1.6,
+      0
+     ],
+     "T": [
+      1.6,
+      0.87
+     ]
+    },
+    "labels": [
+     [
+      "S",
+      "below left"
+     ],
+     [
+      "U",
+      "below right"
+     ],
+     [
+      "T",
+      "above right"
+     ]
+    ],
+    "sides": [],
+    "right": [
+     "U",
+     "S",
+     "T"
+    ],
+    "note": true,
+    "extra": ""
+   }
+  ],
+  "note": true
+ },
+ "ch21-20": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "poly",
+    "pts": {
+     "A": [
+      0,
+      0
+     ],
+     "B": [
+      2.8,
+      0
+     ],
+     "C": [
+      0,
+      1.8
+     ]
+    },
+    "labels": [],
+    "sides": [
+     [
+      "A",
+      "B",
+      "$b$",
+      "below"
+     ],
+     [
+      "A",
+      "C",
+      "$a$",
+      "left"
+     ],
+     [
+      "B",
+      "C",
+      "$c$",
+      "above right"
+     ]
+    ],
+    "right": [
+     "A",
+     "B",
+     "C"
+    ],
+    "note": true,
+    "extra": ""
+   }
+  ],
+  "note": true
+ },
+ "ch22-03": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "poly",
+    "pts": {
+     "A": [
+      0,
+      0
+     ],
+     "C": [
+      3.2,
+      0
+     ],
+     "B": [
+      3.2,
+      1.7
+     ]
+    },
+    "labels": [
+     [
+      "A",
+      "below left"
+     ],
+     [
+      "C",
+      "below right"
+     ],
+     [
+      "B",
+      "above right"
+     ]
+    ],
+    "sides": [
+     [
+      "A",
+      "C",
+      "15",
+      "below"
+     ],
+     [
+      "C",
+      "B",
+      "8",
+      "right"
+     ],
+     [
+      "A",
+      "B",
+      "17",
+      "above left"
+     ]
+    ],
+    "right": [
+     "C",
+     "A",
+     "B"
+    ],
+    "note": true,
+    "extra": ""
+   }
+  ],
+  "note": true
+ },
+ "ch22-04": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "poly",
+    "pts": {
+     "P": [
+      0,
+      0
+     ],
+     "Q": [
+      3,
+      0
+     ],
+     "R": [
+      3,
+      2.2
+     ]
+    },
+    "labels": [
+     [
+      "P",
+      "below left"
+     ],
+     [
+      "Q",
+      "below right"
+     ],
+     [
+      "R",
+      "above right"
+     ]
+    ],
+    "sides": [
+     [
+      "P",
+      "Q",
+      "21",
+      "below"
+     ],
+     [
+      "Q",
+      "R",
+      "20",
+      "right"
+     ],
+     [
+      "P",
+      "R",
+      "29",
+      "above left"
+     ]
+    ],
+    "right": [
+     "Q",
+     "P",
+     "R"
+    ],
+    "note": true,
+    "extra": ""
+   }
+  ],
+  "note": true
+ },
+ "ch22-06": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "poly",
+    "pts": {
+     "A": [
+      0,
+      0
+     ],
+     "C": [
+      1.5,
+      0
+     ],
+     "B": [
+      1.5,
+      2.6
+     ]
+    },
+    "labels": [
+     [
+      "A",
+      "below left"
+     ],
+     [
+      "C",
+      "below right"
+     ],
+     [
+      "B",
+      "above right"
+     ]
+    ],
+    "sides": [
+     [
+      "C",
+      "B",
+      "12",
+      "right"
+     ],
+     [
+      "A",
+      "B",
+      "13",
+      "above left"
+     ]
+    ],
+    "right": [
+     "C",
+     "A",
+     "B"
+    ],
+    "note": true,
+    "extra": ""
+   }
+  ],
+  "note": true
+ },
+ "ch23-01": {
+  "kind": "sector",
+  "angle": 60,
+  "angleLabel": "$60^\\circ$",
+  "radiusLabel": "12",
+  "A": "A",
+  "B": "B",
+  "O": "O",
+  "note": true
+ },
+ "ch23-13": {
+  "kind": "graph",
+  "lines": [],
+  "xr": [
+   -4,
+   8
+  ],
+  "yr": [
+   -4,
+   6
+  ],
+  "step": 2,
+  "ystep": 2,
+  "extra": "\\draw[accent,line width=1.1pt] (axis cs:2,1) circle [radius=3];\\fill (axis cs:2,1) circle (1.5pt);",
+  "opts": ",axis equal image"
+ },
+ "ch22-n01": {
+  "kind": "poly",
+  "pts": {
+   "D": [
+    0,
+    2.25
+   ],
+   "E": [
+    0,
+    0
+   ],
+   "F": [
+    3,
+    0
+   ]
+  },
+  "labels": [
+   [
+    "D",
+    "above left"
+   ],
+   [
+    "E",
+    "below left"
+   ],
+   [
+    "F",
+    "below right"
+   ]
+  ],
+  "sides": [
+   [
+    "D",
+    "E",
+    "9",
+    "left"
+   ],
+   [
+    "E",
+    "F",
+    "12",
+    "below"
+   ],
+   [
+    "D",
+    "F",
+    "15",
+    "above right"
+   ]
+  ],
+  "right": [
+   "E",
+   "D",
+   "F"
+  ]
+ },
+ "ch22-n07": {
+  "kind": "poly",
+  "pts": {
+   "P": [
+    0,
+    1
+   ],
+   "Q": [
+    0,
+    0
+   ],
+   "R": [
+    2.4,
+    0
+   ]
+  },
+  "labels": [
+   [
+    "P",
+    "above left"
+   ],
+   [
+    "Q",
+    "below left"
+   ],
+   [
+    "R",
+    "below right"
+   ]
+  ],
+  "sides": [
+   [
+    "P",
+    "Q",
+    "5",
+    "left"
+   ],
+   [
+    "Q",
+    "R",
+    "12",
+    "below"
+   ],
+   [
+    "P",
+    "R",
+    "13",
+    "above right"
+   ]
+  ],
+  "right": [
+   "Q",
+   "P",
+   "R"
+  ]
+ },
+ "ch22-n13": {
+  "kind": "poly",
+  "pts": {
+   "J": [
+    2,
+    0
+   ],
+   "K": [
+    0,
+    0
+   ],
+   "L": [
+    0,
+    2.1
+   ]
+  },
+  "labels": [
+   [
+    "J",
+    "below right"
+   ],
+   [
+    "K",
+    "below left"
+   ],
+   [
+    "L",
+    "above left"
+   ]
+  ],
+  "sides": [
+   [
+    "J",
+    "K",
+    "20",
+    "below"
+   ],
+   [
+    "K",
+    "L",
+    "21",
+    "left"
+   ],
+   [
+    "J",
+    "L",
+    "29",
+    "above right"
+   ]
+  ],
+  "right": [
+   "K",
+   "J",
+   "L"
+  ]
+ },
+ "ch23-n05": {
+  "kind": "sector",
+  "angle": 90,
+  "angleLabel": "$90^\\circ$",
+  "radiusLabel": "8",
+  "A": "A",
+  "B": "B",
+  "O": "O"
+ },
+ "ch23-n13": {
+  "kind": "graph",
+  "lines": [],
+  "xr": [
+   -5,
+   3
+  ],
+  "yr": [
+   -2,
+   6
+  ],
+  "step": 1,
+  "ystep": 1,
+  "extra": "\\draw[accent,line width=1.1pt] (axis cs:-1,2) circle [radius=3];\\fill (axis cs:-1,2) circle (1.5pt);",
+  "opts": ",axis equal image"
+ },
+ "ch20-n02": {
+  "kind": "poly",
+  "pts": {
+   "A": [
+    0,
+    0
+   ],
+   "B": [
+    3.2,
+    0
+   ],
+   "C": [
+    3.2,
+    1.2
+   ],
+   "D": [
+    1.2,
+    1.2
+   ],
+   "E": [
+    1.2,
+    2.8
+   ],
+   "F": [
+    0,
+    2.8
+   ]
+  },
+  "labels": [],
+  "sides": [
+   [
+    "A",
+    "B",
+    "8",
+    "below"
+   ],
+   [
+    "B",
+    "C",
+    "3",
+    "right"
+   ],
+   [
+    "E",
+    "F",
+    "3",
+    "above"
+   ],
+   [
+    "F",
+    "A",
+    "7",
+    "left"
+   ]
+  ]
+ },
+ "ch20-n05": {
+  "kind": "poly",
+  "pts": {
+   "A": [
+    0,
+    0
+   ],
+   "B": [
+    3.2,
+    0
+   ],
+   "C": [
+    2.6,
+    1.4
+   ],
+   "D": [
+    0.6,
+    1.4
+   ]
+  },
+  "labels": [
+   [
+    "A",
+    "below left"
+   ],
+   [
+    "B",
+    "below right"
+   ],
+   [
+    "C",
+    "above right"
+   ],
+   [
+    "D",
+    "above left"
+   ]
+  ],
+  "sides": [
+   [
+    "A",
+    "B",
+    "16",
+    "below"
+   ],
+   [
+    "D",
+    "C",
+    "10",
+    "above"
+   ]
+  ],
+  "note": true
+ },
+ "ch21-n01": {
+  "kind": "parallel",
+  "theta": 63,
+  "labels": [
+   [
+    "top",
+    "ur",
+    "$63^\\circ$"
+   ],
+   [
+    "bot",
+    "lr",
+    "$x^\\circ$"
+   ]
+  ],
+  "names": [
+   "m",
+   "n",
+   "t"
+  ],
+  "note": true
+ },
+ "ch21-n07": {
+  "kind": "row",
+  "figs": [
+   {
+    "kind": "poly",
+    "pts": {
+     "A": [
+      0,
+      0
+     ],
+     "B": [
+      1.8,
+      0
+     ],
+     "C": [
+      0.6,
+      1.4
+     ]
+    },
+    "labels": [
+     [
+      "A",
+      "below left"
+     ],
+     [
+      "B",
+      "below right"
+     ],
+     [
+      "C",
+      "above"
+     ]
+    ],
+    "sides": [
+     [
+      "A",
+      "B",
+      "6",
+      "below"
+     ],
+     [
+      "B",
+      "C",
+      "9",
+      "above right"
+     ]
+    ]
+   },
+   {
+    "kind": "poly",
+    "pts": {
+     "D": [
+      0,
+      0
+     ],
+     "E": [
+      3,
+      0
+     ],
+     "F": [
+      1,
+      2.33
+     ]
+    },
+    "labels": [
+     [
+      "D",
+      "below left"
+     ],
+     [
+      "E",
+      "below right"
+     ],
+     [
+      "F",
+      "above"
+     ]
+    ],
+    "sides": [
+     [
+      "D",
+      "E",
+      "10",
+      "below"
+     ],
+     [
+      "E",
+      "F",
+      "$x$",
+      "above right"
+     ]
+    ]
+   }
+  ],
+  "note": true
+ }
+}

@@ -1,0 +1,98 @@
+/* Cuaderno tokens: generated from design/tokens.json by scripts/brand/build-tokens.mjs. Do not edit by hand. */
+:root, [data-theme="light"] {
+  --paper: #F2F4F3;
+  --surface: #FFFFFF;
+  --ink: #1A2421;
+  --muted: #55635E;
+  --line: #D3DBD8;
+  --grid: #E9EEEC;
+  --control: #7F8D88;
+  --accent: #0E5E57;
+  --accent-soft: #E1EEEB;
+  --on-accent: #FFFFFF;
+  --correct: #2E6B3A;
+  --correct-soft: #E6F0E7;
+  --wrong: #9B2335;
+  --wrong-soft: #F6E6E9;
+  --focus: #0E5E57;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #111816;
+  --surface: #18211F;
+  --ink: #E6EDEA;
+  --muted: #9DB0A9;
+  --line: #2B3734;
+  --grid: #1F2A27;
+  --control: #66786F;
+  --accent: #6CC7B9;
+  --accent-soft: #16302C;
+  --on-accent: #0B1311;
+  --correct: #86D39A;
+  --correct-soft: #15281B;
+  --wrong: #FF8F9B;
+  --wrong-soft: #33191D;
+  --focus: #6CC7B9;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111816;
+    --surface: #18211F;
+    --ink: #E6EDEA;
+    --muted: #9DB0A9;
+    --line: #2B3734;
+    --grid: #1F2A27;
+    --control: #66786F;
+    --accent: #6CC7B9;
+    --accent-soft: #16302C;
+    --on-accent: #0B1311;
+    --correct: #86D39A;
+    --correct-soft: #15281B;
+    --wrong: #FF8F9B;
+    --wrong-soft: #33191D;
+    --focus: #6CC7B9;
+    color-scheme: dark;
+  }
+}
+:root {
+  --font-serif: Newsreader, Georgia, 'Times New Roman', serif;
+  --font-ui: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-math: KaTeX_Main, 'Times New Roman', serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sheet: 6px;
+  --radius-control: 8px;
+  --radius-button: 10px;
+  --radius-card: 14px;
+  --radius-full: 999px;
+  --shadow-none: none;
+  --shadow-lift: 0 1px 2px rgb(26 36 33 / 0.06), 0 4px 16px rgb(26 36 33 / 0.06);
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --grid-cell: 24px;
+  --grid-cell-phone: 22px;
+}
+.type-display { font-family: var(--font-serif); font-size: clamp(36px, 5vw + 12px, 64px); line-height: 1.08; font-weight: 400; letter-spacing: -0.015em; }
+.type-heading { font-family: var(--font-serif); font-size: clamp(28px, 2vw + 18px, 38px); line-height: 1.15; font-weight: 400; }
+.type-entry { font-family: var(--font-serif); font-size: clamp(21px, 1.2vw + 15px, 30px); line-height: 1.2; font-weight: 400; }
+.type-statement { font-family: var(--font-serif); font-size: clamp(18px, 0.4vw + 16px, 21px); line-height: 1.5; font-weight: 400; }
+.type-statement-kids { font-family: var(--font-serif); font-size: clamp(20px, 0.5vw + 17.5px, 25px); line-height: 1.4; font-weight: 400; }
+.type-caption { font-family: var(--font-serif); font-size: clamp(15px, 0.3vw + 14px, 18px); line-height: 1.4; font-weight: 400; font-style: italic; }
+.type-numeral { font-family: var(--font-serif); font-size: clamp(30px, 1vw + 26px, 40px); line-height: 1; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
+.type-score { font-family: var(--font-serif); font-size: clamp(96px, 10vw + 40px, 180px); line-height: 1; font-weight: 400; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.type-body { font-family: var(--font-ui); font-size: 16px; line-height: 1.55; font-weight: 400; }
+.type-ui { font-family: var(--font-ui); font-size: 15px; line-height: 1.3; font-weight: 500; }
+.type-small { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; font-weight: 400; }
+.type-label { font-family: var(--font-ui); font-size: 13px; line-height: 1.4; font-weight: 400; }
