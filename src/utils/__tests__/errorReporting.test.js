@@ -78,9 +78,25 @@ describe('initErrorReporting', () => {
     expect(opts).not.toHaveProperty('replaysSessionSampleRate');
     expect(opts).not.toHaveProperty('replaysOnErrorSampleRate');
     expect(opts.beforeSend).toBe(scrubEvent);
+    const ignored = (message) => opts.ignoreErrors.some((pattern) => (
+      typeof pattern === 'string' ? message.includes(pattern) : pattern.test(message)
+    ));
+    expect(ignored('Failed to fetch')).toBe(true);
+    expect(ignored('Failed to fetch dynamically imported module')).toBe(false);
 
     const defaults = ['Breadcrumbs', 'Console', 'BrowserSession', 'GlobalHandlers'].map((name) => ({ name }));
     expect(opts.integrations(defaults).map((i) => i.name)).toEqual(['Breadcrumbs', 'GlobalHandlers']);
+  });
+
+  it('captures a root crash during SDK startup exactly once', async () => {
+    vi.stubEnv('VITE_SENTRY_DSN', 'https://key@o1.ingest.sentry.io/1');
+    const { initErrorReporting, captureError } = await load();
+    const ready = initErrorReporting();
+    const error = new Error('Early render failure');
+    const reference = '0123456789abcdef0123456789abcdef';
+    captureError(error, { boundary: 'root' }, reference);
+    await ready;
+    expect(sentryMock.captureException).toHaveBeenCalledExactlyOnceWith(error, { event_id: reference });
   });
 
   it('setUser forwards only the id, and null on logout', async () => {

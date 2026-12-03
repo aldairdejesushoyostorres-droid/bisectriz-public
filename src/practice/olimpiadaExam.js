@@ -1,3 +1,4 @@
+import { browserStorage } from '../app/browserStorage';
 // The timed "Olimpiada" exam (PLAN F4-3), scored olympiad-style: every problem is
 // worth 3, 4 or 5 points by difficulty, a wrong answer loses a quarter of its value,
 // a blank one neither adds nor loses, and the student starts with one point per
@@ -105,7 +106,7 @@ export function normalizeExams(raw) {
     .map(({ date, grade, score, max, right, wrong, blank }) => ({ date, grade, score, max, right, wrong, blank }));
 }
 
-export function loadExams(storage = globalThis.localStorage) {
+export function loadExams(storage = browserStorage()) {
   try {
     const raw = storage?.getItem(KEY);
     return raw ? normalizeExams(JSON.parse(raw)) : [];
@@ -115,7 +116,7 @@ export function loadExams(storage = globalThis.localStorage) {
 }
 
 /** Add a finished exam (newest first, the last 10 kept); false when the device refused. */
-export function saveExam(run, { now = new Date(), storage = globalThis.localStorage } = {}) {
+export function saveExam(run, { now = new Date(), storage = browserStorage() } = {}) {
   const entry = { ...run, date: dayKey(now) };
   if (!isRun(entry)) return false;
   try {
@@ -129,7 +130,7 @@ export function saveExam(run, { now = new Date(), storage = globalThis.localStor
 }
 
 /** Put back the runs joined with the cloud copy (src/account). */
-export function replaceExams(runs, storage = globalThis.localStorage) {
+export function replaceExams(runs, storage = browserStorage()) {
   try {
     storage.setItem(KEY, JSON.stringify({ v: EXAM_VERSION, runs }));
   } catch {

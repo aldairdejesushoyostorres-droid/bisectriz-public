@@ -1,3 +1,4 @@
+import { browserStorage } from '../app/browserStorage';
 // The SAT mock test (PLAN F3-5): two modules of 22 exercises, 35 minutes each, like
 // the Digital SAT math section. Module 1 mixes the three levels; module 2 is easier
 // or harder depending on module 1. The score is an estimate on the 200–800 scale
@@ -140,7 +141,7 @@ export function normalizeMocks(raw) {
     .map(({ date, score, route, right1, right2 }) => ({ date, score, route, right1, right2 }));
 }
 
-export function loadMocks(storage = globalThis.localStorage) {
+export function loadMocks(storage = browserStorage()) {
   try {
     const raw = storage?.getItem(KEY);
     return raw ? normalizeMocks(JSON.parse(raw)) : [];
@@ -150,7 +151,7 @@ export function loadMocks(storage = globalThis.localStorage) {
 }
 
 /** Add a finished mock (newest first, the last 10 kept); false when the device refused. */
-export function saveMock(run, { now = new Date(), storage = globalThis.localStorage } = {}) {
+export function saveMock(run, { now = new Date(), storage = browserStorage() } = {}) {
   const entry = { ...run, date: dayKey(now) };
   if (!isRun(entry)) return false;
   try {
@@ -164,7 +165,7 @@ export function saveMock(run, { now = new Date(), storage = globalThis.localStor
 }
 
 /** Put back the runs joined with the cloud copy (src/account). */
-export function replaceMocks(runs, storage = globalThis.localStorage) {
+export function replaceMocks(runs, storage = browserStorage()) {
   try {
     storage.setItem(KEY, JSON.stringify({ v: MOCK_VERSION, runs }));
   } catch {

@@ -1,3 +1,4 @@
+import { browserStorage } from '../app/browserStorage';
 // What accounts leave on this device. No Supabase here: the home page reads it on
 // every visit, and a visitor without an account must never download the client.
 
@@ -17,12 +18,12 @@ function removeKeys(prefixes, storage) {
 }
 
 /** Progress and results, not the session (after signing out, or for another person). */
-export const clearLocalProgress = (storage = globalThis.localStorage) => removeKeys(PROGRESS_PREFIXES, storage);
+export const clearLocalProgress = (storage = browserStorage()) => removeKeys(PROGRESS_PREFIXES, storage);
 
 /** Everything personal, the session included. */
-export const clearLocalAppData = (storage = globalThis.localStorage) => removeKeys([...PROGRESS_PREFIXES, SESSION_PREFIX], storage);
+export const clearLocalAppData = (storage = browserStorage()) => removeKeys([...PROGRESS_PREFIXES, SESSION_PREFIX], storage);
 
-export function hasStoredSession(storage = globalThis.localStorage) {
+export function hasStoredSession(storage = browserStorage()) {
   try {
     return Object.keys(storage).some((k) => /^sb-.+-auth-token$/.test(k));
   } catch {
@@ -56,7 +57,7 @@ export function linkTokens(url = globalThis.location?.href ?? '') {
  * (a shared computer whose session ended without signing out), it is cleared
  * first, so one student's answers never join another's account.
  */
-export function claimDevice(userId, storage = globalThis.localStorage) {
+export function claimDevice(userId, storage = browserStorage()) {
   try {
     const owner = storage.getItem(OWNER_KEY);
     if (owner && owner !== userId) clearLocalProgress(storage);

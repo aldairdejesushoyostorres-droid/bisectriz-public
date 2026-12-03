@@ -12,6 +12,11 @@ export default {
     of: 'de',
     index: 'Índice',
   },
+  routeLoad: {
+    title: 'No se pudo cargar esta página',
+    body: 'Comprueba tu conexión y recarga la página para intentarlo de nuevo.',
+    reload: 'Recargar página',
+  },
   greeting: {
     morning: 'Buenos días.',
     afternoon: 'Buenas tardes.',

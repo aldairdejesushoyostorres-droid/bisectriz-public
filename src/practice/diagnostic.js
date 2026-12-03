@@ -1,3 +1,4 @@
+import { browserStorage } from '../app/browserStorage';
 // The SAT diagnostic (PLAN F3-4): one Normal-level exercise per Digital SAT skill
 // (19), then a study plan by skill. What it found lives on the device, apart from
 // the practice progress (whose answers it also records, like any session):
@@ -71,7 +72,7 @@ export function normalizeDiagnostic(raw) {
   return Object.keys(skills).length ? { v: DIAGNOSTIC_VERSION, date: raw.date, skills } : null;
 }
 
-export function loadDiagnostic(storage = globalThis.localStorage) {
+export function loadDiagnostic(storage = browserStorage()) {
   try {
     const raw = storage?.getItem(KEY);
     return raw ? normalizeDiagnostic(JSON.parse(raw)) : null;
@@ -81,7 +82,7 @@ export function loadDiagnostic(storage = globalThis.localStorage) {
 }
 
 /** Save; returns false when the device refused (full or blocked storage). */
-export function saveDiagnostic(skills, { now = new Date(), storage = globalThis.localStorage } = {}) {
+export function saveDiagnostic(skills, { now = new Date(), storage = browserStorage() } = {}) {
   const clean = normalizeDiagnostic({ v: DIAGNOSTIC_VERSION, date: dayKey(now), skills });
   if (!clean) return false;
   try {
@@ -94,7 +95,7 @@ export function saveDiagnostic(skills, { now = new Date(), storage = globalThis.
 }
 
 /** Put back a diagnostic joined with the cloud copy (src/account). */
-export function replaceDiagnostic(diagnostic, storage = globalThis.localStorage) {
+export function replaceDiagnostic(diagnostic, storage = browserStorage()) {
   const clean = normalizeDiagnostic(diagnostic);
   if (!clean) return;
   try {

@@ -7,25 +7,26 @@ import PathPage from './PathPage';
 import LegalPage from '../legal/LegalPage';
 import AboutPage from '../about/AboutPage';
 import PracticeFrame from './PracticeFrame';
+import lazyRoute from './lazyRoute';
 
 // The component gallery, in development only (never in a build).
 const UIKit = import.meta.env.DEV ? lazy(() => import('../dev/UIKit')) : null;
 const Samples = import.meta.env.DEV ? lazy(() => import('../dev/Samples')) : null;
 // Practice loads with its bank, on demand.
-const PracticePage = lazy(() => import('../practice/PracticePage'));
-const SatPracticePage = lazy(() => import('../practice/SatPracticePage'));
-const DiagnosticPage = lazy(() => import('../practice/DiagnosticPage'));
-const PlanPage = lazy(() => import('../practice/PlanPage'));
-const MockPage = lazy(() => import('../practice/MockPage'));
-const OlimpiadaExamPage = lazy(() => import('../practice/OlimpiadaExamPage'));
-const OlimpiadaPickPage = lazy(() => import('../practice/OlimpiadaPickPage'));
-const AccountPage = lazy(() => import('../account/AccountPage'));
-const WeeklyIndex = lazy(() => import('../practice/WeeklyIndex'));
-const WeeklyProblem = lazy(() => import('../practice/WeeklyProblem'));
-const StrategiesIndex = lazy(() => import('../guides/StrategiesIndex'));
-const StrategyPage = lazy(() => import('../guides/StrategyPage'));
-const GuidesIndex = lazy(() => import('../guides/GuidesIndex'));
-const GuidePage = lazy(() => import('../guides/GuidePage'));
+const PracticePage = lazyRoute(() => import('../practice/PracticePage'), 'practice');
+const SatPracticePage = lazyRoute(() => import('../practice/SatPracticePage'), 'sat-practice');
+const DiagnosticPage = lazyRoute(() => import('../practice/DiagnosticPage'), 'diagnostic');
+const PlanPage = lazyRoute(() => import('../practice/PlanPage'), 'plan');
+const MockPage = lazyRoute(() => import('../practice/MockPage'), 'mock');
+const OlimpiadaExamPage = lazyRoute(() => import('../practice/OlimpiadaExamPage'), 'olympiad-exam');
+const OlimpiadaPickPage = lazyRoute(() => import('../practice/OlimpiadaPickPage'), 'olympiad-picker');
+const AccountPage = lazyRoute(() => import('../account/AccountPage'), 'account');
+const WeeklyIndex = lazyRoute(() => import('../practice/WeeklyIndex'), 'weekly-index');
+const WeeklyProblem = lazyRoute(() => import('../practice/WeeklyProblem'), 'weekly-problem');
+const StrategiesIndex = lazyRoute(() => import('../guides/StrategiesIndex'), 'strategies-index');
+const StrategyPage = lazyRoute(() => import('../guides/StrategyPage'), 'strategy');
+const GuidesIndex = lazyRoute(() => import('../guides/GuidesIndex'), 'guides-index');
+const GuidePage = lazyRoute(() => import('../guides/GuidePage'), 'guide');
 
 export default function AppRoutes() {
   return (

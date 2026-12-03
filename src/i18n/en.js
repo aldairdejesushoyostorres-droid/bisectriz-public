@@ -12,6 +12,11 @@ export default {
     of: 'of',
     index: 'Index',
   },
+  routeLoad: {
+    title: 'This page could not load',
+    body: 'Check your connection and reload the page to try again.',
+    reload: 'Reload page',
+  },
   greeting: {
     morning: 'Good morning.',
     afternoon: 'Good afternoon.',

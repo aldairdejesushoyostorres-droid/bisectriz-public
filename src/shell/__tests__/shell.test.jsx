@@ -7,6 +7,7 @@ import { LanguageProvider } from '../../i18n';
 import { emptyProgress, recordAttempt } from '../../practice/progress';
 import { loadProgress, saveProgress } from '../../practice/storage';
 import AppRoutes from '../AppRoutes';
+import { AccountProvider } from '../../account/AccountProvider';
 
 const setBrowserLanguages = (languages) => {
   Object.defineProperty(window.navigator, 'languages', { value: languages, configurable: true });
@@ -33,6 +34,29 @@ beforeEach(() => {
 afterEach(() => setBrowserLanguages(['en-US']));
 
 describe('app shell', () => {
+  it.each([
+    ['/', /estudiamos/i],
+    ['/repaso', /Repasa tus errores/],
+    ['/olimpiada/elegir', /Elegir/],
+  ])('renders %s when the browser denies the storage getter', async (path, heading) => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() { throw new DOMException('Storage unavailable', 'SecurityError'); },
+    });
+    try {
+      render(
+        <ThemeProvider><LanguageProvider><AccountProvider>
+          <MemoryRouter initialEntries={[path]}><AppRoutes /></MemoryRouter>
+        </AccountProvider></LanguageProvider></ThemeProvider>,
+      );
+      expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
+      expect(saveProgress('sat', emptyProgress())).toBe(false);
+    } finally {
+      Object.defineProperty(globalThis, 'localStorage', descriptor);
+    }
+  });
+
   it('offers signing in from every page, without asking for it', () => {
     renderApp();
     expect(screen.getByRole('link', { name: 'Entrar' })).toHaveAttribute('href', '/cuenta');

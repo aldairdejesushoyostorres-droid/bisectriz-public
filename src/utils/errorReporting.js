@@ -19,6 +19,8 @@
 
 let _sentry = null;
 let _initialized = false;
+// Retain a few early crashes in memory only while the optional SDK loads.
+let startupErrors = null;
 
 // Integrations dropped from Sentry's defaults (see getDefaultIntegrations):
 // Console records console.* calls as breadcrumbs; BrowserSession sends a ping
@@ -71,6 +73,7 @@ export async function initErrorReporting() {
 
   const dsn = import.meta.env.VITE_SENTRY_DSN;
   if (!dsn) return;
+  startupErrors = [];
 
   try {
     // Separate chunk: only downloaded when reporting is configured.
@@ -93,10 +96,8 @@ export async function initErrorReporting() {
         // Browser extensions
         /Extensions/i,
         /chrome-extension/i,
-        // Network errors (handled by the app)
-        'Failed to fetch',
-        'Load failed',
-        'NetworkError',
+        // Ordinary fetch failures. Keep module-specific failures reported by lazyRoute.
+        /^(?:Failed to fetch|Load failed|NetworkError(?: when attempting to fetch resource\.)?)$/i,
         // ResizeObserver (benign browser noise)
         'ResizeObserver loop',
       ],
@@ -104,8 +105,11 @@ export async function initErrorReporting() {
       beforeSend: scrubEvent,
     });
     _sentry = Sentry;
+    for (const [error, context, reference] of startupErrors) captureError(error, context, reference);
   } catch {
     // Reporting is optional — never let it break the app.
+  } finally {
+    startupErrors = null;
   }
 }
 
@@ -114,7 +118,7 @@ export async function initErrorReporting() {
  * @param {Error} error
  * @param {Record<string, string>} [context] - Extra context tags
  */
-export function captureError(error, context) {
+export function captureError(error, context, reference) {
   if (_sentry) {
     _sentry.withScope((scope) => {
       if (context) {
@@ -122,8 +126,10 @@ export function captureError(error, context) {
           scope.setTag(key, value);
         });
       }
-      _sentry.captureException(error);
+      _sentry.captureException(error, reference ? { event_id: reference } : undefined);
     });
+  } else if (startupErrors && startupErrors.length < 8) {
+    startupErrors.push([error, context, reference]);
   }
 }
 

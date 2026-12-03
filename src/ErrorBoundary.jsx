@@ -5,7 +5,7 @@ import { captureError } from './utils/errorReporting';
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null, errorInfo: null };
+    this.state = { hasError: false, error: null, errorInfo: null, reference: null };
   }
 
   // eslint-disable-next-line no-unused-vars
@@ -14,8 +14,9 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    this.setState({ error, errorInfo });
-    captureError(error, { boundary: 'root', component: errorInfo?.componentStack?.slice(0, 200) || 'unknown' });
+    const reference = globalThis.crypto?.randomUUID?.().replaceAll('-', '');
+    this.setState({ error, errorInfo, reference });
+    captureError(error, { boundary: 'root', component: errorInfo?.componentStack?.slice(0, 200) || 'unknown' }, reference);
   }
 
   handleReload = () => {
@@ -23,7 +24,7 @@ class ErrorBoundary extends React.Component {
   };
 
   handleReset = () => {
-    this.setState({ hasError: false, error: null, errorInfo: null });
+    this.setState({ hasError: false, error: null, errorInfo: null, reference: null });
   };
 
   render() {
@@ -40,7 +41,7 @@ class ErrorBoundary extends React.Component {
             </h1>
             
             <p className="text-slate-600 mb-8">
-              The app encountered an unexpected error. Don't worry, your progress has been saved automatically.
+              This page could not be displayed. You can try opening it again.
             </p>
 
             {import.meta.env.DEV && this.state.error && (
@@ -74,6 +75,7 @@ class ErrorBoundary extends React.Component {
 
             <p className="text-sm text-slate-400 mt-8">
               If this problem persists, please contact support.
+              {this.state.reference && <span className="block">Referencia / Reference: <code>{this.state.reference}</code></span>}
             </p>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { browserStorage } from '../app/browserStorage';
 // The cloud copy of one path: its progress plus the results saved apart on the
 // device (diagnostic and mocks for the SAT, exams for the Olimpiada). One JSON
 // document per path (supabase/schema.sql, table `progress`, capped at 256 KB).
@@ -9,7 +10,7 @@ import { loadProgress, saveProgress } from '../practice/storage';
 
 const KEEP_RUNS = 10;
 
-export function localDoc(module, storage = globalThis.localStorage) {
+export function localDoc(module, storage = browserStorage()) {
   const doc = loadProgress(module, storage);
   if (module === 'sat') {
     doc.diagnostic = loadDiagnostic(storage);
@@ -57,7 +58,7 @@ export function mergeDocs(module, local, cloud) {
   return merged;
 }
 
-export function writeDoc(module, doc, storage = globalThis.localStorage) {
+export function writeDoc(module, doc, storage = browserStorage()) {
   saveProgress(module, doc, storage);
   if (module === 'sat') {
     if (doc.diagnostic?.v === DIAGNOSTIC_VERSION) replaceDiagnostic(doc.diagnostic, storage);
