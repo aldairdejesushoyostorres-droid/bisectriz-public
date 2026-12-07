@@ -2,8 +2,8 @@
 // waits for it: saving stays local, and this follows behind, at most once every 5 s
 // (the database refuses two writes to a row within 2 s).
 //
-// Every pass reads the cloud first and merges, so two devices never overwrite each
-// other. Merging is safe to repeat: it only keeps what either copy holds.
+// Each conditional write uses the version read at the start of the pass.
+// A competing write leaves the module pending for a fresh read and merge.
 import { onLocalChange } from '../practice/changes';
 import { MODULES, PROGRESS_VERSION } from '../practice/progress';
 import { isEmptyDoc, localDoc, mergeDocs, sameDoc, writeDoc } from './cloudDoc';
@@ -35,10 +35,11 @@ export function createSync({ api, userId, onState = () => {}, storage = globalTh
     onState({ status: 'syncing' });
     try {
       const rows = await api.pull(userId, modules);
-      const cloudCopies = new Map(rows.map((row) => [row.module, row.data]));
+      const cloudCopies = new Map(rows.map((row) => [row.module, row]));
       for (const module of modules) {
         if (stopped) return false;
-        const cloud = cloudCopies.get(module) ?? null;
+        const row = cloudCopies.get(module);
+        const cloud = row?.data ?? null;
         // Written by a newer version of the app: leave it alone until this one updates.
         if (cloud && cloud.v > PROGRESS_VERSION) continue;
         // No await from the read to the write: an answer saved meanwhile cannot be lost.
@@ -53,8 +54,10 @@ export function createSync({ api, userId, onState = () => {}, storage = globalTh
           }
         }
         if (sameDoc(merged, cloud) || (!cloud && isEmptyDoc(merged))) continue;
-        await api.push(userId, module, merged);
+        const saved = await api.push(userId, module, merged, row ? row.updated_at : null);
+        if (!saved) dirty.add(module);
       }
+      if (stopped || dirty.size) return false;
       lastPass = Date.now();
       onState({ status: 'saved' });
       return true;

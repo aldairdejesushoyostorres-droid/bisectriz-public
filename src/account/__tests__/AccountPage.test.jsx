@@ -36,7 +36,7 @@ function fakeClient({ profile = CONFIRMED, session = null } = {}) {
       return client.profile;
     }),
     pullProgress: vi.fn(async () => []),
-    pushProgress: vi.fn(async () => {}),
+    pushProgress: vi.fn(async () => true),
   };
   return client;
 }
@@ -128,7 +128,7 @@ describe('a session that arrives in a link', () => {
     expect(client.acceptSession).not.toHaveBeenCalled();
     expect(client.pushProgress).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('button', { name: 'Entrar' }));
-    await waitFor(() => expect(client.pushProgress).toHaveBeenCalledWith(USER.id, 'sat', expect.anything()));
+    await waitFor(() => expect(client.pushProgress).toHaveBeenCalledWith(USER.id, 'sat', expect.anything(), null));
     expect(client.acceptSession).toHaveBeenCalledWith({ refreshToken: 'rt', user: USER });
   });
 

@@ -20,6 +20,9 @@ export default defineConfig(({ command, mode }) => {
   const isApp = entry === 'src/shell/mountApp.jsx'
 
   return {
+    define: {
+      'import.meta.env.VITE_APP_VERSION': JSON.stringify(env.VERCEL_GIT_COMMIT_SHA || env.GITHUB_SHA || env.VITE_APP_VERSION || 'local'),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),

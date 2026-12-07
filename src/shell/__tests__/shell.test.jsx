@@ -165,7 +165,8 @@ describe('legal pages', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Sin cuenta' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /a partir de los 13 años/ })).toBeInTheDocument();
     expect(screen.getByText(/Si han pasado 30 días desde que creaste tu cuenta/)).toBeInTheDocument();
-    expect(screen.getByText(/Última actualización: 27 de noviembre de 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/puede guardar un enlace a tu foto de perfil/)).toBeInTheDocument();
+    expect(screen.getByText(/Última actualización: 6 de diciembre de 2026/)).toBeInTheDocument();
     expect(document.title).toBe('Privacidad | Bisectriz');
   });
 

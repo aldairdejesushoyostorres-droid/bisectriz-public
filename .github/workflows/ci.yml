@@ -76,6 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint, test, content]
     env:
+      VITE_FULL_APP: 'true'
       # Dummy values so Vite build doesn't fail on env validation
       VITE_SUPABASE_URL: https://placeholder.supabase.co
       VITE_SUPABASE_ANON_KEY: placeholder-key-for-ci-build
@@ -89,6 +90,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/release/check-built-app.mjs
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
