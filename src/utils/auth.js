@@ -77,11 +77,23 @@ export const renameProfile = async (userId, displayName) => check(
 );
 
 export const pullProgress = async (userId, modules) => check(
-  await supabase.from('progress').select('module, data').eq('user_id', userId).in('module', modules),
+  await supabase.from('progress').select('module, data, updated_at').eq('user_id', userId).in('module', modules),
 );
 
-export const pushProgress = async (userId, module, data) => check(
-  await supabase.from('progress').upsert({ user_id: userId, module, data }, { onConflict: 'user_id,module' }),
-);
+// Return false if another device wrote since our read. Keep the server timestamp
+// verbatim, including microseconds, for the conditional update.
+export async function pushProgress(userId, module, data, expectedUpdatedAt) {
+  const table = supabase.from('progress');
+  if (expectedUpdatedAt === null) {
+    const result = await table.insert({ user_id: userId, module, data });
+    if (result.error?.code === '23505') return false;
+    check(result);
+    return true;
+  }
+  const updated = check(await table.update({ data })
+    .eq('user_id', userId).eq('module', module).eq('updated_at', expectedUpdatedAt)
+    .select('module'));
+  return updated.length === 1;
+}
 
 export const onAuthChange = (callback) => supabase.auth.onAuthStateChange(callback);

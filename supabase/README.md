@@ -20,7 +20,7 @@ Set the project URL and publishable key in `.env.local` using `.env.example`.
 - Signing up creates an empty profile (no name, nothing copied from Google).
 - Call `rpc('confirm_age')` once the user confirms 13+; until then progress
   writes are refused by RLS (reads still work).
-- Progress: upsert `{ user_id, module: 'sat' | 'olympiad' | 'primary', data }`.
+- Progress: read `module, data, updated_at` for the owner. Insert a missing row, or update its data only if the owner, module and original `updated_at` match. On a duplicate insert or an update returning zero rows, read again and merge the pending local progress before retrying.
   `data` is a JSON object ≤ 256 KB. Writes to the same row less than 2 s apart
   fail with `too_many_writes` (SQLSTATE 54000): debounce syncs (≥ 5 s) and
   retry later on that error.

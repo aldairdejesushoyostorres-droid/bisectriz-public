@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Cuaderno tokens: design/tokens.json -> src/styles/brand-tokens.css (CSS variables,
 // light + dark) and src/styles/brand-theme.css (Tailwind 4 @theme mapping).
 //   node scripts/brand/build-tokens.mjs          write both files

@@ -4,7 +4,7 @@
 // Contact address: the owner's personal Gmail (control-center decision, 1 nov 2026).
 import { BRAND_NAME } from '../brand/name';
 
-export const UPDATED = { privacy: '2026-11-27', terms: '2026-11-27' };
+export const UPDATED = { privacy: '2026-12-06', terms: '2026-11-27' };
 export const CONTACT_EMAIL = 'aldairdejesushoyostorres@gmail.com';
 
 const B = BRAND_NAME;
@@ -21,7 +21,7 @@ export const LEGAL = {
         ] },
         { title: 'Con cuenta (opcional, a partir de los 13 años)', body: [
           'Si creas una cuenta guardamos: tu correo (para iniciar sesión), un nombre si decides ponerlo, la fecha en que confirmaste tener 13 años o más, y tu progreso, para que lo tengas en todos tus dispositivos.',
-          'Si entras con Google, Google nos confirma tu correo; no guardamos tu foto ni tus contactos.',
+          'Si entras con Google, Google confirma tu correo. Supabase, el servicio que gestiona el acceso, puede guardar un enlace a tu foto de perfil de Google. Bisectriz no muestra esa foto ni solicita acceso a tus contactos.',
           'Al iniciar sesión, el progreso de ese dispositivo se une al de tu cuenta. Al cerrar sesión, se borra del dispositivo y sigue en tu cuenta.',
           'Si han pasado 30 días desde que creaste tu cuenta y todavía no has confirmado tu edad ni tienes progreso guardado en la nube, eliminamos la cuenta incompleta.',
           'Puedes borrar tu cuenta cuando quieras desde la app: se borran la cuenta y todo su progreso.',
@@ -76,7 +76,7 @@ export const LEGAL = {
         ] },
         { title: 'With an account (optional, 13 and older only)', body: [
           'If you create an account we store: your email (to sign in), a name if you choose to add one, the date you confirmed you are 13 or older, and your progress, so you have it on all your devices.',
-          "If you sign in with Google, Google confirms your email; we don't store your photo or your contacts.",
+          'If you sign in with Google, Google confirms your email. Supabase, the service that manages sign-in, may store a link to your Google profile photo. Bisectriz does not display the photo or request access to your contacts.',
           'When you sign in, the progress on that device joins your account. When you sign out, it is erased from the device and stays in your account.',
           'If 30 days have passed since you created your account and you still have neither confirmed your age nor saved any progress to the cloud, we delete the incomplete account.',
           'You can delete your account at any time from the app: the account and all its progress are erased.',

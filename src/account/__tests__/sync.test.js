@@ -12,13 +12,19 @@ const MOCK = { score: 600, route: 'harder', right1: 15, right2: 12 };
 
 // The cloud as the app sees it: rows per module, and every write recorded.
 function fakeCloud(rows = {}) {
+  const versions = new Map(Object.keys(rows).map((module) => [module, 1]));
   const cloud = {
     rows,
     pushes: [],
-    pull: vi.fn(async (_user, modules) => modules.filter((m) => cloud.rows[m]).map((module) => ({ module, data: cloud.rows[module] }))),
-    push: vi.fn(async (_user, module, data) => {
+    pull: vi.fn(async (_user, modules) => modules.filter((m) => cloud.rows[m]).map((module) => ({
+      module, data: cloud.rows[module], updated_at: versions.get(module),
+    }))),
+    push: vi.fn(async (_user, module, data, expectedVersion) => {
+      if ((versions.get(module) ?? null) !== expectedVersion) return false;
+      versions.set(module, (expectedVersion ?? 0) + 1);
       cloud.pushes.push(module);
       cloud.rows[module] = JSON.parse(JSON.stringify(data));
+      return true;
     }),
   };
   return cloud;
@@ -50,6 +56,37 @@ const go = async (cloud, onState) => {
 };
 
 describe('joining the device and the cloud', () => {
+  it.each([false, true])('keeps both devices’ answers after competing writes (existing row: %s)', async (existing) => {
+    const cloud = fakeCloud(existing ? { sat: answered('previous') } : {});
+    sessionStorage.clear();
+    const devices = [localStorage, sessionStorage];
+    saveProgress('sat', answered('laptop'), devices[0]);
+    saveProgress('sat', answered('phone'), devices[1]);
+    const states = [[], []];
+    const connect = (storage, i) => {
+      const sync = createSync({ api: cloud, userId: 'u1', storage, onState: ({ status }) => states[i].push(status) });
+      running.push(sync);
+      return sync;
+    };
+    const sessions = devices.map(connect);
+    // Both pulls take their snapshots before either conditional write finishes.
+    await Promise.all(sessions.map((sync) => sync.start()));
+    expect(cloud.pushes).toEqual(['sat']);
+    expect(states[1]).not.toContain('saved');
+    expect(loadProgress('sat', devices[1]).answers.phone).toBeDefined();
+
+    await vi.advanceTimersByTimeAsync(SYNC_DELAY_MS);
+    expect(states[1].at(-1)).toBe('saved');
+    const expected = existing ? ['laptop', 'phone', 'previous'] : ['laptop', 'phone'];
+    expect(Object.keys(cloud.rows.sat.answers).sort()).toEqual(expected);
+    sessions.forEach((sync) => sync.stop());
+    for (const [i, storage] of devices.entries()) {
+      await connect(storage, i).start();
+      expect(Object.keys(loadProgress('sat', storage).answers).sort()).toEqual(expected);
+      expect(loadProgress('sat', storage).answers.phone.tries).toBe(1);
+    }
+  });
+
   it('sends what the device has to an empty account', async () => {
     saveProgress('sat', answered('q1'));
     const cloud = fakeCloud();
@@ -144,6 +181,20 @@ describe('following changes', () => {
 });
 
 describe('when it fails', () => {
+  it('keeps sign-out pending during a conflict and includes newly answered questions on retry', async () => {
+    const cloud = fakeCloud();
+    const states = [];
+    const sync = await go(cloud, ({ status }) => states.push(status));
+    saveProgress('sat', answered('one'));
+    cloud.push.mockResolvedValueOnce(false);
+    expect(await sync.flush()).toBe(false);
+    expect(states.at(-1)).toBe('syncing');
+    saveProgress('sat', answered('two', true, loadProgress('sat')));
+    expect(await sync.flush()).toBe(true);
+    expect(Object.keys(cloud.rows.sat.answers).sort()).toEqual(['one', 'two']);
+    expect(states.at(-1)).toBe('saved');
+  });
+
   it('retries after the database refuses a write too soon', async () => {
     saveProgress('sat', answered('q1'));
     const cloud = fakeCloud();
