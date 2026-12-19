@@ -137,6 +137,42 @@ const renderAt = (path, element, route) => render(
 const THIRD_WEEK = new Date(2027, 0, 20);
 
 describe('weekly pages', () => {
+  it('previews the first pair and announces the next distinct challenge', () => {
+    renderAt('/s', <WeeklyIndex now={new Date(2026, 11, 19)} />, '/s');
+    expect(screen.getByRole('heading', { name: 'Adelanto: Semana 1' })).toBeInTheDocument();
+    expect(screen.getByText(/11 de enero de 2027/)).toBeInTheDocument();
+    expect(screen.getAllByRole('link')).toHaveLength(2);
+  });
+
+  it('marks the final pair without promising an unpublished challenge', () => {
+    renderAt('/s', <WeeklyIndex now={new Date(2027, 2, 28, 23, 59)} />, '/s');
+    expect(screen.getByText(/último reto/)).toBeInTheDocument();
+    expect(screen.queryByText(/próximo reto/)).toBeNull();
+    expect(screen.getByRole('link', { name: 'Primaria' })).toHaveAttribute('href', '/semana/12/primaria');
+  });
+
+  it('archives both levels without changing any links on the next local Monday', () => {
+    renderAt('/s', <WeeklyIndex now={new Date(2027, 2, 29)} />, '/s');
+    expect(screen.getByRole('heading', { name: 'Archivo de retos semanales' })).toBeInTheDocument();
+    expect(screen.queryByText(/Esta semana/)).toBeNull();
+    const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+    expect(new Set(links).size).toBe(24);
+    expect(links[0]).toBe('/semana/12/primaria');
+    expect(links.at(-1)).toBe('/semana/1/secundaria');
+  });
+
+  it('does not promise a review or change progress after a missed weekly problem', async () => {
+    const user = userEvent.setup();
+    renderAt('/semana/1/primaria', <WeeklyProblem now={THIRD_WEEK} />, '/semana/:week/:level');
+    expect(screen.getByText(/no cuentan para tu racha/)).toBeInTheDocument();
+    const before = JSON.stringify(localStorage);
+    await user.click(screen.getAllByRole('radio')[0]);
+    await user.click(screen.getByRole('button', { name: 'Comprobar' }));
+    expect(screen.queryByText(/vuelve mañana/)).toBeNull();
+    expect(screen.getByText(/Reportar un problema/)).toBeInTheDocument();
+    expect(JSON.stringify(localStorage)).toBe(before);
+  });
+
   it('shows this week at both levels and the past ones', () => {
     renderAt('/s', <WeeklyIndex now={THIRD_WEEK} />, '/s');
     expect(screen.getByRole('heading', { level: 2, name: 'Esta semana: Semana 3' })).toBeInTheDocument();

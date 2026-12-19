@@ -54,6 +54,34 @@ describe('isAnswerCorrect', () => {
     for (const bad of ['-.66', '-.67']) expect(isAnswerCorrect(neg, bad)).toBe(false);
   });
 
+  it('preserves exact values and rejects padding, mixed numbers and near misses', () => {
+    for (const [key, wrong] of [
+      ['0.5', '00000'], ['8.5', '00008'], ['23/7', '00003'], ['-23/7', '-00003'],
+      ['2/3', '00.66'], ['2/3', '0000.'], ['.1234', '0.123'], ['0.5', '0.5000000001'],
+      ['11/2', '1 1/2'], ['1/2', '1/0'], ['100000', '100001'], ['0', '1/99999999999'],
+      ['9007199254740993', '9007199254740992'], ['1/100000', '0.000'], ['0.5', '0,,5'],
+    ]) expect(isAnswerCorrect(fr(key), wrong), key + ' vs ' + wrong).toBe(false);
+    expect(isAnswerCorrect(fr('0'), '00000')).toBe(true);
+    expect(isAnswerCorrect(fr('9007199254740993'), '9007199254740993')).toBe(true);
+    expect(isAnswerCorrect(fr('1/2'), ' 2 / 4 ')).toBe(true);
+    expect(isAnswerCorrect(fr('3', { acceptedAnswers: ['-1/2'] }), '-0.50')).toBe(true);
+  });
+
+  it('recognizes decimal commas and shows ambiguous thousands as grouped numbers', () => {
+    for (const entry of ['0,5', ',5', '0,500']) expect(isAnswerCorrect(fr('.5'), entry)).toBe(true);
+    expect(isAnswerCorrect(fr('-2/3'), '-0,667')).toBe(true);
+    expect(isAnswerCorrect(fr('1.234'), '1,234')).toBe(false);
+    expect(isAnswerCorrect(fr('1234'), '1,234')).toBe(true);
+  });
+
+  it('uses exact decimal rounding and truncation for both signs', () => {
+    for (const sign of ['', '-']) {
+      const q = fr(sign + '2469/2000');
+      for (const value of ['1.234', '1.235']) expect(isAnswerCorrect(q, sign + value)).toBe(true);
+      expect(isAnswerCorrect(q, sign + '1.23')).toBe(false);
+    }
+  });
+
   it('rejects wrong values and non-numbers', () => {
     expect(isAnswerCorrect(fr('25'), '24')).toBe(false);
     expect(isAnswerCorrect(fr('25'), 'twenty-five')).toBe(false);

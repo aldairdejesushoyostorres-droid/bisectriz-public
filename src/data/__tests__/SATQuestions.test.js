@@ -68,6 +68,37 @@ describe('SAT question bank', () => {
     }
   });
 
+  it('keeps miles and kilometers distinct in translated questions, including densities', () => {
+    for (const q of ALL_SAT_QUESTIONS) {
+      const miles = /\bmiles?\b/i.test(q.question);
+      const km = /\bkilometers?\b/i.test(q.question);
+      if (miles || km) {
+        expect(/\bmillas?\b/i.test(q.es.question), q.id).toBe(miles);
+        expect(/\bkilómetros?\b/i.test(q.es.question), q.id).toBe(km);
+      }
+    }
+    const deer = ALL_SAT_QUESTIONS.find((q) => q.id === 'ch14-20');
+    expect(deer.es.question).toContain('por milla cuadrada');
+    expect(deer.correctAnswer).toBe('$' + 3591 / 171 + '$');
+  });
+
+  it('checks the revised sample projections independently of option order', () => {
+    const cases = {
+      'ch19-01': 80 * 0.15, 'ch19-02': (540 - 360) * 7200 / 900,
+      'ch19-03': 18 * 500 / 25, 'ch19-n18': 800 * 12 / 50, 'ch19-n20': 3000 * 18 / 120,
+      'ch19-n23': 2400 * 3 / 40, 'ch19-n26': 1500 * 4.5, 'ch19-n29': 9200 * 35 / 140,
+      'ch19-n32': 18000 * (250 - 40) / 250,
+    };
+    for (const [id, expected] of Object.entries(cases)) {
+      const raw = ALL_SAT_QUESTIONS.find((q) => q.id === id);
+      for (const lang of ['es', 'en']) {
+        const q = fromSAT(raw, lang);
+        const key = q.kind === 'typed' ? q.answer : q.options.find((o) => o.letter === q.answer).text;
+        expect(Number(key.replace(/\$|\{,\}/g, '')), id).toBe(expected);
+      }
+    }
+  });
+
   it('provides Spanish text for the whole bank and preserves its math and choice order', () => {
     const formulas = (text) => mathSegments(text).map((math) => math.replace(/\\text\{[^{}]*\}/g, '\\text{}')).sort();
     const numbers = (text) => (text.match(/(?<!\w)[-+]\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*/g) ?? []).sort();
@@ -119,6 +150,21 @@ describe('SAT question bank', () => {
       for (const a of [q.correctAnswer, ...(q.acceptedAnswers || [])]) {
         expect(entryValue(normalizeEntry(a)), `${q.id} key "${a}"`).not.toBeNull();
         expect(isAnswerCorrect(q, a), q.id).toBe(true);
+      }
+    }
+  });
+
+  it('never awards an inexact integer padded to five digits across the written bank', () => {
+    const written = ALL_SAT_QUESTIONS.filter((q) => q.type === 'free-response');
+    expect(written.length).toBeGreaterThanOrEqual(329);
+    for (const q of written) {
+      const keys = [q.correctAnswer, ...(q.acceptedAnswers ?? [])].map((key) => entryValue(normalizeEntry(key)));
+      for (const key of keys) {
+        for (const n of [Math.trunc(key), Math.round(key)]) {
+          if (keys.includes(n)) continue;
+          const padded = (key < 0 ? '-' : '') + String(Math.abs(n)).padStart(5, '0');
+          expect(isAnswerCorrect(q, padded), q.id + ' / ' + padded).toBe(false);
+        }
       }
     }
   });

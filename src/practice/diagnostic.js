@@ -8,7 +8,7 @@ import { browserStorage } from '../app/browserStorage';
 // Pure functions, except loadDiagnostic/saveDiagnostic, which never throw.
 import { SAT_DOMAINS, SAT_SKILLS } from '../data/satSkills';
 import { localChanged } from './changes';
-import { dayKey } from './review';
+import { completion, completionFields } from './completion';
 
 export const DIAGNOSTIC_VERSION = 1;
 export const DIAGNOSTIC_LEVEL = 'Normal';
@@ -18,13 +18,18 @@ const KEY = 'diagnostic-v1:sat';
  * One exercise per skill, in blueprint order (domain by domain). A skill with no
  * Normal exercise falls back to any level, so the diagnostic always covers all 19.
  */
-export function pickDiagnostic(bank, { random = Math.random } = {}) {
+export function pickDiagnostic(bank, { answers = {}, random = Math.random } = {}) {
   const chosen = [];
   for (const { id } of SAT_SKILLS) {
     const mine = bank.filter((q) => q.satSkill === id);
     const normal = mine.filter((q) => q.difficulty === DIAGNOSTIC_LEVEL);
     const pool = normal.length ? normal : mine;
-    if (pool.length) chosen.push(pool[Math.floor(random() * pool.length)]);
+    if (!pool.length) continue;
+    // Prefer a fresh question on a retake, then the least recently attempted.
+    const last = (q) => answers[q.id]?.answeredAt ?? (answers[q.id] ? 0 : -1);
+    const oldest = Math.min(...pool.map(last));
+    const candidates = pool.filter((q) => last(q) === oldest);
+    chosen.push(candidates[Math.floor(random() * candidates.length)]);
   }
   return chosen;
 }
@@ -69,7 +74,7 @@ export function normalizeDiagnostic(raw) {
   for (const [id, ok] of Object.entries(raw.skills && typeof raw.skills === 'object' ? raw.skills : {})) {
     if (known.has(id) && typeof ok === 'boolean') skills[id] = ok;
   }
-  return Object.keys(skills).length ? { v: DIAGNOSTIC_VERSION, date: raw.date, skills } : null;
+  return Object.keys(skills).length ? { v: DIAGNOSTIC_VERSION, date: raw.date, skills, ...completionFields(raw) } : null;
 }
 
 export function loadDiagnostic(storage = browserStorage()) {
@@ -83,7 +88,7 @@ export function loadDiagnostic(storage = browserStorage()) {
 
 /** Save; returns false when the device refused (full or blocked storage). */
 export function saveDiagnostic(skills, { now = new Date(), storage = browserStorage() } = {}) {
-  const clean = normalizeDiagnostic({ v: DIAGNOSTIC_VERSION, date: dayKey(now), skills });
+  const clean = normalizeDiagnostic({ v: DIAGNOSTIC_VERSION, ...completion(now), skills });
   if (!clean) return false;
   try {
     storage.setItem(KEY, JSON.stringify(clean));

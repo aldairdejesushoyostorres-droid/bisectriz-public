@@ -1,15 +1,15 @@
 import { browserStorage } from '../app/browserStorage';
 // The SAT mock test (PLAN F3-5): two modules of 22 exercises, 35 minutes each, like
 // the Digital SAT math section. Module 1 mixes the three levels; module 2 is easier
-// or harder depending on module 1. The score is an estimate on the 200–800 scale
-// (our own model, not the College Board's). Past results live on the device:
+// or harder depending on module 1. The main result is the number correct.
+// The secondary scale belongs to Bisectriz. Past results live on the device:
 //
 //   { v: 1, runs: [{ date: 'YYYY-MM-DD', score, route: 'easier' | 'harder', right1, right2 }] }
 //
 // Pure functions, except loadMocks/saveMock, which never throw.
 import { SAT_DOMAINS, domainOf } from '../data/satSkills';
 import { localChanged } from './changes';
-import { dayKey } from './review';
+import { completion, completionFields } from './completion';
 
 export const MODULE_SIZE = 22;
 export const MODULE_MINUTES = 35;
@@ -97,17 +97,22 @@ export function pickModule(bank, mix, { answers = {}, exclude = [], random = Mat
 /** Where module 2 goes after `right1` right answers in module 1. */
 export const routeAfter = (right1) => (right1 >= HARDER_FROM ? 'harder' : 'easier');
 
-/**
- * The estimated score, 200–800 in steps of 10, from the right answers of each module
- * and the route. The easier route scales 0–44 right onto 200–600 and the harder one
- * onto 350–800, so a strong module 1 raises the ceiling, as on the real test. It is a
- * rough guide: the real scale depends on each question's statistics.
- */
-export function estimateScore(right1, right2, route) {
+// Internal reference only. The route changes the questions, never the weight
+// of an answer. Keep the stored score field for compatibility with older runs.
+export function estimateScore(right1, right2) {
   const total = Math.max(0, Math.min(2 * MODULE_SIZE, right1 + right2));
-  const [low, span] = route === 'harder' ? [350, 450] : [200, 400];
-  const score = Math.round((low + (span * total) / (2 * MODULE_SIZE)) / 10) * 10;
-  return Math.max(200, Math.min(800, score));
+  return 200 + 10 * Math.round((60 * total) / (2 * MODULE_SIZE));
+}
+
+// Recommend up to two skills with the most attempted mistakes, in test order
+// for ties. Blanks count against the total but do not diagnose a weakness.
+export function practiceTargets(questions, results, given) {
+  const counts = new Map();
+  for (const { id, skill } of questions) {
+    if (!skill || results[id] || !given[id]?.trim()) continue;
+    counts.set(skill, (counts.get(skill) ?? 0) + 1);
+  }
+  return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a)).slice(0, 2);
 }
 
 /** Right/total per domain id, for the results ({ questions, results: { id: correct } }). */
@@ -138,7 +143,9 @@ const isRun = (r) => r && typeof r === 'object'
 export function normalizeMocks(raw) {
   if (!raw || typeof raw !== 'object' || raw.v !== MOCK_VERSION || !Array.isArray(raw.runs)) return [];
   return raw.runs.filter(isRun).slice(0, KEEP)
-    .map(({ date, score, route, right1, right2 }) => ({ date, score, route, right1, right2 }));
+    .map(({ date, score, route, right1, right2, extra, ...rest }) => ({
+      date, score, route, right1, right2, ...completionFields(rest), ...(extra === true ? { extra } : {}),
+    }));
 }
 
 export function loadMocks(storage = browserStorage()) {
@@ -152,7 +159,7 @@ export function loadMocks(storage = browserStorage()) {
 
 /** Add a finished mock (newest first, the last 10 kept); false when the device refused. */
 export function saveMock(run, { now = new Date(), storage = browserStorage() } = {}) {
-  const entry = { ...run, date: dayKey(now) };
+  const entry = { ...run, ...completion(now) };
   if (!isRun(entry)) return false;
   try {
     const runs = [entry, ...loadMocks(storage)].slice(0, KEEP);

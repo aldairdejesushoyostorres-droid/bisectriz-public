@@ -6,7 +6,7 @@ import { LanguageProvider } from '../../i18n';
 import { ALL_SAT_QUESTIONS } from '../../data/SATQuestions';
 import { domainOf } from '../../data/satSkills';
 import {
-  HARDER_FROM, MODULE_SIZE, apportion, clock, domainResults, estimateScore, loadMocks, normalizeMocks, pickModule,
+  HARDER_FROM, MODULE_SIZE, apportion, clock, domainResults, estimateScore, loadMocks, normalizeMocks, pickModule, practiceTargets,
   routeAfter, saveMock,
 } from '../mock';
 import MockPage from '../MockPage';
@@ -66,19 +66,28 @@ describe('mock test logic', () => {
   it('routes and scores on the 200–800 scale', () => {
     expect(routeAfter(HARDER_FROM - 1)).toBe('easier');
     expect(routeAfter(HARDER_FROM)).toBe('harder');
-    expect(estimateScore(0, 0, 'easier')).toBe(200);
-    expect(estimateScore(22, 22, 'harder')).toBe(800);
-    expect(estimateScore(12, 22, 'easier')).toBe(510);
-    expect(estimateScore(13, 0, 'harder')).toBe(480);
-    expect(estimateScore(13, 11, 'harder')).toBe(600);
-    for (let a = 0; a <= 22; a += 1) {
-      for (let b = 0; b <= 22; b += 1) {
-        const s = estimateScore(a, b, routeAfter(a));
-        expect(s % 10).toBe(0);
-        expect(s).toBeGreaterThanOrEqual(200);
-        expect(s).toBeLessThanOrEqual(800);
+    expect(estimateScore(0, 0)).toBe(200);
+    expect(estimateScore(22, 22)).toBe(800);
+    expect(estimateScore(12, 12)).toBe(530);
+    expect(estimateScore(13, 11)).toBe(530);
+    const scores = new Map();
+    for (let a = 0; a <= MODULE_SIZE; a += 1) {
+      for (let b = 0; b <= MODULE_SIZE; b += 1) {
+        const score = estimateScore(a, b);
+        if (scores.has(a + b)) expect(score).toBe(scores.get(a + b));
+        scores.set(a + b, score);
       }
     }
+    expect(scores.size).toBe(45);
+    for (let n = 1; n <= 44; n += 1) {
+      expect([10, 20]).toContain(scores.get(n) - scores.get(n - 1));
+    }
+  });
+
+  it('suggests up to two skills by missed attempts, excluding blanks and correct answers', () => {
+    const questions = ['a', 'b', 'c', 'c', 'd', 'e'].map((skill, id) => ({ id, skill }));
+    expect(practiceTargets(questions, {}, {})).toEqual([]);
+    expect(practiceTargets(questions, { 0: true }, { 0: 'a', 1: ' ', 2: '0', 3: 'b', 4: 'a', 5: 'c' })).toEqual(['c', 'd']);
   });
 
   it('counts right answers by domain and writes the clock', () => {
@@ -112,7 +121,80 @@ const fake = Array.from({ length: 60 }, (_, i) => (i < 10
   : { id: `m${i}`, type: 'multiple-choice', question: `Choice ${i}`, options: ['1', '2', '3', '4'], correctAnswer: '1', satSkill: SKILLS[i % 4], difficulty: LEVELS[i % 3], explanation: 'One.' }));
 
 describe('mock test page', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+
+  it('recovers both modules and the pause, without restarting the clock or recording twice', async () => {
+    const user = userEvent.setup();
+    const mount = () => renderAt('/sat/simulacro', <MockPage loadBank={() => Promise.resolve(fake)} />);
+    const read = () => JSON.parse(sessionStorage.getItem('timed-draft:sat'));
+    const submit = async () => {
+      await user.click(screen.getAllByRole('button', { name: 'Entregar' })[0]);
+      await user.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Entregar' }));
+    };
+    const answer = async () => {
+      const input = screen.queryByLabelText('Tu respuesta');
+      if (input) await user.type(input, '7');
+      else await user.click(within(screen.getByRole('radiogroup')).getAllByRole('radio')[0]);
+    };
+    const start = mount();
+    await user.click(await screen.findByRole('checkbox'));
+    await user.click(screen.getByRole('button', { name: 'Empezar el módulo 1' }));
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
+    await answer();
+    await user.click(screen.getByRole('button', { name: 'Marcar para revisar' }));
+    const original = read();
+    expect(original.active.index).toBe(1);
+    expect(original.active.flagged).toEqual([original.first[1]]);
+    expect(original.extra).toBe(true);
+    start.unmount();
+    const first = mount();
+    await screen.findByLabelText('Ejercicio 2 de 22');
+    expect(read()).toEqual(original);
+    await submit();
+    const pause = read();
+    expect(pause.phase).toBe('pause');
+    first.unmount();
+    const waiting = mount();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el módulo 2' }));
+    await answer();
+    expect(read().second).toEqual(pause.second);
+    const second = read();
+    waiting.unmount();
+    const last = mount();
+    await screen.findByLabelText('Ejercicio 1 de 22');
+    expect(read()).toEqual(second);
+    await submit();
+    expect(await screen.findByRole('img', { name: '2 de 44 correctas' })).toBeInTheDocument();
+    expect(read()).toBeNull();
+    expect(loadMocks()).toHaveLength(1);
+    expect(loadMocks()[0].extra).toBe(true);
+    expect(Object.values(loadProgress('sat').answers).map((a) => a.tries)).toEqual([1, 1]);
+    last.unmount();
+    mount();
+    await screen.findByRole('button', { name: 'Empezar el módulo 1' });
+  });
+
+  it('hands in expired work on reload instead of granting another module', async () => {
+    const user = userEvent.setup();
+    const mount = () => renderAt('/sat/simulacro', <MockPage loadBank={() => Promise.resolve(fake)} />);
+    const first = mount();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el módulo 1' }));
+    first.unmount();
+    const saved = JSON.parse(sessionStorage.getItem('timed-draft:sat'));
+    saved.active.deadline = Date.now() - 10000;
+    sessionStorage.setItem('timed-draft:sat', JSON.stringify(saved));
+    mount();
+    await screen.findByText(/Se acabó el tiempo/);
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(JSON.parse(sessionStorage.getItem('timed-draft:sat')).phase).toBe('pause');
+    await user.click(screen.getByRole('button', { name: 'Salir del simulacro' }));
+    await user.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Salir del simulacro' }));
+    expect(sessionStorage.getItem('timed-draft:sat')).toBeNull();
+    expect(loadMocks()).toHaveLength(0);
+  });
 
   it('offers 50% extra time, and the module clock follows it', async () => {
     const user = userEvent.setup();
@@ -154,8 +236,12 @@ describe('mock test page', () => {
     await user.click(within(screen.getByText('¿Entregar el módulo 2?').parentElement).getByRole('button', { name: 'Entregar' }));
 
     // One right in module 1 → easier route; nothing in module 2.
-    const score = estimateScore(1, 0, 'easier');
-    expect(await screen.findByRole('img', { name: `Puntaje estimado: ${score} de 800` })).toBeInTheDocument();
+    const score = estimateScore(1, 0);
+    expect(await screen.findByRole('img', { name: '1 de 44 correctas' })).toBeInTheDocument();
+    expect(screen.getByText(`${score}/800`)).toBeInTheDocument();
+    expect(screen.getByText(/no predice tu puntaje SAT/)).toBeInTheDocument();
+    expect(screen.getByText('Respuestas incorrectas 0 · En blanco 43')).toBeInTheDocument();
+    expect(screen.queryByText('Qué practicar ahora')).toBeNull();
     expect(screen.getByText('Módulo 2, más fácil')).toBeInTheDocument();
     expect(loadMocks()[0]).toMatchObject({ score, route: 'easier', right1: 1, right2: 0 });
     expect(Object.keys(loadProgress('sat').answers)).toHaveLength(1);
@@ -165,7 +251,26 @@ describe('mock test page', () => {
     await user.click(screen.getByRole('button', { name: 'Siguiente' }));
     expect(await screen.findByText(/Lo dejaste en blanco\. La respuesta es/)).toBeInTheDocument();
     await user.click(screen.getAllByRole('button', { name: 'Volver a los resultados' })[0]);
-    expect(await screen.findByRole('img', { name: `Puntaje estimado: ${score} de 800` })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: '1 de 44 correctas' })).toBeInTheDocument();
+  });
+
+  it('links only attempted errors to their review and targeted practice', async () => {
+    const user = userEvent.setup();
+    renderAt('/sat/simulacro', <MockPage loadBank={() => Promise.resolve(fake)} />);
+    await user.click(await screen.findByRole('button', { name: 'Empezar el módulo 1' }));
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
+    const typed = screen.queryByLabelText('Tu respuesta');
+    if (typed) await user.type(typed, '0,5');
+    else await user.click(within(screen.getByRole('radiogroup')).getAllByRole('radio')[1]);
+    for (const n of [1, 2]) {
+      if (n === 2) await user.click(await screen.findByRole('button', { name: 'Empezar el módulo 2' }));
+      await user.click(screen.getAllByRole('button', { name: 'Entregar' })[0]);
+      await user.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Entregar' }));
+    }
+    expect(await screen.findByText('Respuestas incorrectas 1 · En blanco 43')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /practicar/i })).toHaveAttribute('href', expect.stringMatching(/^\/sat\/practicar\?habilidad=.+/));
+    await user.click(screen.getByRole('button', { name: 'Revisar mi primer error' }));
+    expect(await screen.findByLabelText('Ejercicio 2 de 44')).toBeInTheDocument();
   });
 
   it('hands the module in when the time runs out', async () => {
@@ -186,15 +291,21 @@ describe('mock test page', () => {
     expect(screen.queryByText('¿Salir del simulacro?')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Salir del simulacro' }));
     await user.click(screen.getAllByRole('button', { name: 'Salir del simulacro' })[1]);
+    expect(sessionStorage.getItem('timed-draft:sat')).toBeNull();
     expect(await screen.findByText('Página del SAT')).toBeInTheDocument();
   });
 
-  it('offers the mock test on the SAT page with the last score', () => {
+  it('preserves the extra time flag without changing historical scores', () => {
+    const old = { date: '2026-11-03', score: 600, route: 'harder', right1: 13, right2: 11 };
+    expect(normalizeMocks({ v: 1, runs: [old, { ...old, extra: true }] })).toEqual([old, { ...old, extra: true }]);
+  });
+
+  it('shows the correct count on the SAT page even for a legacy score', () => {
     const first = renderAt('/sat', <PathPage id="sat" />);
     expect(screen.getByRole('link', { name: /^Simulacro/ })).toHaveAttribute('href', '/sat/simulacro');
     first.unmount();
     saveMock({ score: 600, route: 'harder', right1: 13, right2: 11 }, { now: new Date(2026, 10, 3) });
     renderAt('/sat', <PathPage id="sat" />);
-    expect(screen.getByText('Último simulacro, 3 de noviembre: 600 (estimado)')).toBeInTheDocument();
+    expect(screen.getByText('Último simulacro, 3 de noviembre · Aciertos 24/44')).toBeInTheDocument();
   });
 });

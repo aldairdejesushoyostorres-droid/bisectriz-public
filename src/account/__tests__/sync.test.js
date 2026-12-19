@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SAT_SKILLS } from '../../data/satSkills';
 import { recordAttempt, emptyProgress } from '../../practice/progress';
 import { loadProgress, saveProgress } from '../../practice/storage';
+import { saveDiagnostic } from '../../practice/diagnostic';
+import { saveExam } from '../../practice/olimpiadaExam';
 import { loadMocks, saveMock } from '../../practice/mock';
 import { isEmptyDoc, localDoc, mergeDocs, sameDoc } from '../cloudDoc';
 import { OFFLINE_RETRY_MS, SYNC_DELAY_MS, createSync } from '../sync';
@@ -87,6 +89,33 @@ describe('joining the device and the cloud', () => {
     }
   });
 
+  it('converges same-day diagnostics and separate identical exam results across two devices', async () => {
+    const cloud = fakeCloud();
+    sessionStorage.clear();
+    for (const [i, storage] of [localStorage, sessionStorage].entries()) {
+      const now = new Date(NOW.getTime() + 1000 * i);
+      saveDiagnostic({ circles: Boolean(i) }, { now, storage });
+      saveMock(MOCK, { now, storage });
+      saveExam({ grade: 'p5', right: 0, wrong: 0, blank: 30, max: 150, score: 30, extra: true }, { now, storage });
+    }
+    for (const storage of [sessionStorage, localStorage, sessionStorage]) {
+      const sync = createSync({ api: cloud, userId: 'u1', storage });
+      await sync.start();
+      sync.stop();
+    }
+    for (const path of ['sat', 'olympiad']) {
+      expect(localDoc(path, localStorage)).toEqual(localDoc(path, sessionStorage));
+      expect(localDoc(path, localStorage)).toEqual(cloud.rows[path]);
+    }
+    expect(cloud.rows.sat.diagnostic.skills.circles).toBe(true);
+    for (const runs of [cloud.rows.sat.mocks, cloud.rows.olympiad.exams]) {
+      expect(runs).toHaveLength(2);
+      expect(runs[0].attemptId).not.toEqual(runs[1].attemptId);
+      expect(runs[0].completedAt).toBeGreaterThan(runs[1].completedAt);
+    }
+    expect(cloud.rows.olympiad.exams[0].extra).toBe(true);
+  });
+
   it('sends what the device has to an empty account', async () => {
     saveProgress('sat', answered('q1'));
     const cloud = fakeCloud();
@@ -126,13 +155,27 @@ describe('joining the device and the cloud', () => {
     expect(cloud.push).not.toHaveBeenCalled();
   });
 
-  it('leaves alone a copy written by a newer version of the app', async () => {
-    const newer = { v: 2, answers: {}, shiny: true };
+  it.each([
+    { v: 2, answers: {}, shiny: true },
+    { ...emptyProgress(), diagnostic: { v: 2, shiny: true } },
+  ])('keeps unsent work pending for a newer cloud format %#', async (newer) => {
     saveProgress('sat', answered('q1'));
     const cloud = fakeCloud({ sat: newer });
-    await go(cloud);
+    const states = [];
+    const sync = await go(cloud, ({ status }) => states.push(status));
+    expect(await sync.flush()).toBe(false);
+    expect(cloud.pushes).toEqual([]);
+    saveProgress('olympiad', answered('q2'));
+    await vi.advanceTimersByTimeAsync(SYNC_DELAY_MS);
+    expect(cloud.pushes).toEqual(['olympiad']);
+    expect(states).not.toContain('saved');
+    expect(states.at(-1)).toBe('updateRequired');
     expect(cloud.rows.sat).toEqual(newer);
     expect(loadProgress('sat').answers.q1).toBeTruthy();
+    cloud.rows.sat = emptyProgress();
+    expect(await sync.flush()).toBe(true);
+    expect(cloud.rows.sat.answers.q1.best).toBe(1);
+    expect(states.at(-1)).toBe('saved');
   });
 });
 
@@ -258,6 +301,20 @@ describe('cloud documents', () => {
     const merged = mergeDocs('olympiad', emptyProgress(), { ...emptyProgress(), exams: [{ nonsense: true }], evil: 1 });
     expect(merged.exams).toEqual([]);
     expect(merged.evil).toBeUndefined();
+  });
+
+  it('breaks same-day ties consistently even for old records and the ten-result cutoff', () => {
+    const date = '2026-11-07';
+    const side = (right) => ({
+      ...emptyProgress(), diagnostic: { v: 1, date, skills: { circles: right } },
+      mocks: Array.from({ length: 8 }, (_, i) => ({ ...MOCK, date, score: 200 + 10 * i + (right ? 100 : 0) })),
+    });
+    const a = side(true);
+    const b = side(false);
+    const merged = mergeDocs('sat', a, b);
+    expect(merged.mocks).toHaveLength(10);
+    expect(merged).toEqual(mergeDocs('sat', b, a));
+    expect(merged).toEqual(mergeDocs('sat', merged, b));
   });
 
   it('keep the newer diagnostic', () => {

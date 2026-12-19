@@ -37,7 +37,7 @@ export default function DiagnosticPage({ loadBank = loadSAT }) {
       .then((raw) => {
         if (!live) return;
         answered.current = {};
-        setSelected(pickDiagnostic(raw));
+        setSelected(pickDiagnostic(raw, { answers: loadProgress('sat').answers }));
       })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };

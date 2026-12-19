@@ -6,7 +6,7 @@ import { formatDay } from './review';
 
 // The study plan a SAT diagnostic leaves (PLAN F3-4): how many skills went right,
 // the skills to practise first (each one opens practice on that skill) and the ones
-// already solid. Shown at the end of the diagnostic (which passes `onRedo` to start
+// answered correctly on this attempt. Shown at the end of the diagnostic (which passes `onRedo` to start
 // over in place) and at /sat/plan.
 
 export default function StudyPlan({ skills, date, saveFailed = false, onRedo }) {
@@ -57,6 +57,7 @@ export default function StudyPlan({ skills, date, saveFailed = false, onRedo }) 
         {solid.length ? (
           <section aria-labelledby="plan-solid">
             <h2 id="plan-solid" className="type-caption m-0 mb-2 text-muted">{t('diagnostic.solidTitle')}</h2>
+            <p className="m-0 mb-4 font-ui text-sm text-muted">{t('diagnostic.recheck')}</p>
             <ul className="m-0 list-none divide-y divide-line border-t border-ink p-0">
               {solid.map((skill) => row(skill, 'diagnostic.solid'))}
             </ul>

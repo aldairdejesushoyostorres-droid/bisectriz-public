@@ -109,7 +109,7 @@
     "explanation": "“6 veces $x$” es $6x$; “5 más que” añade 5: $6x + 5 = 77$.\nPor qué las otras opciones son incorrectas: C intercambia los roles de 5 y 6."
   },
   "ch03-22": {
-    "question": "Priya compró 8 lámparas que eran cada uno el mismo precio. Ella usó un cupón para \\$ 48 de la compra entera. El costo de la compra entera después del cupón era \\$ 152. ¿Cuál era el precio original, en dólares, de 1 lámpara?",
+    "question": "Priya compró 8 lámparas del mismo precio. Usó un cupón de descuento de \\$48 sobre el total de la compra y pagó \\$152. ¿Cuál era el precio original, en dólares, de 1 lámpara?",
     "hint": "Escribe $8c - 48 = 152$, donde $c$ es el precio de una lámpara.",
     "explanation": "$8c - 48 = 152$, así que $8c = 200$ y $c = 25$."
   },
@@ -147,7 +147,7 @@
     "hint": "Sustituye $x = 9$: multiplica primero, luego agrega."
   },
   "ch04-05": {
-    "question": "Un ciclista está conduciendo a una velocidad constante a lo largo de un camino recto. La ecuación $d = 18t$ da la distancia $d$, en metros de una señal, que el ciclista será $t$ segundos después de pasar la señal. ¿Cuántos metros de la señal será el ciclista 3 segundos después de pasarlo?",
+    "question": "Un ciclista avanza en línea recta a velocidad constante. La ecuación $d = 18t$ indica la distancia $d$, en metros, que lo separa de una señal cuando han transcurrido $t$ segundos desde que pasó junto a ella. ¿A cuántos metros de la señal estará el ciclista después de 3 segundos?",
     "hint": "La distancia equivale a 18 veces el número de segundos.",
     "explanation": "$18(3) = 54$.\nPor qué las otras opciones son incorrectas: B agrega 3 en lugar de multiplicar; D usa $t = 4$."
   },
@@ -464,9 +464,9 @@
     "explanation": "Los anuncios tardan $1 \\cdot x$ minutos y los sets de música tardan $4y$ minutos, por lo que $x + 4y = 60$.\nPor qué las otras opciones son incorrectas: C agrega el 4 a los anuncios; A y B tratan cada pieza como de 5 minutos de duración."
   },
   "ch05-08": {
-    "question": "El conteo voluntario de aves A cubrió un parque de kilómetros cuadrados 4 y un barrio de kilómetros cuadrados 27 y encontró aves 5,380 en total. El total es modelado por la siguiente ecuación.\n$4x + 27y = 5{,}380$\n¿Qué significa $x$ en el modelo?",
+    "question": "Un grupo de voluntarios contó 5,380 aves en total en un parque de 4 kilómetros cuadrados y un barrio de 27 kilómetros cuadrados. La siguiente ecuación representa el total.\n$4x + 27y = 5{,}380$\n¿Qué representa $x$ en el modelo?",
     "hint": "$4x$ debe ser un número de aves, y 4 es un área. ¿Qué debe medir $x$?",
-    "explanation": "$x$ se multiplica por el área del parque, 4, para dar aves en el parque, por lo que $x$ es aves por kilómetro cuadrado en el parque.\nPor qué las otras opciones son incorrectas: C describe $4x$, no $x$.",
+    "explanation": "Al multiplicar $x$ por el área del parque, 4 kilómetros cuadrados, se obtiene el número de aves del parque. Por tanto, $x$ representa el promedio de aves por kilómetro cuadrado en el parque.\nPor qué las otras opciones son incorrectas: C describe $4x$, no $x$.",
     "options": [
       "El número promedio de aves por kilómetro cuadrado en el parque",
       "El número promedio de aves por kilómetro cuadrado en el área residencial",
@@ -1519,8 +1519,8 @@
     "explanation": "Ancho $= x - 4$, así que $V = 5 \\cdot x \\cdot (x - 4)$.\nPor qué las otras opciones son incorrectas: C agrega 4 a la longitud en lugar de restarla por el ancho."
   },
   "ch12-18": {
-    "question": "$\\displaystyle h(t) = -16t^2 + b$\nLa piedra A se deja caer desde la parte superior de un acantilado. Su altura sobre el agua, en los pies, $t$ segundos más tarde se modela por la función anterior, donde $b$ es una constante. El modelo da una altura de los pies 1,936 en el momento en que se cae la piedra. ¿Cuántos segundos toma la piedra para llegar al agua?",
-    "hint": "En $t = 0$ la altura es $b$. A continuación, ajuste $h(t) = 0$.",
+    "question": "$\\displaystyle h(t) = -16t^2 + b$\nSe deja caer una piedra desde lo alto de un acantilado. La función anterior da su altura sobre el agua, en pies, después de $t$ segundos, donde $b$ es una constante. Según el modelo, la altura inicial es de 1,936 pies. ¿Cuántos segundos tarda aproximadamente la piedra en llegar al agua?",
+    "hint": "Cuando $t = 0$, la altura es $b$. Para hallar el instante en que la piedra llega al agua, resuelve $h(t) = 0$.",
     "explanation": "En $t = 0$, $h = b$, $b = 1{,}936$. La piedra llega al agua cuando $h(t) = 0$: $16t^2 = 1{,}936$, $t^2 = 121$ y $t = 11$ segundos.\nPor qué las otras opciones son incorrectas: D es $t^2$; C es $\\sqrt{1{,}936}$; A es la mitad de la respuesta."
   },
   "ch12-19": {
@@ -1610,9 +1610,9 @@
     "explanation": "El exponente debe ser igual a 1 cuando $t = 15$: $\\tfrac{t}{15}$.\nPor qué las otras opciones son incorrectas: D se triplicaría 15 veces cada año."
   },
   "ch13-11": {
-    "question": "El modelo A dice que un pueblo tenía residentes 22,000 en 2010 y que en cada uno de los próximos años 6 su población creció por 3\\% de la población del año anterior. Si $p$ es la población $x$ años después de 2010, donde $x \\le 6$, ¿qué ecuación describe el modelo?",
+    "question": "Según un modelo, en 2010 un pueblo tenía 22,000 habitantes. En cada uno de los 6 años siguientes, la población aumentó un 3\\% respecto al año anterior. Si $p$ representa la población $x$ años después de 2010, con $x \\le 6$, ¿qué ecuación describe el modelo?",
     "hint": "Multiplica el valor inicial por el factor de crecimiento $1 + 0.03$ elevado a la potencia $x$.",
-    "explanation": "Factor inicial 22,000, 1.03."
+    "explanation": "La población inicial es de 22,000 habitantes. Cada año se multiplica la población del año anterior por 1.03."
   },
   "ch13-12": {
     "question": "Un fondo escolar comienza con \\$ 48,000.00 y gana intereses; nada más se agrega o saca. Su saldo, en dólares, $t$ años después de su apertura está dado por una función exponencial $A$. Después de 12 años, el saldo es \\$ 76,849.55. ¿Qué ecuación podría definir $A$?",
@@ -1813,8 +1813,8 @@
     "explanation": "$165 \\div 15 = 11$.\nPor qué las otras opciones son incorrectas: D multiplica la distancia y la velocidad."
   },
   "ch14-08": {
-    "question": "El tanque A contenía litros de agua 520,000 antes de que comenzara a drenar. Exactamente 16 segundos después del drenaje comenzó, los litros 431,200 permanecieron. En promedio, ¿cuánto agua, en litros, se drenó cada segundo?",
-    "hint": "Encuentra cuánto drenado, luego divide por los 16 segundos.",
+    "question": "Un tanque contenía 520,000 litros de agua. Exactamente 16 segundos después de empezar a vaciarlo, quedaban 431,200 litros. En promedio, ¿cuántos litros de agua salieron del tanque por segundo, aproximadamente?",
+    "hint": "Resta la cantidad final de la inicial y divide la diferencia entre los 16 segundos transcurridos.",
     "explanation": "Cantidad drenada: $88{,}800$ litros en 16 segundos, o $5{,}550$ por segundo.\nPor qué las otras opciones son incorrectas: B divide lo que queda; D olvida dividirse por el tiempo."
   },
   "ch14-09": {
@@ -1864,13 +1864,13 @@
     "explanation": "$48 \\times 3 = 144$.\nPor qué las otras opciones son incorrectas: A divide en lugar de multiplicar."
   },
   "ch14-19": {
-    "question": "El bloque sólido A de roble es un cubo que mide los metros 0.80 en cada borde. Este roble tiene una densidad de kilogramos 720 por metro cúbico. Al kilogramo más cercano, ¿cuál es la masa del bloque?",
-    "hint": "La masa equivale al volumen de los tiempos de densidad, y el volumen de un cubo es la longitud del borde cube.",
+    "question": "Un bloque macizo de roble tiene forma de cubo y cada arista mide 0.80 metros. La densidad de la madera es de 720 kilogramos por metro cúbico. ¿Cuál es la masa del bloque, redondeada al kilogramo más cercano?",
+    "hint": "Eleva al cubo la longitud de la arista para hallar el volumen. Luego multiplica el volumen por la densidad.",
     "explanation": "Volumen: $0.8^3 = 0.512$ m$^3$. Masa: $= 720 \\times 0.512 \\approx 369$ kg.\nPor qué las otras opciones son incorrectas: B usa $0.8^2$ y C usa $0.8$."
   },
   "ch14-20": {
-    "question": "Se estima que el número de ciervos en un área de millas cuadradas 171 es 3,591. ¿Cuál es la densidad de población estimada, en ciervo por kilómetro cuadrado, de esta zona?",
-    "hint": "La densidad aquí es ciervo dividido por millas cuadradas."
+    "question": "Se estima que en una zona de 171 millas cuadradas hay 3,591 ciervos. ¿Cuál es la densidad de población estimada de esta zona, en ciervos por milla cuadrada?",
+    "hint": "Divide la cantidad de ciervos entre el área en millas cuadradas."
   },
   "ch15-01": {
     "question": "¿Qué es 30\\% de 620?",
@@ -1915,8 +1915,8 @@
     "hint": "Divida 21 por 60 y escriba el resultado como porcentaje."
   },
   "ch15-10": {
-    "question": "De los tornillos 500,000, 185,000 son pernos cortos. ¿Qué porcentaje de los pernos son pernos cortos?",
-    "hint": "Divida los pernos cortos por el número total de pernos.",
+    "question": "De un total de 500,000 pernos, 185,000 son cortos. ¿Qué porcentaje de los pernos son cortos?",
+    "hint": "Divide el número de pernos cortos entre el total de pernos.",
     "explanation": "$\\tfrac{185{,}000}{500{,}000} = 0.37$.\nPor qué las otras opciones son incorrectas: C es el porcentaje que no es corto."
   },
   "ch15-11": {
@@ -2192,7 +2192,7 @@
     "explanation": "Etiquetas defectuosas en todas las etiquetas: $\\tfrac{17}{200}$.\nPor qué las otras opciones son incorrectas: A multiplica en lugar de dividir; B invierte la cuenta; D cae un cero desde 200."
   },
   "ch18-03": {
-    "question": "En un museo, hay un total de visitantes 420. Cada visitante está en exactamente una de las exposiciones A, la exposición B, o la exposición C. Si uno de estos visitantes es seleccionado al azar, la probabilidad de seleccionar un visitante en la exposición A es 0.35, y la probabilidad de seleccionar un visitante en la exposición B es 0.45. ¿Cuántos visitantes están en la exposición C?",
+    "question": "En un museo hay 420 visitantes. Cada uno está en una sola de las exposiciones A, B o C. Al elegir a un visitante al azar, la probabilidad de que esté en la exposición A es de 0.35 y la de que esté en la exposición B es de 0.45. ¿Cuántos visitantes hay en la exposición C?",
     "hint": "Las tres probabilidades deben sumar 1.",
     "explanation": "$P(C) = 1 - 0.35 - 0.45 = 0.20$ y $0.20 \\times 420 = 84$.\nPor qué las otras opciones son incorrectas: C es el número en la exhibición A; D es la exhibición B."
   },
@@ -2241,34 +2241,34 @@
     "explanation": "Teléfonos abollados: $10 + 20 = 30$. De estos, 10 están rayados: $\\tfrac{10}{30} = \\tfrac13$.\nPor qué las otras opciones son incorrectas: B es la probabilidad de una abolladura dada un rasguño, $\\tfrac{10}{40}$."
   },
   "ch19-01": {
-    "question": "Un club de ajedrez tiene 80 miembros. A una muestra aleatoria de miembros se le preguntó si planeaban participar en un torneo de fin de semana, y el 15% de los encuestados dijo que sí. Usando la encuesta, ¿cuántos miembros del club planean participar en el torneo?",
-    "hint": "Aplique el 15% de la muestra a los 80 miembros.",
-    "explanation": "Aplicar la proporción de la muestra a todo el palo: $0.15 \\times 80 = 12$.\nPor qué las otras opciones son incorrectas: B copia el porcentaje; C es el número que no tiene la intención de unirse."
+    "question": "Un club de ajedrez tiene 80 miembros. En una encuesta a una muestra aleatoria de sus miembros, el 15% dijo que participaría en un torneo de fin de semana. Según la encuesta, ¿cuántos miembros del club se espera que participen?",
+    "hint": "Calcula el 15% de los 80 miembros.",
+    "explanation": "Aplica la proporción observada al total de miembros del club. Se espera que participen $0.15 \\times 80 = 12$.\nPor qué las otras opciones son incorrectas: B confunde el porcentaje con el número de participantes y C estima cuántos no participarán."
   },
   "ch19-02": {
-    "question": "$\\begin{array}{lc} \\hline \\text{Resultados de la encuesta} & \\\\ \\hline \\text{Dana Lee} & 540 \\\\ \\text{Omar Park} & 360 \\\\ \\hline \\end{array}$\nLa encuesta A preguntó a los votantes elegidos aleatoriamente 900 cuál de los dos candidatos que planean votar; la tabla muestra los resultados. Si la gente de 7,200 vota en las elecciones y la votación es exacta, ¿por cuántos votos debería ganar Dana Lee?",
-    "hint": "Encuentre el liderazgo de Lee como una fracción de las 900 personas encuestadas, luego aplíquelo a 7,200 votantes.",
-    "explanation": "La ventaja de Lee es $\\tfrac{540 - 360}{900} = 20\\%$ de votantes, y $0.20 \\times 7{,}200 = 1{,}440$.\nPor qué las otras opciones son incorrectas: A es la ventaja en la muestra solamente; C es el total de votos esperados de Lee."
+    "question": "$\\begin{array}{lc} \\hline \\text{Resultados de la encuesta} & \\\\ \\hline \\text{Dana Lee} & 540 \\\\ \\text{Omar Park} & 360 \\\\ \\hline \\end{array}$\nSe preguntó a 900 votantes elegidos al azar por cuál de los dos candidatos pensaban votar. La tabla muestra los resultados. Si votan 7,200 personas y se mantienen las proporciones de la encuesta, ¿por cuántos votos ganaría Dana Lee?",
+    "hint": "Expresa la ventaja de Lee como una fracción de los 900 votos de la muestra. Aplica esa fracción a los 7,200 votos.",
+    "explanation": "La ventaja de Lee representa el $\\tfrac{540 - 360}{900} = 20\\%$ de la muestra. En la elección, la ventaja estimada es de $0.20 \\times 7{,}200 = 1{,}440$ votos.\nPor qué las otras opciones son incorrectas: A solo cuenta la ventaja en la muestra. C estima el total de votos de Lee sin descontar los de Park."
   },
   "ch19-03": {
-    "question": "Una compañía tiene 500 empleados. Mia escogió 25 de ellos al azar y encontró que 18 viajes compartidos para trabajar. Usando su muestra, ¿cuántos de los empleados de la compañía viajan compartidos?",
-    "hint": "Encuentre la fracción de la muestra que comparte el automóvil, luego aplíquela a los 500 empleados.",
-    "explanation": "$\\tfrac{18}{25} = 72\\%$ y $0.72 \\times 500 = 360$.\nPor qué las otras opciones son incorrectas: D agrega el recuento de muestras a $500 - 25$."
+    "question": "De los 500 empleados de una empresa, Mia eligió a 25 al azar. De ellos, 18 comparten el automóvil para ir al trabajo. Según la muestra, ¿cuántos empleados de la empresa comparten el automóvil para ir al trabajo?",
+    "hint": "Calcula la proporción de empleados de la muestra que comparten el automóvil y aplícala a los 500 empleados.",
+    "explanation": "En la muestra, la proporción es $\\tfrac{18}{25} = 72\\%$. Se estima que comparten el automóvil $0.72 \\times 500 = 360$ empleados.\nPor qué las otras opciones son incorrectas: D suma a $500 - 25$ el número observado en la muestra. Eso supone que todos los empleados restantes comparten el automóvil."
   },
   "ch19-04": {
-    "question": "La ciudad de A quería saber qué fracción de sus hogares reciclan. Desde una muestra aleatoria de hogares, estimó que la fracción era 0.62, con un margen de error de 0.05. ¿Qué conclusión sobre la fracción de todos los hogares de la ciudad que reciclan es más apropiada?",
-    "hint": "Los valores plausibles son la estimación más o menos el margen de error.",
+    "question": "Para estimar qué proporción de los hogares de una ciudad recicla, se eligió una muestra aleatoria de hogares. La estimación fue de 0.62, con un margen de error de 0.05. ¿Qué conclusión sobre todos los hogares de la ciudad está mejor respaldada?",
+    "hint": "Suma y resta el margen de error a la estimación.",
     "explanation": "El rango plausible es $0.62 \\pm 0.05$, de 0.57 a 0.67.\nPor qué las otras opciones son incorrectas: C trata una estimación de muestra como exacta; B y D describen valores fuera del rango plausible.",
     "options": [
-      "La verdadera fracción es probable entre 0.57 y 0.67.",
-      "La verdadera fracción es probable por debajo de 0.57.",
-      "La fracción verdadera es exactamente 0.62.",
-      "La verdadera fracción es probable por encima de 0.67."
+      "Es probable que la proporción real esté entre 0.57 y 0.67.",
+      "Es probable que la proporción real sea menor que 0.57.",
+      "La proporción real es exactamente 0.62.",
+      "Es probable que la proporción real sea mayor que 0.67."
     ]
   },
   "ch19-05": {
-    "question": "Un analista registró el precio de una barra de pan en 40 tiendas elegidas al azar en un estado y estimó el precio medio estatal como \\$ 3.85, con un margen de error de \\$ 0.12. ¿Qué afirmación sobre el precio medio en todas las tiendas en el estado es plausible?",
-    "hint": "Sumar y restar el margen de error de \\$ 3.85.",
+    "question": "Un analista registró el precio de una barra de pan en 40 tiendas elegidas al azar en un estado. Estimó un precio medio de \\$3.85, con un margen de error de \\$0.12. ¿Qué afirmación sobre el precio medio en todas las tiendas del estado está mejor respaldada?",
+    "hint": "Para hallar los extremos del intervalo, resta el margen de error a \\$3.85 y luego súmalo a esa misma cantidad.",
     "explanation": "$3.85 \\pm 0.12$ da el intervalo de 3.73 a 3.97.",
     "options": [
       "Está entre \\$ 3.73 y \\$ 3.97.",
@@ -2278,9 +2278,9 @@
     ]
   },
   "ch19-06": {
-    "question": "Dos investigadores seleccionan cada uno una muestra aleatoria de la misma población de adultos para estimar el número medio de horas de sueño por noche. El investigador A utiliza una muestra de 400 adultos, y el investigador B utiliza una muestra de 100 adultos. ¿Cuál de las siguientes es más probable que sea cierto?",
-    "hint": "Las muestras aleatorias más grandes dan estimaciones más precisas.",
-    "explanation": "Las muestras aleatorias más grandes producen márgenes de error más pequeños.\nPor qué las otras opciones son incorrectas: B invierte la relación.",
+    "question": "Dos investigadores eligen muestras aleatorias de la misma población de adultos para estimar cuántas horas duermen en promedio cada noche. El investigador A selecciona a 400 adultos y el investigador B a 100. ¿Qué resultado es más probable?",
+    "hint": "Compara los tamaños de las muestras.",
+    "explanation": "En condiciones similares, una muestra aleatoria más grande suele dar un margen de error menor. La muestra de A es mayor.\nPor qué las otras opciones son incorrectas: B invierte esta relación.",
     "options": [
       "La estimación del investigador A tendrá un margen de error menor.",
       "La estimación del investigador B tendrá un margen de error menor.",
@@ -2289,31 +2289,31 @@
     ]
   },
   "ch19-07": {
-    "question": "Un investigador asignó al azar a 200 voluntarios a usar una nueva aplicación de estudio o un libro de texto estándar durante cuatro semanas. Al final, el grupo que usó la aplicación tuvo una puntuación de prueba promedio significativamente más alta. ¿Cuál de las siguientes es la conclusión más apropiada?",
-    "hint": "La asignación aleatoria permite una conclusión de causa y efecto, pero los voluntarios no son una muestra aleatoria de todos.",
-    "explanation": "La asignación aleatoria apoya una conclusión de causa y efecto, pero los participantes eran voluntarios, no una muestra aleatoria, por lo que la conclusión se aplica solo a personas como ellos.\nPor qué las otras opciones son incorrectas: Un exceso se generaliza a una población que no fue muestreada.",
+    "question": "Un investigador distribuyó al azar a 200 voluntarios en dos grupos. Durante cuatro semanas, uno estudió con una aplicación nueva y el otro con un libro de texto. En la prueba final, el grupo de la aplicación obtuvo una puntuación media significativamente mayor. ¿Qué conclusión está mejor respaldada?",
+    "hint": "Distingue cómo se eligió a los participantes de cómo se les asignó el método de estudio.",
+    "explanation": "La asignación al azar permite atribuir la diferencia al método de estudio. Como los participantes se ofrecieron voluntariamente, conviene limitar la conclusión a personas con características similares.\nPor qué las otras opciones son incorrectas: La opción A extiende el resultado a todos los estudiantes del país, aunque los voluntarios no representan necesariamente a esa población.",
     "options": [
-      "La aplicación causa puntajes de prueba más altos para todos los estudiantes en el país.",
-      "Es probable que la aplicación cause puntajes de prueba más altos para las personas similares a los voluntarios.",
-      "No se puede llegar a ninguna conclusión sobre la causa, porque el estudio no fue aleatorio.",
-      "El uso de un libro de texto causa puntajes de prueba más bajos para todos los estudiantes."
+      "La aplicación mejora las puntuaciones de todos los estudiantes del país.",
+      "Es probable que la aplicación mejore las puntuaciones de personas similares a los voluntarios.",
+      "No se puede inferir una relación causal porque el estudio careció de asignación aleatoria.",
+      "Usar un libro de texto reduce las puntuaciones de todos los estudiantes."
     ]
   },
   "ch19-08": {
-    "question": "La encuesta A de una muestra aleatoria de estudiantes 1,000 en un estado encontró que los estudiantes que comen el desayuno todos los días tienen grados promedio más altos que los estudiantes que no. ¿Cuál de los siguientes es la conclusión más apropiada?",
-    "hint": "El muestreo aleatorio le permite generalizar, pero sin un tratamiento asignado solo puede reclamar una asociación.",
-    "explanation": "El muestreo aleatorio permite generalizar a los estudiantes del estado, pero no se asignó ningún tratamiento, por lo que el estudio muestra asociación, no causa.\nPor qué las otras opciones son incorrectas: A reclama la causación de un estudio observacional.",
+    "question": "En una encuesta a una muestra aleatoria de 1,000 estudiantes de un estado, quienes desayunaban todos los días tenían, en promedio, mejores calificaciones que quienes no lo hacían. ¿Qué conclusión está mejor respaldada?",
+    "hint": "¿Se eligió al azar a los estudiantes o se les asignó al azar qué días desayunar?",
+    "explanation": "El muestreo aleatorio permite generalizar la asociación a los estudiantes del estado. Como nadie asignó los hábitos de desayuno, la encuesta no permite determinar la causa.\nPor qué las otras opciones son incorrectas: A atribuye un efecto causal al desayuno a partir de una observación.",
     "options": [
-      "Comer el desayuno todos los días hace que los estudiantes en el estado obtengan calificaciones más altas.",
-      "Obtener calificaciones más altas hace que los estudiantes desayunen.",
-      "Entre los estudiantes en el estado, desayunar todos los días se asocia con calificaciones más altas.",
-      "No se puede hacer ninguna conclusión sobre los estudiantes en el estado."
+      "Desayunar todos los días hace que los estudiantes del estado obtengan mejores calificaciones.",
+      "Obtener mejores calificaciones hace que los estudiantes desayunen.",
+      "Entre los estudiantes del estado, desayunar todos los días se asocia con mejores calificaciones.",
+      "No se puede sacar ninguna conclusión sobre los estudiantes del estado."
     ]
   },
   "ch19-09": {
-    "question": "Un consejo municipal encuestó a una muestra aleatoria de 300 residentes de Maple City sobre la construcción de un nuevo parque. ¿A cuál de los siguientes grupos se pueden generalizar los resultados más adecuadamente?",
-    "hint": "Los resultados generalizan a la población de la que se extrajo aleatoriamente la muestra.",
-    "explanation": "Los resultados se generalizan a la población que fue muestreada aleatoriamente: residentes de Maple City.\nPor qué las otras opciones son incorrectas: D es demasiado estrecho: el muestreo aleatorio es lo que permite la generalización.",
+    "question": "Un concejo municipal encuestó a una muestra aleatoria de 300 residentes de Maple City sobre la construcción de un parque. ¿A qué grupo es más apropiado generalizar los resultados?",
+    "hint": "Identifica la población de la que se extrajo la muestra.",
+    "explanation": "Cualquier residente de Maple City podía ser elegido. Por eso la muestra permite estimar la opinión del conjunto de residentes de la ciudad.\nPor qué las otras opciones son incorrectas: D limita la conclusión a quienes respondieron, aunque la selección aleatoria permite generalizarla.",
     "options": [
       "Todos los residentes de Maple City",
       "Todos los residentes del estado que incluye Maple City",
@@ -2322,14 +2322,14 @@
     ]
   },
   "ch19-10": {
-    "question": "Un jardinero quiere determinar si un nuevo fertilizante hace que las plantas de tomate crezcan más altas. ¿Cuál de los siguientes diseños de estudio es el más apropiado?",
-    "hint": "Para mostrar causa y efecto, necesita una asignación aleatoria y un grupo de comparación.",
-    "explanation": "Una afirmación de causa y efecto requiere asignación aleatoria a un grupo de tratamiento y un grupo de comparación.\nPor qué las otras opciones son incorrectas: D no tiene grupo de comparación; A y B son observacionales.",
+    "question": "Un jardinero quiere averiguar si un fertilizante nuevo hace que las plantas de tomate alcancen una mayor altura. ¿Qué diseño de estudio es el más adecuado?",
+    "hint": "Busca un grupo de comparación y una asignación al azar.",
+    "explanation": "Para evaluar el efecto del fertilizante, conviene asignar al azar plantas similares a dos grupos y comparar su altura en las mismas condiciones, salvo por el uso del fertilizante.\nPor qué las otras opciones son incorrectas: D carece de grupo de comparación. A y B solo recogen observaciones.",
     "options": [
-      "Encuesta a los jardineros sobre si usan el fertilizante y qué altura crecen sus plantas.",
-      "Mide las plantas de tomate más altas de una ciudad y comprueba qué fertilizante utiliza cada una.",
-      "Asigna aleatoriamente 60 plantas similares para que la mitad reciba el fertilizante y la otra mitad no, luego compara sus alturas.",
-      "Dale el fertilizante a todas las plantas y mide sus alturas al final de la temporada."
+      "Preguntar a los jardineros si usan el fertilizante y qué altura alcanzan sus plantas.",
+      "Medir las plantas de tomate más altas de una ciudad y averiguar qué fertilizante se usó en cada una.",
+      "Distribuir al azar 60 plantas similares en dos grupos iguales, aplicar el fertilizante a un solo grupo y comparar las alturas.",
+      "Aplicar el fertilizante a todas las plantas y medir su altura al final de la temporada."
     ]
   },
   "ch20-01": {
@@ -2417,7 +2417,7 @@
     "explanation": "Escalas de área por $4^2 = 16$.\nPor qué las otras opciones son incorrectas: D es el factor de volumen."
   },
   "ch20-17": {
-    "question": "A fotografía que mide las pulgadas 8 por las pulgadas 10 se amplía de modo que cada lado de la fotografía ampliada es 2.5 veces el lado correspondiente del original. ¿Cuál es el área, en pulgadas cuadradas, de la fotografía ampliada?",
+    "question": "Una fotografía de 8 pulgadas por 10 pulgadas se amplía de modo que cada lado mida 2.5 veces lo que medía en la fotografía original. ¿Cuál es el área de la fotografía ampliada, en pulgadas cuadradas?",
     "hint": "Encuentra el área original, luego multiplica por $2.5^2$.",
     "explanation": "Área original $80$; factor de área $2.5^2 = 6.25$; $80 \\times 6.25 = 500$."
   },
@@ -2565,7 +2565,7 @@
     "explanation": "$(4\\sqrt3)^2 + (4\\sqrt6)^2 = 48 + 96 = 144$, por lo que la hipotenusa es 12.\nPor qué las otras opciones son incorrectas: A añade los radicands; D olvida la raíz cuadrada."
   },
   "ch21-24": {
-    "question": "El triángulo rectángulo A tiene una hipotenusa de los milímetros 140 y una cateto es 39.2 milímetros de largo. ¿Cuánto tiempo, en milímetros, es la otra cateto?",
+    "question": "La hipotenusa de un triángulo rectángulo mide 140 milímetros y uno de sus catetos mide 39.2 milímetros. ¿Cuántos milímetros mide el otro cateto?",
     "hint": "cateto $= \\sqrt{\\text{hipotenusa}^2 - \\text{otro cateto}^2}$.",
     "explanation": "$\\sqrt{140^2 - 39.2^2} = \\sqrt{18{,}063.36} = 134.4$. (Es un triángulo 7–24–25 escalado por 5.6.)\nPor qué las otras opciones son incorrectas: B resta las longitudes; D las agrega."
   },
@@ -2704,8 +2704,8 @@
     "explanation": "Completa ambos cuadrados: agrega $\\tfrac94$ dos veces. $\\left(x + \\tfrac32\\right)^2 + \\left(y - \\tfrac32\\right)^2 = \\tfrac{23}{2} + \\tfrac92 = 16$, así que $r = 4$."
   },
   "ch23-11": {
-    "question": "El gráfico de la siguiente ecuación en el plano $xy$ se traduce 4 unidades a la izquierda y 1 unidad hacia arriba.\n$(x - 2)^2 + (y + 3)^2 = 25$\n¿Qué ecuación representa el gráfico resultante?",
-    "hint": "Mueva el centro: resta izquierda de $x$, hasta suma $y$.",
+    "question": "La gráfica de la siguiente ecuación en el plano $xy$ se traslada 4 unidades a la izquierda y 1 unidad hacia arriba.\n$(x - 2)^2 + (y + 3)^2 = 25$\n¿Qué ecuación representa la gráfica resultante?",
+    "hint": "Al trasladar el centro a la izquierda, disminuye su coordenada $x$. Al subirlo, aumenta su coordenada $y$.",
     "explanation": "El centro se mueve de $(2, -3)$ a $(-2, -2)$.\nPor qué las otras opciones son incorrectas: B se mueve hacia la derecha y hacia abajo."
   },
   "ch23-12": {
@@ -3068,9 +3068,9 @@
     "explanation": "Cada camisa añade dólares 18, por lo que 50 más camisas añaden dólares $50 \\cdot 18 = 900$. El 1,200 es un costo fijo y no cambia.\nPor qué las otras opciones son incorrectas: 1,200 es el costo fijo; 2,100 es $C(50)$, el costo total de 50 camisas; 68 agrega 18 y 50."
   },
   "ch04-n18": {
-    "question": "Una planta crece a un ritmo constante. Es de 14 centímetros de altura 3 semanas después de la siembra y 23 centímetros de altura 6 semanas después de la siembra. ¿Cuán alta era la planta, en centímetros, cuando se plantó?",
+    "question": "Una planta crece a un ritmo constante. Medía 14 centímetros a las 3 semanas de plantarla y 23 centímetros a las 6 semanas. ¿Cuántos centímetros medía cuando se plantó?",
     "hint": "Encuentra el crecimiento por semana, luego retrocede 3 semanas desde la primera medición.",
-    "explanation": "La planta crece $\\dfrac{23 - 14}{6 - 3} = 3$ centímetros por semana. Tres semanas antes tenía 14 cm, era $14 - 9 = 5$ cm de altura."
+    "explanation": "La planta crece $\\dfrac{23 - 14}{6 - 3} = 3$ centímetros por semana. Si al cabo de tres semanas medía 14 cm, al plantarla medía $14 - 9 = 5$ cm."
   },
   "ch04-n19": {
     "question": "La función lineal $f$ satisface ambas ecuaciones abajo, la primera por cada valor de $x$. ¿Qué ecuación define $f$?\n$\\begin{aligned}f(x + 1) - f(x) &= -4\\\\f(0) &= 10\\end{aligned}$",
@@ -3165,9 +3165,9 @@
     "explanation": "Después de $t$ minutos, el tanque ha perdido $20t$ litros, por lo que $V = 500 - 20t$.\nPor qué las otras opciones son incorrectas: $20t - 500$ comienza en $-500$; $500t - 20$ intercambia la cantidad inicial y la tasa; $500 + 20t$ llena el tanque en lugar de drenarlo."
   },
   "ch05-n13": {
-    "question": "Una panadería utiliza 96 kilogramos de harina para hacer panes pequeños $x$ y panes grandes $y$, de acuerdo con la siguiente ecuación.\n$0.8x + 1.6y = 96$\nSi la panadería hace 15 panes más grandes con la misma cantidad de harina, ¿cuántos menos panes pequeños puede hacer?",
-    "hint": "Encuentra cuánta harina extra necesitarían los 15 panes grandes, luego cuántos panes pequeños habría hecho esa harina.",
-    "explanation": "15 panes más grandes usan $15 \\times 1.6 = 24$ kg más harina. Esa es la harina de los panes pequeños $24 \\div 0.8 = 30$.\nPor qué las otras opciones son incorrectas: 24 es la harina en kilogramos, no los panes; 15 asume una pequeña hogaza por pan grande; 7.5 se divide en la dirección incorrecta ($15 \\times 0.8 \\div 1.6$)."
+    "question": "Una panadería usa 96 kilogramos de harina para hacer $x$ panes pequeños y $y$ panes grandes según la siguiente ecuación.\n$0.8x + 1.6y = 96$\nSi prepara 15 panes grandes adicionales con la misma cantidad de harina, ¿cuántos panes pequeños menos podrá hacer?",
+    "hint": "Calcula cuánta harina se necesita para los 15 panes grandes adicionales. ¿Cuántos panes pequeños se podrían hacer con esa harina?",
+    "explanation": "Los 15 panes grandes adicionales requieren $15 \\times 1.6 = 24$ kg de harina. Con esa cantidad se harían $24 \\div 0.8 = 30$ panes pequeños.\nPor qué las otras opciones son incorrectas: 24 es la harina en kilogramos, no los panes; 15 asume una pequeña hogaza por pan grande; 7.5 se divide en la dirección incorrecta ($15 \\times 0.8 \\div 1.6$)."
   },
   "ch05-n14": {
     "question": "En el plano $xy$, los gráficos de las siguientes ecuaciones son paralelos, donde $k$ es una constante.\n$\\begin{aligned}kx + 3y &= 7\\\\4x - 6y &= 1\\end{aligned}$\n¿Cuál es el valor de $k$?",
@@ -3364,8 +3364,8 @@
     "explanation": "$kx + 3y = 12$ da $y = -\\frac{k}{3}x + 4$, con pendiente $-\\frac{k}{3}$. La pendiente perpendicular a $\\frac{3}{2}$ es $-\\frac{2}{3}$, así que $-\\frac{k}{3} = -\\frac{2}{3}$ y $k = 2$."
   },
   "ch05-n48": {
-    "question": "Un servicio de viaje cobra dólares $C$ por un viaje de millas $m$ que dura minutos $t$, de acuerdo con la siguiente ecuación.\n$C = 1.2m + 0.3t$\nDos viajes duran el mismo número de minutos, y el segundo viaje es 5 millas más largo que el primero. ¿Cuánto más cuesta el segundo viaje?",
-    "hint": "Solo cambia $m$, por lo que solo cambia la parte $1.2m$ de la carga.",
+    "question": "Un servicio de transporte cobra $C$ dólares por un viaje de $m$ millas que dura $t$ minutos. La tarifa se calcula mediante la siguiente ecuación.\n$C = 1.2m + 0.3t$\nDos viajes duran lo mismo, pero en el segundo se recorren 5 millas más que en el primero. ¿Cuánto más cuesta el segundo viaje?",
+    "hint": "Solo cambia la distancia $m$. Observa el término $1.2m$ de la tarifa.",
     "explanation": "Con $t$ igual, la diferencia es $1.2(m + 5) - 1.2m = 1.2(5) = 6$ dólares.\nPor qué las otras opciones son incorrectas: \\$ 1.20 es el costo de una milla adicional; \\$ 1.50 utiliza la tarifa por minuto, $0.3 \\cdot 5$; \\$ 7.50 cobra ambas tarifas para las 5 millas, $(1.2 + 0.3) \\cdot 5$."
   },
   "ch05-n49": {
@@ -3761,7 +3761,7 @@
     "explanation": "$4 \\le -6 + k$ da $k \\ge 10$. El valor mínimo posible es 10."
   },
   "ch07-n30": {
-    "question": "Una empresa de catering hará sándwiches $s$ y envolturas $w$ para un evento. Ella debe hacer al menos 120 artículos en total, y el número de sándwiches puede ser como máximo el doble del número de envolturas. ¿Qué sistema de desigualdades representa estas condiciones?",
+    "question": "Para un evento se prepararán $s$ sándwiches y $w$ wraps. Se necesitan al menos 120 productos en total. La cantidad de sándwiches puede ser como máximo el doble de la cantidad de wraps. ¿Qué sistema de desigualdades representa estas condiciones?",
     "hint": "Escribe una desigualdad para «al menos 120 productos» y otra para «como máximo el doble de la cantidad de wraps».",
     "explanation": "Al menos 120 productos: $s + w \\ge 120$. Como máximo el doble de sándwiches que de wraps: $s \\le 2w$.\nPor qué las otras opciones son incorrectas: $s + w \\le 120$ significa como máximo 120 productos. $w \\le 2s$ compara los wraps con los sándwiches. $s \\ge 2w$ significa al menos el doble.",
     "options": [
@@ -3852,8 +3852,8 @@
     "explanation": "$1.75m \\le 20.50$, por lo que $m \\le 11.71\\ldots$ El mayor número de millas es 11 (coste \\$ 22.75; 12 millas costaría \\$ 24.50)."
   },
   "ch07-n47": {
-    "question": "El teatro A tiene como máximo los asientos 300 para un show. Billetes adultos cuestan \\$10 y boletos para estudiantes cuestan \\$6, y el teatro quiere recoger por lo menos \\$2,400. Si se venden boletos para adultos $a$ y boletos para estudiantes $s$, ¿qué sistema representa estas condiciones?",
-    "hint": "Una desigualdad cuenta escaños; la otra cuenta dólares.",
+    "question": "Un teatro dispone de un máximo de 300 asientos para una función. Las entradas cuestan \\$10 para adultos y \\$6 para estudiantes. El teatro quiere recaudar al menos \\$2,400. Si vende $a$ entradas para adultos y $s$ para estudiantes, ¿qué sistema representa estas condiciones?",
+    "hint": "Una desigualdad limita el número de asientos y la otra establece la recaudación mínima.",
     "explanation": "Como máximo 300 entradas: $a + s \\le 300$. Al menos \\$2,400: $10a + 6s \\ge 2{,}400$.\nPor qué las otras opciones son incorrectas: la segunda invierte ambas desigualdades, la tercera intercambia los precios y la cuarta intercambia los totales.",
     "options": [
       "$a + s \\le 300$ y $10a + 6s \\ge 2{,}400$",
@@ -4068,9 +4068,9 @@
     "explanation": "$\\sqrt{18x^3y^4} = \\sqrt{9x^2y^4} \\cdot \\sqrt{2x} = 3xy^2\\sqrt{2x}$.\nPor qué las otras opciones son incorrectas: $9xy^2\\sqrt{2x}$ se olvida de tomar la raíz cuadrada de 9; $3xy^2\\sqrt{2}$ cae el factor sobrante $x$; $6xy^2\\sqrt{x}$ toma el 2 del radical, pero 2 no es un cuadrado perfecto."
   },
   "ch08-n37": {
-    "question": "Un depósito de dólares $P$ crece a dólares $A$ después de dos años a una tasa de interés anual $r$, compuesto una vez al año, de acuerdo con la siguiente ecuación.\n$A = P(1 + r)^2$\nPara $r > 0$, ¿qué ecuación da $r$ en términos de $A$ y $P$?",
-    "hint": "Deshacer las operaciones en orden inverso: dividir por $P$, tomar la raíz cuadrada, luego restar 1.",
-    "explanation": "$\\dfrac{A}{P} = (1 + r)^2$, por lo que $1 + r = \\sqrt{\\dfrac{A}{P}}$ (positivo, desde $r > 0$ ) y $r = \\sqrt{\\dfrac{A}{P}} - 1$.\nPor qué las otras opciones son incorrectas: $\\sqrt{\\frac{A}{P} - 1}$ resta 1 antes de tomar la raíz; $\\frac{\\sqrt{A} - 1}{P}$ toma la raíz de $A$ solo y divide al final; $\\frac{A}{2P} - 1$ divide por 2 en lugar de tomar una raíz cuadrada."
+    "question": "Se depositan $P$ dólares a una tasa de interés anual $r$ con capitalización anual. Al cabo de dos años se tienen $A$ dólares según la ecuación siguiente.\n$A = P(1 + r)^2$\nSi $r > 0$, ¿qué ecuación expresa $r$ en función de $A$ y $P$?",
+    "hint": "Divide entre $P$, toma la raíz cuadrada y resta 1.",
+    "explanation": "Al dividir se obtiene $\\dfrac{A}{P} = (1 + r)^2$. Como $r > 0$, se toma la raíz positiva, $1 + r = \\sqrt{\\dfrac{A}{P}}$. Finalmente, $r = \\sqrt{\\dfrac{A}{P}} - 1$.\nPor qué las otras opciones son incorrectas: $\\sqrt{\\frac{A}{P} - 1}$ resta 1 antes de tomar la raíz; $\\frac{\\sqrt{A} - 1}{P}$ toma la raíz de $A$ solo y divide al final; $\\frac{A}{2P} - 1$ divide por 2 en lugar de tomar una raíz cuadrada."
   },
   "ch08-n38": {
     "question": "¿Cuál de los siguientes es un factor de $x^3 - 4x^2 - 9x + 36$?",
@@ -5053,8 +5053,8 @@
     "explanation": "La impresora imprime páginas $45 \\div 3 = 15$ por minuto, por lo que en 20 minutos imprime páginas $15 \\cdot 20 = 300$."
   },
   "ch14-n02": {
-    "question": "El grifo A filtra los mililitros 6 de agua cada segundo 10. A este ritmo, ¿cuántas litros de agua se filtran en un día? (1 litros = mililitros 1,000)",
-    "hint": "Encuentra la fuga por segundo, multiplica por los segundos en un día ( $24 \\cdot 60 \\cdot 60$ ), luego convierte a litros.",
+    "question": "Un grifo pierde 6 mililitros de agua cada 10 segundos. A este ritmo, ¿cuántos litros de agua pierde en un día? (1 litro = 1,000 mililitros)",
+    "hint": "Calcula cuánta agua se pierde por segundo, multiplica por los segundos que tiene un día ($24 \\cdot 60 \\cdot 60$) y convierte el resultado a litros.",
     "explanation": "La fuga es $0.6$ mL por segundo, y un día tiene $86{,}400$ segundos, por lo que pierde $0.6 \\cdot 86{,}400 = 51{,}840$ mL, que es de 51.84 litros.\nPor qué las otras opciones son incorrectas: 8.64 usa 6 ml por segundo durante solo 1,440 segundos (confunde minutos y segundos); 518.4 y 5.184 mueven el punto decimal al convertir mililitros a litros."
   },
   "ch14-n03": {
@@ -5109,8 +5109,8 @@
     "explanation": "El 40% de 150 es 60, y $\\dfrac{p}{100} \\cdot 250 = 2.5p = 60$ da $p = 24$."
   },
   "ch15-n07": {
-    "question": "Una tienda compra una silla por $c$ dólares y marca el precio un 60%. Más tarde pone la silla a la venta por un 25% de descuento en el precio marcado. ¿Qué expresión da el precio de venta, en dólares?",
-    "hint": "Aplique los multiplicadores en orden: $1.6$, luego $0.75$.",
+    "question": "Una tienda compra una silla por $c$ dólares y fija su precio de venta un 60% por encima del costo. Más tarde ofrece un descuento del 25% sobre el precio marcado. ¿Qué expresión representa el precio final en dólares?",
+    "hint": "Aplica los factores en orden, primero $1.6$ y luego $0.75$.",
     "explanation": "El precio marcado es $1.6c$, y el 25% de descuento deja el 75% de ello: $0.75 \\cdot 1.6c = 1.2c$.\nPor qué las otras opciones son incorrectas: $1.35c$ resta los porcentajes ( $60\\% - 25\\%$) como si se aplicaran a la misma cantidad; $0.35c$ mantiene solo la diferencia; $1.6c$ es el precio marcado antes de la venta."
   },
   "ch16-n01": {
@@ -5249,20 +5249,20 @@
     "explanation": "El primero es azul con probabilidad $\\frac{6}{20}$; luego los mármoles 19 se quedan y 5 son azules, por lo que el segundo es azul con probabilidad $\\frac{5}{19}$. Ambos: $\\frac{6}{20} \\cdot \\frac{5}{19} = \\frac{30}{380} = \\frac{3}{38} \\approx 0.0789$."
   },
   "ch19-n01": {
-    "question": "Una escuela quiere averiguar si un nuevo programa de lectura hace que los estudiantes obtengan puntajes de lectura más altos. ¿Qué diseño de estudio respalda mejor una conclusión de causa y efecto?",
-    "hint": "Causa y efecto necesitan grupos que sean iguales excepto por el programa.",
-    "explanation": "La asignación aleatoria hace que los dos grupos sean similares en todos los demás sentidos, por lo que se puede acreditar una diferencia en las puntuaciones al programa.\nPor qué las otras opciones son incorrectas: los estudiantes que eligen el programa pueden estar más motivados; dos escuelas pueden diferir de muchas maneras además del programa; las opiniones de los maestros no son resultados medidos.",
+    "question": "Una escuela quiere averiguar si un programa nuevo mejora los resultados de lectura. ¿Qué diseño permite evaluar mejor una relación de causa y efecto?",
+    "hint": "Busca un método que permita comparar los programas en condiciones similares.",
+    "explanation": "La asignación al azar tiende a equilibrar otras diferencias entre los grupos. Así se puede evaluar si el cambio de programa explica la diferencia de puntuaciones.\nPor qué las otras opciones son incorrectas: quienes eligen el programa podrían tener mayor motivación. Las escuelas también pueden diferir en otros aspectos y las opiniones de los docentes no miden el rendimiento.",
     "options": [
-      "Asigna aleatoriamente a los estudiantes al nuevo programa o al programa habitual, luego compara sus puntajes.",
-      "Compare los puntajes de los estudiantes que eligieron el nuevo programa con los que no lo hicieron.",
-      "Compare los puntajes en una escuela que usa el nuevo programa con los puntajes en una escuela que no lo hace.",
-      "Pregunte a los maestros si creen que el nuevo programa funciona."
+      "Asignar al azar a cada estudiante al programa nuevo o al habitual y comparar las puntuaciones de ambos grupos.",
+      "Comparar las puntuaciones de quienes eligieron el programa nuevo con las de quienes no lo eligieron.",
+      "Comparar las puntuaciones de una escuela que usa el programa nuevo con las de otra que no lo usa.",
+      "Preguntar a los docentes si creen que el programa nuevo funciona."
     ]
   },
   "ch19-n02": {
-    "question": "Para estimar la frecuencia con la que los adultos hacen ejercicio en la ciudad, un investigador encuesta a las primeras 50 personas que salen de un gimnasio una mañana. ¿Cuál es la mejor razón por la que los resultados pueden ser parciales?",
-    "hint": "Pregunte si las personas de la muestra son como toda la población.",
-    "explanation": "La muestra proviene solo de usuarios de gimnasios, que es probable que hagan más ejercicio que los adultos en general, por lo que la estimación probablemente sea demasiado alta.\nPor qué las otras opciones son incorrectas: las encuestas son una forma normal de estimar los hábitos; la asignación aleatoria es importante para los experimentos, no para estimar una tasa; la hora del día es un tema mucho más pequeño que a quién se le preguntó.",
+    "question": "Para estimar con qué frecuencia hacen ejercicio los adultos de una ciudad, un investigador encuesta a las primeras 50 personas que salen de un gimnasio una mañana. ¿Cuál es la principal fuente de sesgo?",
+    "hint": "Compara a quienes podían participar en la encuesta con el conjunto de adultos de la ciudad.",
+    "explanation": "Quienes van al gimnasio probablemente hacen ejercicio con más frecuencia que el conjunto de adultos de la ciudad. Por eso la encuesta podría sobreestimar la frecuencia real.\nPor qué las otras opciones son incorrectas: una encuesta sí permite estudiar hábitos. Asignar tratamientos al azar es propio de un experimento. Cambiar la hora no resolvería el sesgo de encuestar solo a usuarios del gimnasio.",
     "options": [
       "Las personas que salen de un gimnasio probablemente hacen ejercicio con más frecuencia que un adulto típico en la ciudad.",
       "Una encuesta nunca se puede utilizar para estudiar el ejercicio.",
@@ -5271,9 +5271,9 @@
     ]
   },
   "ch19-n03": {
-    "question": "Una muestra aleatoria de 400 estudiantes de Lincoln High School respondió a una encuesta sobre almuerzos escolares. ¿A qué grupo se pueden generalizar los resultados más adecuadamente?",
+    "question": "Una muestra aleatoria de 400 estudiantes de Lincoln High School respondió a una encuesta sobre los almuerzos escolares. ¿A qué grupo es más apropiado generalizar los resultados?",
     "hint": "Los resultados de una muestra aleatoria se aplican a la población de la que se extrajo la muestra.",
-    "explanation": "La muestra fue elegida al azar de los estudiantes de Lincoln High, por lo que representa a esa población.\nPor qué las otras opciones son incorrectas: estudiantes de otro lugar del país o de la ciudad nunca fueron parte de la población muestreada; una muestra aleatoria está destinada a decir algo más allá de las personas que respondieron.",
+    "explanation": "La muestra se eligió al azar entre los estudiantes de Lincoln High School, de modo que los resultados pueden generalizarse al alumnado de esa escuela.\nPor qué las otras opciones son incorrectas: los estudiantes de otras escuelas no podían ser elegidos. Tampoco hace falta limitar la conclusión a quienes respondieron.",
     "options": [
       "Todos los estudiantes de Lincoln High School",
       "Todos los estudiantes de secundaria en el país",
@@ -5283,30 +5283,30 @@
   },
   "ch19-n04": {
     "question": "En un experimento, ¿cuál es el propósito principal de asignar al azar a los participantes al grupo de tratamiento o al grupo de control?",
-    "hint": "La asignación aleatoria consiste en comparar grupos de manera justa.",
-    "explanation": "La asignación aleatoria distribuye otras diferencias (edad, hábitos, motivación...) de manera uniforme entre los grupos, por lo que el tratamiento es la principal diferencia que queda.\nPor qué las otras opciones son incorrectas: generalizar a una población depende de un muestreo aleatorio, no de la asignación; la asignación no cambia el tamaño de la muestra; nada garantiza que un tratamiento funcione.",
+    "hint": "¿Cómo ayuda la asignación al azar a comparar los grupos?",
+    "explanation": "La asignación al azar tiende a equilibrar factores como la edad, los hábitos y la motivación. Así se puede estudiar el efecto del tratamiento sin elegir de antemano quién lo recibe.\nPor qué las otras opciones son incorrectas: la posibilidad de generalizar depende de cómo se seleccionó la muestra. La asignación no aumenta su tamaño ni garantiza un resultado favorable.",
     "options": [
-      "Para hacer que los grupos sean iguales, de modo que se pueda acreditar una diferencia en los resultados al tratamiento.",
-      "Para que los resultados se apliquen a todos en el país",
-      "Para que el número de participantes sea mayor",
-      "Para garantizar que el tratamiento funcione"
+      "Hacer que los grupos sean comparables para poder atribuir al tratamiento una diferencia en los resultados.",
+      "Conseguir que los resultados se apliquen a todo el país.",
+      "Aumentar el número de participantes.",
+      "Garantizar que el tratamiento funcione."
     ]
   },
   "ch19-n05": {
-    "question": "Una escuela tiene 900 estudiantes. ¿Qué método da una muestra aleatoria de 60 de ellos?",
+    "question": "Una escuela tiene 900 estudiantes. ¿Qué método permite elegir una muestra aleatoria de 60 estudiantes?",
     "hint": "En una muestra aleatoria, cada estudiante tiene la misma posibilidad de ser elegido.",
-    "explanation": "Elegir números al azar le da a cada estudiante la misma oportunidad de ser elegido.\nPor qué las otras opciones son incorrectas: las primeras aulas visitadas, los voluntarios y el equipo de fútbol son grupos convenientes que pueden diferir de toda la escuela.",
+    "explanation": "Al elegir números distintos al azar de la lista completa, todos los estudiantes tienen la misma probabilidad de ser seleccionados.\nPor qué las otras opciones son incorrectas: las primeras aulas, los voluntarios y el equipo de fútbol pueden tener características distintas de las del alumnado en general.",
     "options": [
-      "Numera a los estudiantes del 1 al 900 y usa un generador de números aleatorios para elegir 60 números.",
-      "Encuestar a los 60 estudiantes en las dos primeras aulas que visita el investigador.",
-      "Pida 60 voluntarios durante el almuerzo.",
-      "Encuesta a 60 estudiantes del equipo de fútbol."
+      "Numerar a los estudiantes del 1 al 900 y usar un generador de números aleatorios para elegir 60 números distintos.",
+      "Encuestar a los 60 estudiantes de las dos primeras aulas que visite el investigador.",
+      "Pedir que se presenten 60 voluntarios durante el almuerzo.",
+      "Encuestar a 60 integrantes del equipo de fútbol."
     ]
   },
   "ch19-n06": {
-    "question": "Un estudio de muchas ciudades encontró que las ciudades con mayores ventas de helados en un mes también tuvieron más accidentes de natación ese mes. ¿Qué conclusión es la mejor?",
+    "question": "Un estudio de varias ciudades encontró que, en un mismo mes, las ciudades con mayores ventas de helados también registraban más accidentes de natación. ¿Qué conclusión está mejor respaldada?",
     "hint": "Este es un estudio observacional. ¿Qué más podría aumentar en los meses calurosos?",
-    "explanation": "Los datos muestran que los dos suben juntos (una asociación). El clima cálido probablemente aumenta ambos, por lo que el estudio no puede mostrar que uno de los dos cause el otro.\nPor qué las otras opciones son incorrectas: un estudio observacional no puede probar causa y efecto en ninguna dirección; y los datos muestran una relación.",
+    "explanation": "Las dos cantidades tienden a aumentar juntas. El calor, por ejemplo, podría aumentar tanto las ventas de helados como la cantidad de personas que nadan.\nPor qué las otras opciones son incorrectas: el estudio muestra una asociación, pero no demuestra una relación causal en ninguna de las dos direcciones.",
     "options": [
       "Las ventas de helados y los accidentes de natación están asociados, pero el estudio no muestra que uno cause el otro.",
       "Comer helado causa accidentes de natación.",
@@ -5315,31 +5315,31 @@
     ]
   },
   "ch19-n07": {
-    "question": "Los investigadores registraron las horas nocturnas de sueño y las calificaciones de una muestra aleatoria de 600 estudiantes de secundaria de todo un estado. Los estudiantes que dormían más tendían a tener calificaciones más altas. ¿Qué conclusión se apoya mejor?",
-    "hint": "El muestreo aleatorio le permite generalizar; la asignación aleatoria le permite reclamar causa y efecto. ¿Cuál sucedió aquí?",
-    "explanation": "Los estudiantes fueron muestreados al azar del estado, por lo que la asociación puede generalizarse a los estudiantes del estado. A nadie se le asignó una cantidad de sueño, por lo que no se puede concluir la causa y el efecto.\nPor qué las otras opciones son incorrectas: las dos \"causas\" opciones necesitan un experimento, y el segundo también llega más allá del estado; una muestra aleatoria permite generalizar más allá de los estudiantes 600.",
+    "question": "Se registraron las horas de sueño por noche y las calificaciones de una muestra aleatoria de 600 estudiantes de secundaria de un estado. Quienes dormían más tendían a obtener mejores calificaciones. ¿Qué conclusión está mejor respaldada?",
+    "hint": "¿Se eligió al azar a los estudiantes o se les asignó una cantidad de horas de sueño?",
+    "explanation": "La muestra aleatoria permite generalizar la asociación a los estudiantes de secundaria del estado. Como no se asignaron horas de sueño al azar, otros factores podrían explicar la relación.\nPor qué las otras opciones son incorrectas: las dos opciones que atribuyen un efecto causal al sueño van más allá de los datos. Tampoco corresponde extender la conclusión a todo el país ni limitarla a los 600 encuestados.",
     "options": [
       "Entre los estudiantes de secundaria en el estado, dormir más se asocia con calificaciones más altas.",
-      "Más sueño causa calificaciones más altas para los estudiantes de secundaria en el estado.",
-      "Más sueño causa calificaciones más altas para todos los estudiantes en el país.",
+      "Dormir más mejora las calificaciones de los estudiantes de secundaria del estado.",
+      "Dormir más mejora las calificaciones de todos los estudiantes del país.",
       "La asociación se aplica solo a los 600 estudiantes en el estudio."
     ]
   },
   "ch19-n08": {
-    "question": "En un estudio, 120 voluntarios adultos de una ciudad fueron asignados aleatoriamente a beber té verde o agua todos los días durante dos meses. El grupo de té verde tuvo una presión arterial promedio más baja al final. ¿Qué conclusión es mejor?",
+    "question": "Se distribuyó al azar a 120 voluntarios adultos de una ciudad en dos grupos. Un grupo bebió té verde todos los días durante dos meses y el otro bebió agua. Al final, la presión arterial media fue menor en el grupo del té verde. ¿Qué conclusión está mejor respaldada?",
     "hint": "Hubo asignación aleatoria, pero los participantes no eran una muestra aleatoria de una población más grande.",
-    "explanation": "La asignación aleatoria apoya una conclusión de causa y efecto, pero debido a que los voluntarios no fueron una muestra aleatoria, el resultado se aplica a personas como ellos.\nPor qué las otras opciones son incorrectas: generalizar a todos los adultos necesita una muestra aleatoria; la asignación aleatoria es exactamente lo que permite una conclusión causal; los voluntarios aún dan resultados útiles sobre personas como ellos.",
+    "explanation": "La asignación al azar permite estudiar el efecto de la bebida. Como los participantes se ofrecieron voluntariamente, conviene limitar la conclusión a personas similares a ellos.\nPor qué las otras opciones son incorrectas: no hay base para generalizar a todo el país. La participación voluntaria no invalida la comparación experimental ni permite descartar de plano un efecto causal.",
     "options": [
-      "Beber té verde probablemente reduce la presión arterial para los adultos de manera similar a los voluntarios.",
+      "Es probable que beber té verde reduzca la presión arterial en adultos similares a los voluntarios.",
       "Beber té verde reduce la presión arterial para todos los adultos en el país.",
       "El té verde se asocia con una presión arterial más baja, pero no puede ser una causa.",
       "El estudio no muestra nada, porque los participantes eran voluntarios."
     ]
   },
   "ch19-n09": {
-    "question": "Una escuela quiere estimar el porcentaje de sus estudiantes que van en bicicleta a la escuela. ¿Qué muestra es menos probable que sea parcial?",
-    "hint": "¿Qué método le da a cada estudiante la misma oportunidad de ser incluido?",
-    "explanation": "Una muestra aleatoria de la lista completa le da a cada estudiante la misma oportunidad de ser elegido, por lo que debe representar a la escuela.\nPor qué las otras opciones son incorrectas: los miembros del club de bicicletas y los estudiantes cerca de los portabicicletas probablemente andan en bicicleta más que el promedio; los estudiantes que responden a una encuesta en línea se eligen a sí mismos.",
+    "question": "Una escuela quiere estimar qué porcentaje de sus estudiantes llega en bicicleta. ¿Qué muestra tiene menor riesgo de sesgo?",
+    "hint": "¿Qué método da a cada estudiante la misma oportunidad de participar?",
+    "explanation": "La selección aleatoria a partir de la lista completa da a cada estudiante la misma probabilidad de ser elegido.\nPor qué las otras opciones son incorrectas: el club de ciclismo y las aulas cercanas a los portabicicletas podrían incluir más ciclistas de lo habitual. Quienes responden primero en línea se ofrecen voluntariamente.",
     "options": [
       "Una muestra aleatoria de 80 estudiantes elegidos de la lista completa de estudiantes de la escuela",
       "Los 80 miembros del club de bicicletas de la escuela",
@@ -5348,31 +5348,31 @@
     ]
   },
   "ch19-n10": {
-    "question": "Una encuesta preguntó a los residentes: \"¿No está de acuerdo con que se elimine la injusta tarifa de estacionamiento?\" ¿Cuál es el principal problema con esta pregunta de la encuesta?",
-    "hint": "Mira las palabras \"No estás de acuerdo\" e \"injusto\".",
-    "explanation": "Llamar a la tarifa \"injusta\" y preguntar \"No estás de acuerdo\" lleva a la gente a decir que sí, por lo que los resultados serían parciales.\nPor qué las otras opciones son incorrectas: el tema en sí está bien; las preguntas de sí o no son comunes; perder la cantidad es un problema más pequeño que la redacción cargada.",
+    "question": "Una encuesta pregunta a los residentes «¿No está de acuerdo en que se debería eliminar la injusta tarifa de estacionamiento?». ¿Cuál es el principal problema de esta pregunta?",
+    "hint": "Fíjate en las expresiones «¿No está de acuerdo…?» e «injusta».",
+    "explanation": "Calificar la tarifa de «injusta» y pedir al encuestado que confirme esa opinión sugiere una respuesta y puede sesgar los resultados.\nPor qué las otras opciones son incorrectas: el tema y el formato de sí o no son válidos. Indicar el importe no corregiría el sesgo de la redacción.",
     "options": [
-      "La redacción empuja a la gente hacia una respuesta.",
+      "La redacción induce a elegir una respuesta concreta.",
       "La pregunta es sobre el estacionamiento.",
       "La pregunta puede ser respondida con sí o no.",
       "La pregunta no dice qué tan grande es la tarifa."
     ]
   },
   "ch19-n11": {
-    "question": "En un experimento que prueba si un nuevo alimento vegetal hace que las plantas de frijol crezcan más, un grupo de plantas obtiene el alimento vegetal y un grupo de control no. ¿Cuál es el propósito del grupo de control?",
-    "hint": "Sin un grupo de comparación, ¿cómo sabrías que el alimento vegetal hizo la diferencia?",
-    "explanation": "El grupo de control muestra cómo las plantas crecen sin el alimento vegetal, por lo que cualquier crecimiento adicional en el grupo tratado se puede medir contra él.\nPor qué las otras opciones son incorrectas: el número de plantas no es la razón; las plantas todavía crecen diferentes cantidades; el grupo de control no recibe alimentos vegetales, no una cantidad doble.",
+    "question": "En un experimento se estudia si un nutriente nuevo mejora el crecimiento de las plantas de frijol. Un grupo recibe el nutriente y el grupo de control no lo recibe. ¿Para qué sirve el grupo de control?",
+    "hint": "¿Cómo sabrías cuánto habrían crecido las plantas sin el nutriente?",
+    "explanation": "El grupo de control muestra cuánto crecen las plantas sin el nutriente. Comparar los grupos ayuda a estimar el efecto del nutriente sobre el crecimiento.\nPor qué las otras opciones son incorrectas: aumentar el número de plantas no es el objetivo. Las plantas pueden crecer a ritmos distintos y el grupo de control no recibe una dosis doble.",
     "options": [
-      "Da una línea de base para comparar con las plantas que obtuvieron el alimento de la planta.",
-      "Hace que el experimento use más plantas.",
-      "Se asegura de que cada planta crezca la misma cantidad.",
-      "Muestra cómo crecen las plantas altas con el doble de alimento vegetal."
+      "Sirve de referencia para comparar el crecimiento de las plantas que recibieron el nutriente.",
+      "Permite usar más plantas en el experimento.",
+      "Garantiza que todas las plantas crezcan por igual.",
+      "Muestra qué altura alcanzan las plantas con el doble de nutriente."
     ]
   },
   "ch19-n12": {
-    "question": "Un investigador eligió 200 personas al azar de la lista de todas las personas con una tarjeta de biblioteca en una ciudad y descubrió que el 70% de ellas leían al menos un libro al mes. ¿Qué conclusión es la más apropiada?",
+    "question": "Un investigador eligió al azar a 200 personas de la lista de usuarios con carné de biblioteca de una ciudad. El 70% dijo que leía al menos un libro al mes. ¿Qué conclusión es la más apropiada?",
     "hint": "¿Cuál fue la población de la que se extrajo la muestra?",
-    "explanation": "La muestra fue aleatoria de los titulares de tarjetas de biblioteca, por lo que la estimación del 70% se aplica (aproximadamente) a ese grupo.\nPor qué las otras opciones son incorrectas: los residentes sin una tarjeta de biblioteca no eran parte de la población; no hubo experimento, así que no hubo reclamación causal; una muestra da una estimación, no un valor exacto.",
+    "explanation": "La selección al azar permite estimar que alrededor del 70% de las personas con carné de biblioteca lee al menos un libro al mes.\nPor qué las otras opciones son incorrectas: los residentes sin carné quedaron fuera de la muestra. La encuesta tampoco demuestra causalidad ni proporciona un porcentaje exacto para toda la población.",
     "options": [
       "Alrededor del 70% de los titulares de tarjetas de la biblioteca de la ciudad leen al menos un libro al mes.",
       "Alrededor del 70% de todos los residentes de la ciudad leen al menos un libro al mes.",
@@ -5381,20 +5381,20 @@
     ]
   },
   "ch19-n13": {
-    "question": "Los estudiantes podían elegir si asistir a una sesión de revisión opcional antes de una prueba. Los que asistieron obtuvieron puntajes más altos, en promedio, que los que no lo hicieron. ¿Cuál es la mejor razón por la que esto NO muestra que la sesión causó los puntajes más altos?",
-    "hint": "¿Alguien fue asignado al azar para asistir?",
-    "explanation": "Sin asignación aleatoria, los estudiantes que eligieron asistir pueden haber estado más motivados o mejor preparados, lo que podría explicar las puntuaciones más altas.\nPor qué las otras opciones son incorrectas: no se da el número de estudiantes y el tamaño no es el problema principal; las sesiones de revisión ciertamente pueden afectar los puntajes; comparar los promedios es una forma normal de comparar grupos.",
+    "question": "Los estudiantes decidieron si asistir a una sesión de repaso antes de una prueba. En promedio, quienes asistieron obtuvieron mejores puntuaciones. ¿Por qué este resultado no demuestra que la sesión haya causado la mejora?",
+    "hint": "¿Se asignó al azar a los estudiantes a cada grupo?",
+    "explanation": "Quienes eligieron asistir quizá tenían mayor motivación o preparación previa. Esas diferencias también podrían explicar sus mejores resultados.\nPor qué las otras opciones son incorrectas: se desconoce el tamaño de los grupos. Comparar promedios es válido y el repaso podría ser útil, pero el diseño no permite aislar su efecto.",
     "options": [
-      "Los estudiantes eligieron su propio grupo, por lo que los grupos pueden diferir de otras maneras, como la motivación.",
+      "Los estudiantes eligieron si asistir, así que los grupos podrían diferir en otros aspectos, como la motivación.",
       "El número de estudiantes era demasiado pequeño para mostrar nada.",
-      "Una sesión de revisión no puede afectar los puntajes de las pruebas.",
-      "Los puntajes de las pruebas fueron promedios, no puntajes individuales."
+      "Una sesión de repaso no puede influir en las puntuaciones.",
+      "Se compararon promedios y no puntuaciones individuales."
     ]
   },
   "ch19-n14": {
-    "question": "En un estudio de un nuevo medicamento para el dolor de cabeza, la mitad de los participantes asignados al azar reciben el medicamento y la otra mitad recibe una píldora que se ve igual pero no contiene medicamento. ¿Por qué los investigadores le dan esta píldora al segundo grupo?",
+    "question": "En un estudio sobre un medicamento para el dolor de cabeza se divide al azar a los participantes en dos grupos iguales. Uno recibe el medicamento y el otro una pastilla de aspecto idéntico sin principio activo. ¿Para qué se usa la segunda pastilla?",
     "hint": "Piensa en lo que cambia cuando las personas creen que están siendo tratadas.",
-    "explanation": "La píldora similar (un placebo) significa que ambos grupos creen que pueden ser tratados, por lo que cualquier mejora adicional en el grupo de medicamentos se puede acreditar al medicamento en sí.\nPor qué las otras opciones son incorrectas: el placebo no está destinado a curar a nadie; no reduce el número de participantes necesarios; generalizar depende de cómo se muestrearon los participantes.",
+    "explanation": "La pastilla sin principio activo es un placebo. Al generar expectativas similares en ambos grupos, ayuda a distinguir el efecto del medicamento del efecto de esperar una mejoría.\nPor qué las otras opciones son incorrectas: el objetivo es hacer comparables los grupos. El placebo no reduce el tamaño de muestra necesario ni determina a qué población se pueden aplicar los resultados.",
     "options": [
       "Para que una diferencia entre los grupos no se deba solo a que las personas esperan sentirse mejor.",
       "Para que el segundo grupo también mejore",
@@ -5404,7 +5404,7 @@
   },
   "ch19-n15": {
     "question": "Una encuesta de una muestra aleatoria de votantes en un condado encontró que el 58% apoya una nueva ley estatal. Un informe de noticias afirma que la encuesta muestra que el 58% de todos los votantes en el estado apoyan la ley. ¿Por qué esta afirmación no está justificada?",
-    "hint": "¿Qué población fue realmente muestreada?",
+    "hint": "¿De qué población se seleccionó la muestra?",
     "explanation": "La muestra aleatoria solo representa a los votantes de ese condado. Los votantes de otros condados pueden pensar de otra manera, por lo que el resultado no se puede extender a todo el estado.\nPor qué las otras opciones son incorrectas: las muestras aleatorias se usan para estimar porcentajes. La asignación aleatoria se usa en experimentos. La cercanía del 58% al 50% no cambia cuál es la población estudiada.",
     "options": [
       "La muestra provino de un solo condado, que puede no representar a todo el estado.",
@@ -5414,20 +5414,20 @@
     ]
   },
   "ch19-n16": {
-    "question": "Los estudiantes de una universidad son 60% estudiantes de pregrado y 40% estudiantes de posgrado. Quiere una muestra aleatoria de 200 estudiantes que represente a ambos grupos en las proporciones correctas. ¿Qué plan es el mejor?",
-    "hint": "El 60% de 200 y el 40% de 200.",
-    "explanation": "El 60% de 200 es 120 y el 40% de 200 es 80. Elegir cada grupo al azar en esos números coincide con el maquillaje de la universidad.\nPor qué las otras opciones son incorrectas: 100 y 100 representan en exceso a los estudiantes graduados; las personas que responden a un correo electrónico primero se eligen a sí mismas; un dormitorio no es representativo.",
+    "question": "En una universidad, el 60% de los estudiantes cursa estudios de pregrado y el 40% de posgrado. Se quiere elegir una muestra aleatoria de 200 estudiantes que conserve ambas proporciones. ¿Cuál es el mejor plan?",
+    "hint": "Calcula el 60% de 200 y el 40% de 200.",
+    "explanation": "El 60% de 200 es 120 y el 40% de 200 es 80. Al elegir esas cantidades al azar dentro de cada grupo, la muestra conserva las proporciones de la universidad.\nPor qué las otras opciones son incorrectas: elegir 100 y 100 daría demasiado peso al posgrado. Los primeros en responder un correo o los residentes de un solo edificio podrían no representar al alumnado.",
     "options": [
       "Selecciona aleatoriamente 120 estudiantes de pregrado y 80 estudiantes de posgrado.",
-      "Selecciona aleatoriamente 100 estudiantes universitarios y 100 estudiantes graduados.",
+      "Seleccionar al azar a 100 estudiantes de pregrado y a 100 de posgrado.",
       "Encuesta a los primeros 200 estudiantes que responden un correo electrónico.",
       "Encuesta a 200 estudiantes que viven en el dormitorio más grande."
     ]
   },
   "ch19-n17": {
-    "question": "Un estudio utiliza una muestra aleatoria de una población, pero los participantes NO son asignados aleatoriamente a grupos. ¿Qué afirmación sobre los resultados del estudio es verdadera?",
-    "hint": "muestreo aleatorio → generalizar. cesión aleatoria → causa y efecto.",
-    "explanation": "El muestreo aleatorio hace que la muestra represente a la población, por lo que los resultados se generalizan. Sin asignación aleatoria, otras diferencias entre los grupos podrían explicar los resultados, por lo que no se puede concluir la causa y el efecto.\nPor qué las otras opciones son incorrectas: cada una de las otras combina lo que permiten el muestreo aleatorio y la asignación aleatoria.",
+    "question": "En un estudio se elige una muestra aleatoria de una población, pero no se asigna a los participantes a los grupos al azar. ¿Qué se puede afirmar a partir de los resultados?",
+    "hint": "¿Qué permite inferir la selección al azar y qué permite inferir la asignación al azar?",
+    "explanation": "La selección aleatoria permite generalizar los resultados a la población estudiada. Sin asignación al azar, otras diferencias entre los grupos podrían explicar los resultados.\nPor qué las otras opciones son incorrectas: las demás opciones confunden el alcance del muestreo con el de la asignación de tratamientos.",
     "options": [
       "Se pueden generalizar a la población, pero no pueden mostrar causa y efecto.",
       "Pueden mostrar causa y efecto, pero no pueden generalizarse a la población.",
@@ -5436,13 +5436,13 @@
     ]
   },
   "ch19-n18": {
-    "question": "Una escuela tiene 800 estudiantes. En una muestra aleatoria de 50 de ellos, 12 caminan a la escuela. Basado en la muestra, ¿cuántos de los 800 estudiantes de la escuela caminan a la escuela?",
-    "hint": "Encuentra la fracción de la muestra que camina, luego aplícala a 800.",
+    "question": "En una escuela de 800 estudiantes, se eligió a 50 al azar. De ellos, 12 van a pie a la escuela. Según la muestra, ¿cuántos de los 800 estudiantes se estima que van a pie?",
+    "hint": "Calcula la proporción que va a pie y aplícala a los 800 estudiantes.",
     "explanation": "$\\dfrac{12}{50} = 0.24$ y $0.24 \\cdot 800 = 192$ estudiantes."
   },
   "ch19-n19": {
-    "question": "Una encuesta de una muestra aleatoria de votantes estimó que el 45% de todos los votantes apoyan una nueva medida, con un margen de error de 3 puntos porcentuales. ¿Qué rango probablemente contiene el porcentaje real de todos los votantes que apoyan la medida?",
-    "hint": "Un margen de error va en ambas direcciones de la estimación.",
+    "question": "Una encuesta a una muestra aleatoria de votantes estima que el 45% apoya una medida nueva, con un margen de error de 3 puntos porcentuales. ¿Qué intervalo es más probable que contenga el porcentaje real de apoyo?",
+    "hint": "Aplica el margen de error por encima y por debajo de la estimación.",
     "explanation": "$45\\% \\pm 3\\%$ da el rango de 42% a 48%.\nPor qué las otras opciones son incorrectas: 45%–48% y 42%–45% van en una sola dirección; 43.5%–46.5% divide el margen en la mitad.",
     "options": [
       "42% a 48%",
@@ -5452,62 +5452,62 @@
     ]
   },
   "ch19-n20": {
-    "question": "El parque A tiene árboles 3,000. Los Rangers revisaron una muestra aleatoria de 120 de ellos y encontraron que 18 tenía una enfermedad. Basado en la muestra, ¿cuántos de los árboles del parque tienen la enfermedad?",
-    "hint": "¿Qué fracción de los árboles muestreados tenía la enfermedad?",
-    "explanation": "Árboles $\\dfrac{18}{120} = 0.15$ y $0.15 \\cdot 3{,}000 = 450$."
+    "question": "En un parque hay 3,000 árboles. Los guardaparques examinaron una muestra aleatoria de 120 árboles y encontraron 18 enfermos. Según la muestra, ¿cuántos árboles del parque se estima que tienen la enfermedad?",
+    "hint": "¿Qué proporción de los árboles de la muestra está enferma?",
+    "explanation": "La proporción observada es $\\dfrac{18}{120} = 0.15$. Se estima que hay $0.15 \\cdot 3{,}000 = 450$ árboles enfermos."
   },
   "ch19-n21": {
-    "question": "Los investigadores tomarán una muestra aleatoria de una población grande para estimar un porcentaje. Usando el mismo método cada vez, ¿qué tamaño de muestra es probable que dé el menor margen de error?",
-    "hint": "Muestras aleatorias más grandes dan estimaciones más precisas.",
-    "explanation": "El margen de error se reduce a medida que el tamaño de la muestra crece, por lo que la muestra más grande, 2,000, da el margen más pequeño de error.\nPor qué las otras opciones son incorrectas: las muestras más pequeñas varían más de una muestra a otra, por lo que sus márgenes de error son más grandes."
+    "question": "Para estimar un porcentaje en una población grande se tomarán muestras aleatorias de distintos tamaños con el mismo método. ¿Con qué tamaño de muestra se espera obtener el menor margen de error?",
+    "hint": "Piensa en la relación entre el tamaño de la muestra y la precisión.",
+    "explanation": "Con el mismo método, el margen de error tiende a disminuir a medida que aumenta el tamaño de la muestra. Por eso se espera el menor margen con 2,000 personas.\nPor qué las otras opciones son incorrectas: con muestras más pequeñas, las estimaciones suelen variar más de una muestra a otra."
   },
   "ch19-n22": {
-    "question": "En una muestra aleatoria de 200 residentes de un pueblo, el 64% favorece la construcción de un carril bici. El margen de error para esta estimación es de 6 puntos porcentuales. ¿Qué conclusión es la mejor?",
+    "question": "En una muestra aleatoria de 200 residentes de una ciudad, el 64% apoya la construcción de una ciclovía. El margen de error es de 6 puntos porcentuales. ¿Qué conclusión está mejor respaldada?",
     "hint": "El margen de error describe la incertidumbre sobre toda la población, no la muestra.",
-    "explanation": "$64\\% \\pm 6\\%$ da un rango plausible de 58% a 70% para toda la ciudad.\nPor qué las otras opciones son incorrectas: una muestra da una estimación, no un valor exacto; el porcentaje de la muestra se conoce exactamente (64%), por lo que el rango es sobre la ciudad; \"al menos 70%\" está por encima del rango plausible.",
+    "explanation": "El intervalo $64\\% \\pm 6\\%$ indica que el apoyo entre todos los residentes podría estar entre el 58% y el 70%.\nPor qué las otras opciones son incorrectas: el apoyo en la muestra ya se conoce exactamente (64%). El intervalo estima el apoyo en la población y no permite afirmar que sea de al menos el 70%.",
     "options": [
-      "Entre el 58% y el 70% de todos los residentes de la ciudad probablemente favorezcan el carril bici.",
-      "Exactamente el 64% de todos los residentes de la ciudad favorecen el carril bici.",
-      "Entre el 58% y el 70% de los 200 residentes de la muestra favorecen el carril bici.",
-      "Al menos el 70% de todos los residentes de la ciudad favorecen el carril bici."
+      "Es probable que entre el 58% y el 70% de los residentes de la ciudad apoyen la ciclovía.",
+      "Exactamente el 64% de los residentes de la ciudad apoya la ciclovía.",
+      "Entre el 58% y el 70% de los 200 residentes de la muestra apoya la ciclovía.",
+      "Al menos el 70% de los residentes de la ciudad apoya la ciclovía."
     ]
   },
   "ch19-n23": {
-    "question": "El almacén A tiene cajas 2,400. Los inspectores abrieron una muestra aleatoria de cajas 40 y encontraron 3 con elementos dañados. Basado en la muestra, ¿cuántos de las cajas 2,400 contienen elementos dañados?",
-    "hint": "Establecer una proporción: $\\dfrac{3}{40} = \\dfrac{x}{2{,}400}$.",
-    "explanation": "Cajas $\\dfrac{3}{40} \\cdot 2{,}400 = 3 \\cdot 60 = 180$."
+    "question": "Un almacén tiene 2,400 cajas. Los inspectores abrieron 40 cajas elegidas al azar y encontraron artículos dañados en 3 de ellas. Según la muestra, ¿cuántas de las 2,400 cajas se estima que contienen artículos dañados?",
+    "hint": "Plantea la proporción $\\dfrac{3}{40} = \\dfrac{x}{2{,}400}$.",
+    "explanation": "Se estima que hay artículos dañados en $\\dfrac{3}{40} \\cdot 2{,}400 = 3 \\cdot 60 = 180$ cajas."
   },
   "ch19-n24": {
-    "question": "Basado en una muestra aleatoria, se calcula que el peso medio de las calabazas en una granja es de kilogramos 2.4, con un margen de error de 0.3 kilogram. ¿Cuál de los siguientes es un valor plausible para el peso medio de todas las calabazas en la granja?",
-    "hint": "Los valores plausibles se encuentran dentro de 0.3 de 2.4.",
+    "question": "A partir de una muestra aleatoria, se estimó que el peso medio de las calabazas de una granja era de 2.4 kilogramos, con un margen de error de 0.3 kilogramos. ¿Cuál de los siguientes valores es plausible para el peso medio de todas las calabazas de la granja?",
+    "hint": "Busca un valor que difiera como máximo en 0.3 kilogramos de la estimación de 2.4 kilogramos.",
     "explanation": "Los valores plausibles son de $2.4 - 0.3 = 2.1$ a $2.4 + 0.3 = 2.7$ kilogramos; sólo 2.6 está en ese rango.\nPor qué las otras opciones son incorrectas: 2.0 y 1.8 están por debajo de 2.1; 2.8 está por encima de 2.7.",
     "options": [
-      "kilogramos $2.6$",
-      "kilogramos $2.0$",
-      "kilogramos $2.8$",
-      "kilogramos $1.8$"
+      "$2.6$ kilogramos",
+      "$2.0$ kilogramos",
+      "$2.8$ kilogramos",
+      "$1.8$ kilogramos"
     ]
   },
   "ch19-n25": {
-    "question": "Poll A pidió una muestra aleatoria de personas 400 de una ciudad y reportó un margen de error de puntos porcentuales 5. Poll B utilizará el mismo método con una muestra aleatoria de personas 1,600 de la misma ciudad. ¿Qué es lo más probable es cierto acerca del margen de error de Poll B?",
-    "hint": "Una muestra más grande da una estimación más precisa.",
-    "explanation": "Con el mismo método, una muestra aleatoria más grande da un margen de error más pequeño, por lo que el margen de Poll B debería ser inferior a 5 puntos.\nPor qué las otras opciones son incorrectas: el margen no permanece igual o crece cuando la muestra se hace más grande; 20 puntos multiplica el margen por 4 en lugar de hacerlo más pequeño.",
+    "question": "En la encuesta A se eligió al azar a 400 personas de una ciudad y se obtuvo un margen de error de 5 puntos porcentuales. La encuesta B usará el mismo método con una muestra aleatoria de 1,600 personas de la misma ciudad. ¿Qué es lo más probable respecto al margen de error de la encuesta B?",
+    "hint": "Piensa en el efecto de aumentar el tamaño de la muestra.",
+    "explanation": "Al usar el mismo método con una muestra mayor, se espera que el margen de error de la encuesta B sea inferior a 5 puntos porcentuales.\nPor qué las otras opciones son incorrectas: no se espera que el margen se mantenga o aumente. Un margen de 20 puntos lo multiplicaría por 4 en vez de reducirlo.",
     "options": [
-      "Es menos de 5 puntos porcentuales.",
-      "Es exactamente 5 puntos porcentuales.",
-      "Es superior a 5 puntos porcentuales.",
-      "Son 20 puntos porcentuales."
+      "Será menor que 5 puntos porcentuales.",
+      "Será exactamente de 5 puntos porcentuales.",
+      "Será mayor que 5 puntos porcentuales.",
+      "Será de 20 puntos porcentuales."
     ]
   },
   "ch19-n26": {
-    "question": "Un grupo de voluntarios tiene 1,500 miembros. Una muestra aleatoria de 60 miembros ofreció una media de 4.5 horas el mes pasado. Según la muestra, ¿aproximadamente cuántas horas totales se ofrecieron como voluntarios los 1,500 miembros el mes pasado?",
-    "hint": "Utilice la media de la muestra como estimación para cada miembro.",
+    "question": "Una organización cuenta con 1,500 voluntarios. Los 60 integrantes de una muestra aleatoria dedicaron al voluntariado un promedio de 4.5 horas el mes pasado. Según la muestra, ¿cuántas horas en total habrán dedicado los 1,500 voluntarios ese mes, aproximadamente?",
+    "hint": "Multiplica la media de la muestra por el total de voluntarios.",
     "explanation": "Total estimado = $1{,}500 \\cdot 4.5 = 6{,}750$ horas."
   },
   "ch19-n27": {
     "question": "A partir de una muestra aleatoria, un investigador estima que el 30% de los adultos de una ciudad van en bicicleta al trabajo, con un margen de error de 4 puntos porcentuales. Un reportero afirma que más de un tercio de los adultos de la ciudad van en bicicleta al trabajo. ¿La afirmación está respaldada por la estimación?",
-    "hint": "Encuentre el rango completo de valores plausibles y compárelo con $33\\frac{1}{3}\\%$.",
-    "explanation": "El rango plausible es de 26% a 34%. La mayor parte está por debajo de $33\\frac{1}{3}\\%$, por lo que los datos no admiten \"más de un tercio\".\nPor qué las otras opciones son incorrectas: el 34% es solo la parte superior del rango; un pequeño margen no mueve el rango por encima de un tercio; y el valor verdadero podría ser tan alto como el 34%, por lo que tampoco es seguro que esté por debajo de un tercio.",
+    "hint": "Calcula el intervalo y compara sus extremos con $33\\frac{1}{3}\\%$.",
+    "explanation": "El intervalo va del 26% al 34%. Incluye valores a ambos lados de $33\\frac{1}{3}\\%$, así que la estimación no basta para afirmar que la proporción supera un tercio.\nPor qué las otras opciones son incorrectas: el 34% es solo el extremo superior. Aunque el margen parezca pequeño, el intervalo incluye valores menores que un tercio. Tampoco se puede descartar que la proporción alcance el 34%.",
     "options": [
       "No, porque los valores plausibles incluyen porcentajes por debajo de un tercio.",
       "Sí, porque el 34% es mayor que un tercio.",
@@ -5516,25 +5516,25 @@
     ]
   },
   "ch19-n28": {
-    "question": "Una muestra aleatoria de 500 trabajadores en la Ciudad A dio un promedio estimado de viaje de 32 minutos, con un margen de error de 3 minutos. ¿Qué conclusión es la más apropiada?",
-    "hint": "El margen de error se refiere a la MEDIA de la población de la que se obtuvo la muestra.",
-    "explanation": "$32 \\pm 3$ ofrece un rango plausible de 29 a 35 minutos para el viaje promedio de los trabajadores de la Ciudad A.\nPor qué las otras opciones son incorrectas: el rango es aproximadamente la media, no todos los trabajadores; el país no fue muestreado; una muestra da una estimación, no un valor exacto.",
+    "question": "Según una muestra aleatoria de 500 trabajadores de la ciudad A, el tiempo medio de viaje al trabajo es de 32 minutos, con un margen de error de 3 minutos. ¿Qué conclusión está mejor respaldada?",
+    "hint": "El margen de error se refiere a la media de la población de la que procede la muestra.",
+    "explanation": "El intervalo $32 \\pm 3$ indica que el tiempo medio de viaje al trabajo en la ciudad A podría estar entre 29 y 35 minutos.\nPor qué las otras opciones son incorrectas: el intervalo se refiere a la media y no a cada viaje. La muestra no representa a todo el país ni determina el valor exacto de la media.",
     "options": [
-      "Es plausible que la media de desplazamiento de todos los trabajadores en la Ciudad A sea de entre 29 y 35 minutos.",
-      "Cada trabajador en la Ciudad A viaja entre 29 y 35 minutos.",
-      "Es plausible que la media de desplazamiento de todos los trabajadores en el país sea de entre 29 y 35 minutos.",
-      "El tiempo medio de viaje de todos los trabajadores en la Ciudad A es exactamente de 32 minutos."
+      "Es plausible que el tiempo medio de viaje al trabajo en la ciudad A esté entre 29 y 35 minutos.",
+      "Cada trabajador de la ciudad A tarda entre 29 y 35 minutos en llegar al trabajo.",
+      "Es plausible que el tiempo medio de viaje al trabajo en todo el país esté entre 29 y 35 minutos.",
+      "El tiempo medio de viaje al trabajo en la ciudad A es exactamente de 32 minutos."
     ]
   },
   "ch19-n29": {
     "question": "En una muestra aleatoria de 140 personas adultas de una localidad, 35 dijeron que prefieren la marca X de yogur. En la localidad hay 9,200 personas adultas. Según la muestra, ¿aproximadamente cuántas prefieren la marca X?",
-    "hint": "Simplifique $\\dfrac{35}{140}$ primero.",
+    "hint": "Simplifica primero la fracción $\\dfrac{35}{140}$.",
     "explanation": "$\\dfrac{35}{140} = \\dfrac{1}{4}$ y $\\dfrac{1}{4} \\cdot 9{,}200 = 2{,}300$ adultos."
   },
   "ch19-n30": {
-    "question": "Dos muestras aleatorias de estudiantes en la misma escuela se preguntaron cuántas horas de trabajo hacen cada semana. Muestra A tiene estudiantes 40: media 6.2 horas, margen de error 1.1 horas. Muestra B tiene estudiantes 160 y utilizó el mismo método. ¿Cuál es el margen de error más plausible para la muestra B?",
-    "hint": "Muestra B es más grande. ¿Debería su margen de error ser mayor o menor que 1.1?",
-    "explanation": "Una muestra aleatoria más grande da un margen de error menor. El margen de la muestra B debe ser menor que 1.1 horas. De las opciones, solo 0.6 horas cumple. Cuadruplicar el tamaño de la muestra reduce el margen aproximadamente a la mitad.\nPor qué las otras opciones son incorrectas: 1.1 ignora el mayor tamaño de la muestra. Con 1.6 o 2.2, la muestra más grande sería menos precisa.",
+    "question": "Se preguntó a dos muestras aleatorias de estudiantes de una misma escuela cuántas horas por semana dedican a las tareas escolares. En la muestra A, de 40 estudiantes, la media fue de 6.2 horas y el margen de error de 1.1 horas. Para la muestra B se eligió a 160 estudiantes con el mismo método. ¿Cuál es el margen de error más plausible para la muestra B?",
+    "hint": "La muestra B es mayor. ¿Esperas un margen de error mayor o menor que 1.1 horas?",
+    "explanation": "Si la variabilidad es similar, cuadruplicar el tamaño de la muestra reduce el margen de error aproximadamente a la mitad. De las opciones, solo 0.6 horas es menor que 1.1 horas.\nPor qué las otras opciones son incorrectas: un margen de 1.1 no refleja el aumento del tamaño de la muestra. Con 1.6 o 2.2, la muestra mayor daría una estimación menos precisa.",
     "options": [
       "$0.6$ horas",
       "$1.1$ horas",
@@ -5543,9 +5543,9 @@
     ]
   },
   "ch19-n31": {
-    "question": "La encuesta A de una muestra aleatoria de votantes probables encontró que el candidato de apoyo 52% A, con un margen de error de puntos porcentuales 4. ¿Cuál es el mejor soporte?",
-    "hint": "¿Está el 50% dentro del rango plausible?",
-    "explanation": "El rango plausible es del 48% al 56%, lo que incluye valores por debajo del 50%. Por lo tanto, la encuesta es consistente con el candidato A que tiene menos de una mayoría.\nPor qué las otras opciones son incorrectas: una encuesta no puede garantizar un resultado electoral; una muestra da una estimación, no un valor exacto; el porcentaje de la muestra es exactamente el 52%, por lo que el rango describe a todos los votantes probables, no la muestra.",
+    "question": "En una encuesta a una muestra aleatoria de personas que probablemente votarán, el 52% manifestó su apoyo al candidato A. El margen de error es de 4 puntos porcentuales. ¿Qué conclusión está mejor respaldada?",
+    "hint": "¿Está el 50% dentro del intervalo plausible?",
+    "explanation": "El intervalo va del 48% al 56% e incluye valores inferiores al 50%. Por eso la encuesta no permite asegurar que el candidato A tenga el apoyo de la mayoría.\nPor qué las otras opciones son incorrectas: una encuesta no garantiza el resultado electoral ni da un porcentaje exacto para toda la población. El intervalo estima el apoyo entre los posibles votantes. En la muestra ya se conoce el porcentaje exacto, el 52%.",
     "options": [
       "La encuesta no muestra claramente que la mayoría de los probables votantes apoyen al candidato A.",
       "El candidato A ganará las elecciones.",
@@ -5555,8 +5555,8 @@
   },
   "ch19-n32": {
     "question": "En una muestra aleatoria de 250 hogares de una ciudad, 40 tienen tres automóviles o más. En la ciudad hay 18,000 hogares. Según la muestra, ¿aproximadamente cuántos hogares de la ciudad tienen MENOS de tres automóviles?",
-    "hint": "En primer lugar, descubra cuántos hogares de la muestra tienen menos de tres automóviles.",
-    "explanation": "En la muestra, los hogares $250 - 40 = 210$ tienen menos de tres coches, que es $\\dfrac{210}{250} = 0.84$. Luego los hogares $0.84 \\cdot 18{,}000 = 15{,}120$."
+    "hint": "Calcula cuántos hogares de la muestra tienen menos de tres automóviles.",
+    "explanation": "En la muestra, $250 - 40 = 210$ hogares tienen menos de tres automóviles. La proporción correspondiente es $\\dfrac{210}{250} = 0.84$. En toda la ciudad, se estiman $0.84 \\cdot 18{,}000 = 15{,}120$ hogares con esa característica."
   },
   "ch20-n01": {
     "question": "Un jardín rectangular tiene 14 metros de largo y 9 metros de ancho. ¿Cuál es el área del jardín, en metros cuadrados?",

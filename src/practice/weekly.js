@@ -1,6 +1,6 @@
 // The calendar of the problem of the week (PLAN F4-5). Week 1 starts on WEEKLY_START,
-// a Monday (adjust it at launch); weeks change on Mondays. Before the start it is
-// week 1, and after the last written week it stays there until more are added.
+// a Monday. The first pair is open early. The last pair stays available in
+// the archive after its week ends. Compare local calendar days, not elapsed hours.
 // Kept apart from the problems so the home page does not load them.
 
 export const WEEKLY_START = [2027, 0, 4];
@@ -9,11 +9,25 @@ export const LEVELS = { primaria: 'primary', secundaria: 'secondary' };
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** The week showing on this local date. */
-export function currentWeek(now = new Date()) {
+export function weeklySchedule(now = new Date()) {
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const weeks = Math.floor((today - Date.UTC(...WEEKLY_START)) / (7 * DAY));
-  return Math.min(Math.max(weeks + 1, 1), WEEK_COUNT);
+  const start = Date.UTC(...WEEKLY_START);
+  const elapsed = Math.floor((today - start) / (7 * DAY));
+  const week = Math.min(Math.max(elapsed + 1, 1), WEEK_COUNT);
+  return {
+    week, early: elapsed < 0, archived: elapsed >= WEEK_COUNT,
+    next: week < WEEK_COUNT ? new Date(start + week * 7 * DAY) : null,
+  };
+}
+
+export function currentWeek(now = new Date()) {
+  return weeklySchedule(now).week;
+}
+
+export function nextWeekLabel(next, lang) {
+  return next.toLocaleDateString(lang === 'es' ? 'es' : 'en-US', {
+    timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
+  });
 }
 
 /** Route of a week's problem; `level` is a key of LEVELS. */

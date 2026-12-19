@@ -2,67 +2,73 @@
 //
 // Multiple choice: the chosen option must be the correct option (exact match).
 //
-// Student-produced responses follow the Digital SAT rules, so equivalent
-// entries are accepted:
-//   - fractions and decimals are interchangeable: 1/2 = .5 = 0.5 = 2/4
-//   - "$...$" math formatting, spaces, thousands commas and a leading "+"
-//     are ignored; "−" (Unicode minus) counts as "-"
-//   - a decimal that does not fit the answer box may be rounded OR truncated,
-//     but must use every available space (5 characters for a positive answer,
-//     6 for a negative one): for 2/3, .6666 / .6667 / 0.666 / 0.667 are right,
-//     .66 / .67 / 0.66 are not
-// A question may list extra acceptable entries in `acceptedAnswers`
-// (e.g. either solution of a quadratic).
+// Keep equivalent fractions/decimals exact. Only approximate an answer
+// that cannot be written exactly as a decimal in five places (minus excluded).
+const WIDTH = 5;
+const DECIMAL_RE = /^-?(\d+\.?\d*|\.\d+)$/;
+const FRACTION_RE = /^(-?\d+)\/(-?\d+)$/;
+const GROUPED = /^-?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/;
 
-const MAX_LEN_POSITIVE = 5;
-const MAX_LEN_NEGATIVE = 6;
-const EPS = 1e-9;
-
-/** Strip formatting so "$\\frac{3}{4}$", " 3/4 " and "3/4" compare equal. */
 export function normalizeEntry(raw) {
-  return String(raw ?? '')
+  const input = String(raw ?? '').trim();
+  if (input.length > 64) return '';
+  const entry = input
     .replace(/\$/g, '')
     .replace(/\\[dt]?frac\{(-?[\d.]+)\}\{(-?[\d.]+)\}/g, '$1/$2')
     .replace(/\\left|\\right|\\,|\\!|\\;/g, '')
     .replace(/[−–]/g, '-')
-    .replace(/\s+/g, '')
-    .replace(/(\d),(?=\d{3}(\D|$))/g, '$1')
-    .replace(/^\+/, '');
+    .trim().replace(/^\+/, '')
+    .replace(/\s*\/\s*/g, '/');
+  if (GROUPED.test(entry)) return entry.replace(/,/g, '');
+  return /^-?\d*,\d+$/.test(entry) ? entry.replace(',', '.') : entry;
 }
 
-const DECIMAL_RE = /^-?(\d+\.?\d*|\.\d+)$/;
-const FRACTION_RE = /^(-?\d+)\/(-?\d+)$/;
-
-/** Numeric value of a normalized entry, or null if it is not a number. */
-export function entryValue(entry) {
-  if (DECIMAL_RE.test(entry)) return Number(entry);
-  const f = entry.match(FRACTION_RE);
-  if (f) {
-    const den = Number(f[2]);
-    return den === 0 ? null : Number(f[1]) / den;
+// Avoid losing precision to floating point, even on long or repeating inputs.
+function ratio(entry) {
+  if (!entry || entry.length > 64) return null;
+  const fraction = entry.match(FRACTION_RE);
+  if (fraction) {
+    const n = BigInt(fraction[1]);
+    const d = BigInt(fraction[2]);
+    if (d === 0n) return null;
+    return d < 0n ? [-n, -d] : [n, d];
   }
-  return null;
+  if (!DECIMAL_RE.test(entry)) return null;
+  const places = entry.split('.')[1]?.length ?? 0;
+  return [BigInt(entry.replace('.', '')), 10n ** BigInt(places)];
 }
 
-const decimalPlaces = (entry) => {
-  const dot = entry.indexOf('.');
-  return dot === -1 ? 0 : entry.length - dot - 1;
-};
+export function entryValue(entry) {
+  const parts = ratio(entry);
+  return parts ? Number(parts[0]) / Number(parts[1]) : null;
+}
 
-/** Does a typed (normalized) entry count as `truth` under SAT rules? */
-function matchesValue(entry, truth) {
-  const value = entryValue(entry);
-  if (value === null) return false;
-  if (Math.abs(value - truth) < EPS) return true;
-  // Inexact decimal: must be truth rounded or truncated to the places shown,
-  // and must fill the answer box.
-  if (!DECIMAL_RE.test(entry)) return false;
-  const maxLen = value < 0 ? MAX_LEN_NEGATIVE : MAX_LEN_POSITIVE;
-  if (entry.length < maxLen) return false;
-  const p = 10 ** decimalPlaces(entry);
-  const rounded = Math.round(truth * p) / p;
-  const truncated = Math.trunc(truth * p) / p;
-  return Math.abs(value - rounded) < EPS || Math.abs(value - truncated) < EPS;
+export function commaPreview(raw) {
+  if (!raw?.includes(',')) return null;
+  const entry = normalizeEntry(raw);
+  return ratio(entry) ? entry : null;
+}
+
+function matchesValue(entry, [n, d], key) {
+  const truth = ratio(key);
+  if (!truth) return false;
+  const [a, b] = truth;
+  if (n * b === a * d) return true;
+
+  // Padding, a trailing dot or a fraction must never buy a coarser rounding.
+  const digits = entry.replace(/^-/, '');
+  if (digits.length !== WIDTH || !/^(?:[1-9]\d*|0)?\.\d+$/.test(digits)) return false;
+  if (n === 0n || (n < 0n) !== (a < 0n)) return false;
+  const magnitude = a < 0n ? -a : a;
+  const whole = magnitude / b;
+  // Below one, omit the leading zero when checking whether the exact value fits.
+  const places = WIDTH - 1 - (whole ? String(whole).length : 0);
+  if (places < 1 || (magnitude * 10n ** BigInt(places)) % b === 0n) return false;
+  const scaled = magnitude * d;
+  const truncated = scaled / b;
+  const rounded = truncated + (2n * (scaled % b) >= b ? 1n : 0n);
+  const answer = n < 0n ? -n : n;
+  return answer === truncated || answer === rounded;
 }
 
 /**
@@ -75,11 +81,8 @@ export function isAnswerCorrect(question, given) {
   if (question.type !== 'free-response') return given === question.correctAnswer;
 
   const entry = normalizeEntry(given);
-  if (!entry) return false;
-  const keys = [question.correctAnswer, ...(question.acceptedAnswers || [])].map(normalizeEntry);
-  if (keys.includes(entry)) return true;
-  return keys.some((key) => {
-    const truth = entryValue(key);
-    return truth !== null && matchesValue(entry, truth);
-  });
+  const value = ratio(entry);
+  if (!value) return false;
+  return [question.correctAnswer, ...(question.acceptedAnswers || [])]
+    .some((key) => matchesValue(entry, value, normalizeEntry(key)));
 }

@@ -6,7 +6,7 @@ import { PATHS } from '../content/catalog';
 import { lastPath, nextScheduledReview, overview } from '../practice/progress';
 import ReviewSchedule from '../practice/ReviewSchedule';
 import { loadProgress } from '../practice/storage';
-import { currentWeek } from '../practice/weekly';
+import { nextWeekLabel, weeklySchedule } from '../practice/weekly';
 import { GUTTER } from './AppShell';
 import { PAGE_TITLE, TWO_COLUMNS } from './layout';
 import usePageTitle from './usePageTitle';
@@ -17,12 +17,13 @@ const greetingKey = (hour) => (hour < 12 ? 'morning' : hour < 19 ? 'afternoon' :
 // beside the table of contents, and the student's progress beside the problem of the week.
 // The button starts a new student on the SAT and sends anyone else back to their last path.
 export default function Home({ now = new Date() }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const { week, archived, next: nextWeek } = weeklySchedule(now);
   useAccount(); // Read the progress again when a sync brings it from the cloud.
   usePageTitle();
   const sat = loadProgress('sat');
   const olympiad = loadProgress('olympiad');
-  const { answered, due, streak } = overview([sat, olympiad], now);
+  const { answered, unassisted, due, streak } = overview([sat, olympiad], now);
   const next = nextScheduledReview([sat, olympiad], now);
   const last = lastPath(sat, olympiad);
   const practice = PATHS.find((p) => p.id === (last ?? 'sat')).practice;
@@ -63,6 +64,7 @@ export default function Home({ now = new Date() }) {
             <div className="mb-5 flex flex-wrap gap-x-12 gap-y-4">
               <Stat value={streak} label={t(`home.streak.${streak === 1 ? 'one' : 'other'}`)} />
               <Stat value={answered} label={t(`home.answered.${answered === 1 ? 'one' : 'other'}`)} />
+              <Stat value={unassisted} label={t(`home.unassisted.${unassisted === 1 ? 'one' : 'other'}`)} />
             </div>
           ) : null}
           <h3 className="type-ui mb-2 mt-0 font-semibold text-ink">{t('reviewQueue.heading')}</h3>
@@ -73,7 +75,11 @@ export default function Home({ now = new Date() }) {
       <section aria-labelledby="home-weekly">
         <h2 id="home-weekly" className="type-caption m-0 mb-2 text-muted">{t('weekly.title')}</h2>
         <div className="border-t border-ink">
-          <IndexRow size="md" to="/semana" title={t('weekly.week', { n: currentWeek(now) })} description={t('weekly.teaser')} />
+          <IndexRow
+            size="md" to="/semana"
+            title={archived ? t('weekly.archive') : t('weekly.week', { n: week })}
+            description={nextWeek ? t('weekly.next', { date: nextWeekLabel(nextWeek, lang) }) : t(archived ? 'weekly.teaser' : 'weekly.last')}
+          />
         </div>
       </section>
     </div>

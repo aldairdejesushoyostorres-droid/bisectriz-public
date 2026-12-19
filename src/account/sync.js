@@ -5,8 +5,8 @@
 // Each conditional write uses the version read at the start of the pass.
 // A competing write leaves the module pending for a fresh read and merge.
 import { onLocalChange } from '../practice/changes';
-import { MODULES, PROGRESS_VERSION } from '../practice/progress';
-import { isEmptyDoc, localDoc, mergeDocs, sameDoc, writeDoc } from './cloudDoc';
+import { MODULES } from '../practice/progress';
+import { isEmptyDoc, localDoc, mergeDocs, needsUpdate, sameDoc, writeDoc } from './cloudDoc';
 
 export const SYNC_DELAY_MS = 5_000;
 export const OFFLINE_RETRY_MS = 60_000;
@@ -16,6 +16,9 @@ const isThrottled = (error) => error?.code === '54000' || /too_many_writes/.test
 
 export function createSync({ api, userId, onState = () => {}, storage = globalThis.localStorage }) {
   const dirty = new Set();
+  // Incompatible documents stay pending without a five-second retry loop.
+  const blocked = new Set();
+  const report = (status) => onState({ status: blocked.size ? 'updateRequired' : status });
   let timer = null;
   let running = null;
   let writing = false;
@@ -32,7 +35,7 @@ export function createSync({ api, userId, onState = () => {}, storage = globalTh
   };
 
   const pass = async (modules) => {
-    onState({ status: 'syncing' });
+    report('syncing');
     try {
       const rows = await api.pull(userId, modules);
       const cloudCopies = new Map(rows.map((row) => [row.module, row]));
@@ -41,7 +44,12 @@ export function createSync({ api, userId, onState = () => {}, storage = globalTh
         const row = cloudCopies.get(module);
         const cloud = row?.data ?? null;
         // Written by a newer version of the app: leave it alone until this one updates.
-        if (cloud && cloud.v > PROGRESS_VERSION) continue;
+        if (needsUpdate(module, cloud)) {
+          if (!blocked.size) onState({ status: 'updateRequired' });
+          blocked.add(module);
+          continue;
+        }
+        blocked.delete(module);
         // No await from the read to the write: an answer saved meanwhile cannot be lost.
         const local = localDoc(module, storage);
         const merged = mergeDocs(module, local, cloud);
@@ -57,14 +65,14 @@ export function createSync({ api, userId, onState = () => {}, storage = globalTh
         const saved = await api.push(userId, module, merged, row ? row.updated_at : null);
         if (!saved) dirty.add(module);
       }
-      if (stopped || dirty.size) return false;
+      if (stopped || dirty.size || blocked.size) return false;
       lastPass = Date.now();
       onState({ status: 'saved' });
       return true;
     } catch (error) {
       modules.forEach((module) => dirty.add(module));
       const throttled = isThrottled(error);
-      if (!stopped) onState({ status: throttled ? 'syncing' : 'offline' });
+      if (!stopped) report(throttled ? 'syncing' : 'offline');
       schedule(throttled ? SYNC_DELAY_MS : OFFLINE_RETRY_MS);
       return false;
     }
@@ -72,7 +80,7 @@ export function createSync({ api, userId, onState = () => {}, storage = globalTh
 
   function run() {
     if (running) return running;
-    if (!dirty.size || stopped) return Promise.resolve(true);
+    if (!dirty.size || stopped) return Promise.resolve(!stopped && !blocked.size);
     const modules = [...dirty];
     dirty.clear();
     running = pass(modules).finally(() => {
@@ -117,8 +125,9 @@ export function createSync({ api, userId, onState = () => {}, storage = globalTh
         timer = null;
       }
       if (running) await running;
+      blocked.forEach((module) => dirty.add(module));
       await run();
-      return !dirty.size;
+      return !stopped && !dirty.size && !blocked.size;
     },
     stop() {
       stopped = true;

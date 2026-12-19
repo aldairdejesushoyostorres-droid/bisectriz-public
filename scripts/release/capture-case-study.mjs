@@ -103,7 +103,7 @@ async function shots(browser) {
   await answerModule(desktop.page);
   await handIn(desktop.page);
   await desktop.page.getByRole('button', { name: /Revisar/ }).first().waitFor();
-  await shot(desktop.page, 'mock-results-desktop');
+  await shot(desktop.page, 'mock-results-desktop', true);
   await desktop.context.close();
 
   const dark = await open(browser, DESKTOP, { locale: 'en', colorScheme: 'dark' });

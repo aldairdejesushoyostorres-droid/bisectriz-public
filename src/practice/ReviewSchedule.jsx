@@ -21,6 +21,7 @@ export default function ReviewSchedule({ due, next, now }) {
             : t('reviewQueue.emptyBody')}
         </p>
       )}
+      {due > 0 && next ? <p className="type-small m-0 text-muted">{t('reviewQueue.also', { date })}</p> : null}
       <details className="type-small text-muted">
         <summary className={cx('w-fit cursor-pointer rounded-control py-2 text-accent underline underline-offset-4', FOCUS)}>
           {t('reviewQueue.how')}

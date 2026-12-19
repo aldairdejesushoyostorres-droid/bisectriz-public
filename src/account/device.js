@@ -1,3 +1,4 @@
+import { clearExamDrafts } from '../practice/examDraft';
 import { browserStorage } from '../app/browserStorage';
 // What accounts leave on this device. No Supabase here: the home page reads it on
 // every visit, and a visitor without an account must never download the client.
@@ -8,6 +9,7 @@ const PROGRESS_PREFIXES = ['progress-v1:', 'diagnostic-v1:', 'mock-v1:', 'exam-v
 const SESSION_PREFIX = 'sb-';
 const OWNER_KEY = 'account-v1:owner';
 function removeKeys(prefixes, storage) {
+  clearExamDrafts();
   try {
     Object.keys(storage)
       .filter((k) => prefixes.some((prefix) => k.startsWith(prefix)))

@@ -34,7 +34,7 @@ in previews before being merged on GitHub.
 | | |
 |---|---|
 | SAT Math | 1,020 original exercises in Spanish and English, 19 skills, 84 figures, a guide per skill, a diagnostic and a study plan |
-| SAT mock test | Two adaptive modules of 22 exercises and 35 minutes each, with an estimated 200–800 score and a question-by-question review |
+| SAT mock test | Two adaptive modules of 22 exercises and 35 minutes each, with results by module and domain, a question-by-question review and targeted practice |
 | Olympiad | 100 elementary and 300 secondary original problems, in Spanish and English |
 | Olympiad exam | 75-minute timed exam, 3/4/5 points with a penalty for wrong answers; study mode; practice by year, topic and level |
 | Extras | 7 strategy lessons; 12 weeks of problem of the week, at two levels |
@@ -44,7 +44,7 @@ in previews before being merged on GitHub.
 | | |
 |---|---|
 | ![A wrong answer, with its solution and when it will return](wrong-answer-desktop.png) | ![The SAT mock test, with its answer sheet and timer](mock-exam-desktop.png) |
-| ![Results of a demo mock test, answered at random](mock-results-desktop.png) | ![A guide with worked math](guide-desktop.png) |
+| ![Mock test results from a simulated session](mock-results-desktop.png) | ![A guide with worked math](guide-desktop.png) |
 
 ## Design
 
@@ -114,5 +114,6 @@ confirm their age and there is no progress saved to the cloud.
 
 React 19, Vite, Tailwind CSS 4, KaTeX, Supabase (Postgres with row-level security),
 Vercel. To regenerate the images and the video, see
-`scripts/release/capture-case-study.mjs`. The mock results shown were a demo run with
-scattered answers.
+`scripts/release/capture-case-study.mjs`. The mock results come from a simulated session.
+The 200–800 Bisectriz scale is a linear conversion of the number correct. It does
+not predict an official SAT score.

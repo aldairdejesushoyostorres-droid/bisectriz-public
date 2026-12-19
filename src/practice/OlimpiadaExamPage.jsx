@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useAccount } from '../account/accountContext';
+import { discardDraft, loadDraft } from './examDraft';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage, useT } from '../i18n';
 import { Button, IndexRow, LanguageSwitch, MarginNote, Notice, SessionBar } from '../ui';
@@ -127,7 +129,14 @@ function Results({ run, score, saveFailed, onReview, onAgain, back }) {
   );
 }
 
-export default function OlimpiadaExamPage({ stage = 'secondary', loadBank = loadOlimpiada, minutes = EXAM_MINUTES }) {
+export default function OlimpiadaExamPage({ stage = 'secondary', ...props }) {
+  const { status, user } = useAccount();
+  const t = useT();
+  if (status === 'loading') return <p role="status">{t('practice.loading')}</p>;
+  return <OlympiadAttempt key={stage + (user?.id ?? 'guest')} stage={stage} owner={user?.id ?? null} {...props} />;
+}
+
+function OlympiadAttempt({ stage, owner, loadBank = loadOlimpiada, minutes = EXAM_MINUTES }) {
   const back = stage === 'primary' ? '/primaria' : '/olimpiada';
   const { t, lang } = useLanguage();
   usePageTitle(t('olimpiadaExam.title'));
@@ -145,17 +154,30 @@ export default function OlimpiadaExamPage({ stage = 'secondary', loadBank = load
   const [saveFailed, setSaveFailed] = useState(false);
   const [reviewFrom, setReviewFrom] = useState(0);
   const [extra, setExtra] = useState(false);
+  const [restored, setRestored] = useState(null);
   const examMinutes = withExtraTime(minutes, extra);
 
   useEffect(() => {
     let live = true;
     loadBank()
-      .then((raw) => { if (live) setBank(raw); })
+      .then((raw) => {
+        if (!live) return;
+        const saved = loadDraft(stage, owner, raw, EXAM_SIZE, minutes);
+        if (saved) {
+          setProblems(saved.first);
+          setGrade(saved.grade);
+          setExtra(saved.extra);
+          setRestored(saved.active);
+          setPhase('exam');
+        }
+        setBank(raw);
+      })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [loadBank, attempt]);
+  }, [loadBank, attempt, owner, stage, minutes]);
 
   const start = (g) => {
+    setRestored(null);
     setGrade(g);
     setProblems(pickExam(bank, g, { answers: loadProgress('olympiad').answers }));
     setGiven({});
@@ -170,10 +192,11 @@ export default function OlimpiadaExamPage({ stage = 'secondary', loadBank = load
     const s = scoreExam(problems, answers);
     const entry = { grade, score: s.score, max: s.max, right: s.right, wrong: s.wrong, blank: s.blank, ...(extra ? { extra: true } : {}) };
     const savedRun = saveExam(entry);
+    discardDraft(stage);
     setSaveFailed(!saved || !savedRun);
     setRun({ ...entry, date: dayKey(new Date()) });
     setPhase('results');
-  }, [problems, grade, extra]);
+  }, [problems, grade, extra, stage]);
 
   // Adapt in the current language, so switching ES/EN re-renders the problems in place.
   const questions = useMemo(() => problems.map((p) => fromOlimpiada(p, lang)), [problems, lang]);
@@ -204,6 +227,8 @@ export default function OlimpiadaExamPage({ stage = 'secondary', loadBank = load
         questions={questions}
         number={1}
         minutes={examMinutes}
+        resume={restored}
+        draft={{ scope: stage, owner, phase, grade, extra, first: problems }}
         ns="olimpiadaExam"
         calculator={false}
         caption={caption}
