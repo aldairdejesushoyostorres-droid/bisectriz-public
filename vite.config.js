@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
 import { practiceData } from './scripts/sat-bank/practice-data.mjs'
+import { searchPages } from './scripts/release/search-pages.mjs'
 import { appHead, appManifest, noticeManifest, preloadTextFont } from './src/app/pwa.js'
 
 // https://vitejs.dev/config/
@@ -53,6 +54,7 @@ export default defineConfig(({ command, mode }) => {
         transformIndexHtml: { order: 'post', handler: (html, ctx) => preloadTextFont(html, Object.keys(ctx.bundle)) },
       },
       isApp && practiceData(),
+      searchPages({ isApp, production: env.VERCEL_ENV === 'production' }),
       react(),
       tailwindcss(),
       VitePWA({
@@ -68,11 +70,12 @@ export default defineConfig(({ command, mode }) => {
           // Bound the size of any file downloaded by the offline app installer.
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           // Fonts are self-hosted (UI + KaTeX math); precache woff2 so math renders offline.
-          globPatterns: ['**/*.{js,css,html,woff2}'],
+          globPatterns: ['**/*.{js,css,woff2}', 'index.html', 'app-shell.html'],
+          navigateFallback: '/app-shell.html',
           // Question data joins the offline cache only after it is downloaded.
           globIgnores: ['assets/sat-practice/**', 'assets/SATQuestions-*.js'],
           // Requests for a missing figure should get a 404, even in the offline app.
-          navigateFallbackDenylist: [/^\/(?:question|guide)-images(?:\/|$)/],
+          navigateFallbackDenylist: [/^\/(?:question|guide)-images(?:\/|$)/, /^\/(?:sitemap\.xml|robots\.txt)$/],
           // Figures are cached the first time they are seen, so a practice
           // session keeps working offline (spec 2: "works offline with what's loaded").
           runtimeCaching: isApp ? [{

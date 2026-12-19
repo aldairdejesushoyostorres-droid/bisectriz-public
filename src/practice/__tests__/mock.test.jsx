@@ -126,6 +126,48 @@ describe('mock test page', () => {
     sessionStorage.clear();
   });
 
+  it('starts the clock after loading and recovers the saved pause after a failed download', async () => {
+    const user = userEvent.setup();
+    const requested = [];
+    let release;
+    const ready = new Promise((resolve) => { release = resolve; });
+    let offline = false;
+    const index = fake.map((q) => ({
+      id: q.id, satSkill: q.satSkill, difficulty: q.difficulty, type: q.type,
+      loadQuestion: async () => {
+        requested.push(q.id);
+        if (offline) throw new Error('offline');
+        await ready;
+        return q;
+      },
+    }));
+    const mount = () => renderAt('/sat/simulacro', <MockPage loadBank={async () => index} />);
+    const draft = () => JSON.parse(sessionStorage.getItem('timed-draft:sat'));
+    const first = mount();
+    const start = await screen.findByRole('button', { name: 'Empezar el módulo 1' });
+    await user.click(start);
+    expect(requested).toHaveLength(22);
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(draft()).toBeNull();
+    release();
+    await screen.findByRole('timer');
+    expect(draft().first).toEqual(requested);
+    offline = true;
+    await user.click(screen.getAllByRole('button', { name: 'Entregar' })[0]);
+    await user.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Entregar' }));
+    await screen.findByRole('button', { name: 'Recargar página' });
+    const saved = draft();
+    expect(saved.phase).toBe('pause');
+    expect(new Set(requested).size).toBe(44);
+    first.unmount();
+    offline = false;
+    mount();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el módulo 2' }));
+    await screen.findByRole('timer');
+    expect(draft().second).toEqual(saved.second);
+    expect(draft().phase).toBe('module2');
+  });
+
   it('recovers both modules and the pause, without restarting the clock or recording twice', async () => {
     const user = userEvent.setup();
     const mount = () => renderAt('/sat/simulacro', <MockPage loadBank={() => Promise.resolve(fake)} />);

@@ -36,13 +36,14 @@ export function practiceData() {
       }
       if (id === '\0' + CATALOG) {
         const entries = groups.map((group, index) => {
-          const metadata = group.map(({ id, satSkill }) => [id, satSkill]);
+          // Selection and draft validation run before any question text is fetched.
+          const metadata = group.map(({ id, satSkill, difficulty, type, choiceOrder }) =>
+            [id, satSkill, difficulty, type, choiceOrder]);
           return `[${JSON.stringify(metadata)}, () => import('${GROUP_PREFIX}${index}')]`;
         });
         return `export default [${entries.join(',')}].flatMap(([questions, load]) =>
-          questions.map(([id, satSkill], index) => ({
-            id,
-            satSkill,
+          questions.map(([id, satSkill, difficulty, type, choiceOrder], index) => ({
+            id, satSkill, difficulty, type, choiceOrder: choiceOrder ?? undefined,
             loadQuestion: async () => (await load()).default[index],
           })),
         );`;

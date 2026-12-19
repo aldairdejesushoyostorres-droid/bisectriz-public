@@ -11,11 +11,13 @@ import { recordAttempt } from './progress';
 import { fromSAT } from './question';
 import { dayKey } from './review';
 import { loadProgress, saveProgress } from './storage';
+import { loadSelected } from './satCatalog';
+import catalog from 'virtual:sat-practice-catalog';
 
 // The SAT diagnostic (/sat/diagnostico): one Normal exercise per skill, without
 // hints (it measures where to start), then the study plan. Every answer is also
 // recorded as practice, so a miss comes back for review like any other.
-const loadSAT = () => import('../data/SATQuestions').then((m) => m.ALL_SAT_QUESTIONS);
+const loadSAT = async () => catalog;
 
 export default function DiagnosticPage({ loadBank = loadSAT }) {
   const { t, lang } = useLanguage();
@@ -35,10 +37,11 @@ export default function DiagnosticPage({ loadBank = loadSAT }) {
   useEffect(() => {
     let live = true;
     loadBank()
-      .then((raw) => {
+      .then((raw) => live ? loadSelected(pickDiagnostic(raw, { answers: loadProgress('sat').answers })) : null)
+      .then((rows) => {
         if (!live) return;
         answered.current = {};
-        setSelected(pickDiagnostic(raw, { answers: loadProgress('sat').answers }));
+        setSelected(rows);
       })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };

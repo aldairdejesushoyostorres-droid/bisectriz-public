@@ -28,14 +28,34 @@ import { recordAttempt } from './progress';
 import { fromSAT, isCorrect, plainMath } from './question';
 import { dayKey, formatDay } from './review';
 import { loadProgress, saveProgress } from './storage';
+import { loadSelected } from './satCatalog';
+import catalog from 'virtual:sat-practice-catalog';
 
 // The SAT mock test (/sat/simulacro): rules, module 1, a pause, module 2 (easier or
 // harder after module 1), then the results and the review exercise by
 // exercise. Like the real test there is no feedback and no hint while it runs; the
 // calculator is allowed. Answers are recorded as practice when a module is handed
 // in, so a miss comes back for review like any other.
-const loadSAT = () => import('../data/SATQuestions').then((m) => m.ALL_SAT_QUESTIONS);
 const URGENT_MS = 5 * 60 * 1000;
+const loadSAT = async () => catalog;
+
+// Keep the selected IDs stable while the individual groups load. A failed
+// download must leave the saved deadline and any submitted module intact.
+function useModuleRows(selection) {
+  const [loaded, setLoaded] = useState(null);
+  const lazy = selection.some((q) => q.loadQuestion);
+  useEffect(() => {
+    if (!lazy) return;
+    let live = true;
+    loadSelected(selection).then(
+      (rows) => { if (live) setLoaded({ selection, rows }); },
+      () => { if (live) setLoaded({ selection, failed: true }); },
+    );
+    return () => { live = false; };
+  }, [selection, lazy]);
+  if (!lazy) return { rows: selection };
+  return loaded?.selection === selection ? loaded : {};
+}
 
 const exam = (raw, lang) => raw.map((q) => ({ ...fromSAT(q, lang), hint: null }));
 const grade = (q, value) => isCorrect(q, typeof value === 'string' ? value.trim() : value);
@@ -490,8 +510,10 @@ function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
   const [phase, setPhase] = useState('intro');
   const [firstRaw, setFirstRaw] = useState([]);
   const [secondRaw, setSecondRaw] = useState([]);
-  const first = useMemo(() => exam(firstRaw, lang), [firstRaw, lang]);
-  const second = useMemo(() => exam(secondRaw, lang), [secondRaw, lang]);
+  const firstModule = useModuleRows(firstRaw);
+  const secondModule = useModuleRows(secondRaw);
+  const first = useMemo(() => exam(firstModule.rows ?? [], lang), [firstModule.rows, lang]);
+  const second = useMemo(() => exam(secondModule.rows ?? [], lang), [secondModule.rows, lang]);
   const [given, setGiven] = useState({});
   const [timeUp, setTimeUp] = useState(false);
   const [run, setRun] = useState(null);
@@ -517,6 +539,8 @@ function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
           setSaveFailed(saved.saveFailed);
           setRestored(saved.active);
           setPhase(saved.phase);
+        } else {
+          setFirstRaw(pickModule(raw, 'first', { answers: loadProgress('sat').answers }));
         }
         setBank(raw);
       })
@@ -527,7 +551,7 @@ function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
   const start = () => {
     setRestored(null);
     setPauseFailed(false);
-    setFirstRaw(pickModule(bank, 'first', { answers: loadProgress('sat').answers }));
+    if (phase === 'results') setFirstRaw(pickModule(bank, 'first', { answers: loadProgress('sat').answers }));
     setSecondRaw([]);
     setGiven({});
     setTimeUp(false);
@@ -567,8 +591,10 @@ function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
   const questions = useMemo(() => [...first, ...second], [first, second]);
   const results = useMemo(() => Object.fromEntries(questions.map((q) => [q.id, grade(q, given[q.id])])), [questions, given]);
 
-  if (failed) return <RouteLoadFailure bank />;
-  if (!bank) return <p role="status" className={`${GUTTER} type-body py-16 text-muted`}>{t('practice.loading')}</p>;
+  if (failed || firstModule.failed || secondModule.failed) return <RouteLoadFailure bank />;
+  if (!bank || (phase !== 'intro' && !firstModule.rows) || !secondModule.rows) {
+    return <p role="status" className={`${GUTTER} type-body py-16 text-muted`}>{t('practice.loading')}</p>;
+  }
 
   const bar = (subtitle) => (
     <SessionBar title={t('mock.title')} subtitle={subtitle} backTo="/sat" backLabel={t('pathPage.backToPath')}>
