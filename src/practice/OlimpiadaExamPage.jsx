@@ -1,3 +1,4 @@
+import RouteLoadFailure from '../shell/RouteLoadFailure';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAccount } from '../account/accountContext';
 import { discardDraft, loadDraft } from './examDraft';
@@ -143,7 +144,6 @@ function OlympiadAttempt({ stage, owner, loadBank = loadOlimpiada, minutes = EXA
   const navigate = useNavigate();
   const [bank, setBank] = useState(null);
   const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   // intro → exam → results ⇄ review
   const [phase, setPhase] = useState('intro');
   const [grade, setGrade] = useState(null);
@@ -174,7 +174,7 @@ function OlympiadAttempt({ stage, owner, loadBank = loadOlimpiada, minutes = EXA
       })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [loadBank, attempt, owner, stage, minutes]);
+  }, [loadBank, owner, stage, minutes]);
 
   const start = (g) => {
     setRestored(null);
@@ -204,26 +204,13 @@ function OlympiadAttempt({ stage, owner, loadBank = loadOlimpiada, minutes = EXA
   const results = useMemo(() => Object.fromEntries(problems.map((p) => [p.id, given[p.id] === p.correctAnswer])), [problems, given]);
   const grades = useMemo(() => (bank ? examGrades(bank, stage) : []), [bank, stage]);
 
-  if (failed) {
-    return (
-      <div className={GUTTER}>
-        <Notice
-          tone="error"
-          title={t('practice.loadErrorTitle')}
-          action={<Button variant="quiet" onClick={() => { setFailed(false); setAttempt((a) => a + 1); }}>{t('common.tryAgainNow')}</Button>}
-          className="my-16 max-w-xl"
-        >
-          {t('practice.loadErrorBody')}
-        </Notice>
-      </div>
-    );
-  }
+  if (failed) return <RouteLoadFailure bank />;
   if (!bank) return <p role="status" className={`${GUTTER} type-body py-16 text-muted`}>{t('practice.loading')}</p>;
 
   if (phase === 'exam') {
     return (
       <ExamModule
-        key={`exam-${attempt}-${grade}-${problems.map((p) => p.id).join()}`}
+        key={`exam-${grade}-${problems.map((p) => p.id).join()}`}
         questions={questions}
         number={1}
         minutes={examMinutes}

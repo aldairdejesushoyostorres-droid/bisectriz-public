@@ -1,3 +1,4 @@
+import RouteLoadFailure from '../shell/RouteLoadFailure';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../i18n';
@@ -140,20 +141,7 @@ export default function PracticePage({ id, loadBank }) {
     setSaveFailed(!saveProgress(module, next));
   }, [path.module, questions]);
 
-  if (failed) {
-    return (
-      <div className={GUTTER}>
-        <Notice
-          tone="error"
-          title={t('practice.loadErrorTitle')}
-          action={<Button variant="quiet" onClick={retry}>{t('common.tryAgainNow')}</Button>}
-          className="my-16 max-w-xl"
-        >
-          {t('practice.loadErrorBody')}
-        </Notice>
-      </div>
-    );
-  }
+  if (failed) return <RouteLoadFailure bank />;
   if (!questions) {
     return <p role="status" className={`${GUTTER} type-body py-16 text-muted`}>{t('practice.loading')}</p>;
   }

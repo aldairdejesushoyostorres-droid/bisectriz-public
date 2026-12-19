@@ -28,8 +28,47 @@ Set the project URL and publishable key in `.env.local` using `.env.example`.
 
 ## Changing the schema
 
-Write a migration in `migrations/`, apply it to the new project, fold it into
-`schema.sql`, re-run `tests/rls_check.sql`, and check the security advisor.
+Write a migration in `migrations/`, fold it into `schema.sql`, run the drill
+below, then review the migration separately before applying it. Check the
+hosted security advisor after any change.
+
+## Recovery drill
+
+With Docker and Bash, run `bash supabase/tests/recovery.sh` from the repo
+root. The disposable PostgreSQL 17 container has no network and mounts only
+this directory read-only. It creates stub Auth objects and uses the checked-in
+schema. Never run the test files or cleanup fixtures against a hosted project.
+
+The drill runs the 19 access checks and the retention cases before and after a
+custom-format dump and transactional restore to a second database. It compares
+all synthetic auth, profile and progress rows, tests access with and without a
+subject and deletes one fictional account while verifying the other survives.
+A mismatch stops the job. Restore time covers only the tiny fixture.
+
+This exercises database behaviour with simulated claims. It does not back up
+the live project or cover Supabase Auth sessions, storage, cron configuration,
+migration history or provider recovery time. For an actual incident, first
+confirm a usable backup and its timestamp, restore into a separate restricted
+project with outbound email and cron off, validate counts, permissions and
+sign-in with test accounts, and require owner approval before any cutover.
+Keep dumps out of Git, CI logs and artifacts.
+
+### Automated checks
+
+GitHub Actions → Maintenance runs the drill and an npm audit (including dev
+packages, failing at moderate severity) for pull requests and pushes to main.
+The private repository repeats them Mondays at 08:23 UTC. Its availability job
+also runs every six hours at minute 37 UTC and on PRs and pushes to main.
+Use Run workflow for a manual repeat. The scheduled jobs require this workflow
+on the default branch.
+
+Run `node --test scripts/release/production-checks.mjs` for the monitor tests
+and `node scripts/release/check-production.mjs` to check the public homepage,
+entry script, base and math stylesheets and two figures. The monitor checks
+the current public build, independently of the PR preview. If it fails, check
+the reported path and release against the deployment and recent Sentry events.
+If the bundler or sample paths change intentionally, update the check and its
+fixtures together. Actions failures rely on GitHub notification settings.
 
 ## Incomplete account retention
 

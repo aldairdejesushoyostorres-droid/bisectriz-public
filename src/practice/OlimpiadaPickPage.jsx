@@ -1,6 +1,7 @@
+import RouteLoadFailure from '../shell/RouteLoadFailure';
 import { useEffect, useMemo, useState } from 'react';
 import { useT } from '../i18n';
-import { Button, Notice } from '../ui';
+import { Button } from '../ui';
 import { cx, FOCUS_WITHIN } from '../ui/cx';
 import { DIFFICULTIES, gradeKey } from '../data/olimpiada/schema';
 import { GUTTER } from '../shell/AppShell';
@@ -44,7 +45,6 @@ export default function OlimpiadaPickPage({ stage = 'secondary', loadBank = load
   usePageTitle(t('olimpiadaPick.title'));
   const [bank, setBank] = useState(null);
   const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   const [grade, setGrade] = useState(null);
   const [topic, setTopic] = useState(null);
   const [level, setLevel] = useState(null);
@@ -55,7 +55,7 @@ export default function OlimpiadaPickPage({ stage = 'secondary', loadBank = load
       .then((raw) => { if (live) setBank(raw); })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [loadBank, attempt]);
+  }, [loadBank]);
 
   const count = useMemo(() => (bank ? matchProblems(bank, { grade, topic, level }, stage).length : 0), [bank, grade, topic, level, stage]);
   // Only the years that already have problems (6.º grado arrives with its batches).
@@ -66,20 +66,7 @@ export default function OlimpiadaPickPage({ stage = 'secondary', loadBank = load
     return `/${stage === 'primary' ? 'primaria' : 'olimpiada'}/practicar${query ? `?${query}` : ''}`;
   };
 
-  if (failed) {
-    return (
-      <div className={GUTTER}>
-        <Notice
-          tone="error"
-          title={t('practice.loadErrorTitle')}
-          action={<Button variant="quiet" onClick={() => { setFailed(false); setAttempt((a) => a + 1); }}>{t('common.tryAgainNow')}</Button>}
-          className="my-16 max-w-xl"
-        >
-          {t('practice.loadErrorBody')}
-        </Notice>
-      </div>
-    );
-  }
+  if (failed) return <RouteLoadFailure bank />;
 
   return (
     <div className={GUTTER}>

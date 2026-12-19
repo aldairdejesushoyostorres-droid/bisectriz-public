@@ -16,6 +16,8 @@ export default {
     title: 'No se pudo cargar esta página',
     body: 'Comprueba tu conexión y recarga la página para intentarlo de nuevo.',
     reload: 'Recargar página',
+    updated: 'Bisectriz se actualizó mientras esta pestaña estaba abierta. Recarga la página para continuar.',
+    reloading: 'Recargando…',
   },
   greeting: {
     morning: 'Buenos días.',
@@ -79,7 +81,6 @@ export default {
     otherSkill: 'Otras',
     loading: 'Preparando los ejercicios…',
     loadErrorTitle: 'No se pudieron cargar los ejercicios',
-    loadErrorBody: 'Revisa tu conexión e inténtalo de nuevo. Tu progreso está a salvo en este dispositivo.',
     saveFailedTitle: 'Este dispositivo no está guardando tu progreso',
     saveFailedBody: 'Puedes seguir practicando, pero al cerrar la página se perderán estas respuestas. Suele pasar en el modo privado o con el almacenamiento lleno.',
   },
