@@ -16,6 +16,8 @@ export default {
     title: 'This page could not load',
     body: 'Check your connection and reload the page to try again.',
     reload: 'Reload page',
+    updated: 'Bisectriz was updated while this tab was open. Reload the page to continue.',
+    reloading: 'Reloading…',
   },
   greeting: {
     morning: 'Good morning.',
@@ -79,7 +81,6 @@ export default {
     otherSkill: 'Other',
     loading: 'Getting the exercises ready…',
     loadErrorTitle: "The exercises didn't load",
-    loadErrorBody: 'Check your connection and try again. Your progress is safe on this device.',
     saveFailedTitle: "This device isn't saving your progress",
     saveFailedBody: 'You can keep practicing, but these answers will be lost when you close the page. This usually happens in private mode or when storage is full.',
   },

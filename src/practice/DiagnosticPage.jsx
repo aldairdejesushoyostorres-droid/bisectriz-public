@@ -1,6 +1,7 @@
+import RouteLoadFailure from '../shell/RouteLoadFailure';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../i18n';
-import { Button, Notice } from '../ui';
+import { Notice } from '../ui';
 import { GUTTER } from '../shell/AppShell';
 import usePageTitle from '../shell/usePageTitle';
 import PracticeSession from './PracticeSession';
@@ -54,20 +55,7 @@ export default function DiagnosticPage({ loadBank = loadSAT }) {
 
   const today = useMemo(() => dayKey(new Date()), []);
 
-  if (failed) {
-    return (
-      <div className={GUTTER}>
-        <Notice
-          tone="error"
-          title={t('practice.loadErrorTitle')}
-          action={<Button variant="quiet" onClick={() => { setFailed(false); setAttempt((a) => a + 1); }}>{t('common.tryAgainNow')}</Button>}
-          className="my-16 max-w-xl"
-        >
-          {t('practice.loadErrorBody')}
-        </Notice>
-      </div>
-    );
-  }
+  if (failed) return <RouteLoadFailure bank />;
   if (!questions) {
     return <p role="status" className={`${GUTTER} type-body py-16 text-muted`}>{t('practice.loading')}</p>;
   }

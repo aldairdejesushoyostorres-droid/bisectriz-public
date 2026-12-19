@@ -1,3 +1,4 @@
+import RouteLoadFailure from '../shell/RouteLoadFailure';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useAccount } from '../account/accountContext';
 import { discardDraft, loadDraft, saveDraft } from './examDraft';
@@ -485,7 +486,6 @@ function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
   const navigate = useNavigate();
   const [bank, setBank] = useState(null);
   const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   // intro → module1 → pause → module2 → results ⇄ review
   const [phase, setPhase] = useState('intro');
   const [firstRaw, setFirstRaw] = useState([]);
@@ -522,7 +522,7 @@ function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
       })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [loadBank, attempt, owner, minutes]);
+  }, [loadBank, owner, minutes]);
 
   const start = () => {
     setRestored(null);
@@ -567,20 +567,7 @@ function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
   const questions = useMemo(() => [...first, ...second], [first, second]);
   const results = useMemo(() => Object.fromEntries(questions.map((q) => [q.id, grade(q, given[q.id])])), [questions, given]);
 
-  if (failed) {
-    return (
-      <div className={GUTTER}>
-        <Notice
-          tone="error"
-          title={t('practice.loadErrorTitle')}
-          action={<Button variant="quiet" onClick={() => { setFailed(false); setAttempt((a) => a + 1); }}>{t('common.tryAgainNow')}</Button>}
-          className="my-16 max-w-xl"
-        >
-          {t('practice.loadErrorBody')}
-        </Notice>
-      </div>
-    );
-  }
+  if (failed) return <RouteLoadFailure bank />;
   if (!bank) return <p role="status" className={`${GUTTER} type-body py-16 text-muted`}>{t('practice.loading')}</p>;
 
   const bar = (subtitle) => (
