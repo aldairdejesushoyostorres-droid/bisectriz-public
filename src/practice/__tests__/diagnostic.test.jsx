@@ -31,6 +31,14 @@ describe('diagnostic logic', () => {
     for (const q of picked) expect(q.difficulty, q.id).toBe('Normal');
   });
 
+  it('prefers new questions on retakes, then the oldest among available peers', () => {
+    const bank = ['a', 'b', 'c'].map((id) => ({ id, satSkill: 'circles', difficulty: 'Normal' }));
+    const answers = { a: { answeredAt: 10 }, b: { answeredAt: 2 } };
+    expect(pickDiagnostic(bank, { answers })[0].id).toBe('c');
+    answers.c = { answeredAt: 11 };
+    expect(pickDiagnostic(bank, { answers })[0].id).toBe('b');
+  });
+
   it('falls back to any level when a skill has no Normal exercise', () => {
     const bank = [{ id: 'a', satSkill: 'circles', difficulty: 'Hard' }];
     expect(pickDiagnostic(bank).map((q) => q.id)).toEqual(['a']);
@@ -58,7 +66,7 @@ describe('diagnostic logic', () => {
     expect(normalizeDiagnostic({ v: 1, date: '2026-11-02', skills: { circles: true, nope: false } }).skills).toEqual({ circles: true });
     localStorage.clear();
     expect(saveDiagnostic({ circles: false }, { now: new Date(2026, 10, 2) })).toBe(true);
-    expect(loadDiagnostic()).toEqual({ v: 1, date: '2026-11-02', skills: { circles: false } });
+    expect(loadDiagnostic()).toEqual({ v: 1, completedAt: expect.any(Number), attemptId: expect.any(String), date: '2026-11-02', skills: { circles: false } });
   });
 
   it('links each skill to its practice', () => {
@@ -115,7 +123,7 @@ describe('diagnostic page', () => {
     saveDiagnostic({ circles: false, percentages: true });
     renderAt('/sat/plan', <PlanPage />);
     expect(screen.getByRole('img', { name: '1 de 2 habilidades bien' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Ya te sale' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Acertaste en este diagnóstico' })).toBeInTheDocument();
   });
 
   it('offers the diagnostic on the SAT page, and the plan once it exists', () => {

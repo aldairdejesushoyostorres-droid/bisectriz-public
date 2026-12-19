@@ -33,7 +33,7 @@ Los cambios recientes se revisaron en vistas previas antes de fusionarse en GitH
 | | |
 |---|---|
 | SAT Math | 1.020 ejercicios originales en español e inglés, 19 habilidades, 84 figuras, una guía por habilidad, diagnóstico y plan de estudio |
-| Simulacro del SAT | Dos módulos adaptativos de 22 ejercicios y 35 minutos, con puntaje estimado de 200 a 800 y revisión ejercicio por ejercicio |
+| Simulacro del SAT | Dos módulos adaptativos de 22 ejercicios y 35 minutos, con aciertos por módulo y dominio, revisión de cada ejercicio y práctica por habilidad |
 | Olimpiada | 100 problemas originales de primaria y 300 de secundaria, en español e inglés |
 | Examen de Olimpiada | 75 minutos, 3/4/5 puntos y penalización por error; modo estudio; práctica por año, tema y nivel |
 | Además | 7 lecciones de estrategias; 12 semanas de problema de la semana, en dos niveles |
@@ -43,7 +43,7 @@ Los cambios recientes se revisaron en vistas previas antes de fusionarse en GitH
 | | |
 |---|---|
 | ![Una respuesta incorrecta, con su solución y cuándo vuelve](wrong-answer-desktop.png) | ![El simulacro del SAT, con hoja de respuestas y reloj](mock-exam-desktop.png) |
-| ![Resultados de un simulacro de demostración, respondido al azar](mock-results-desktop.png) | ![Una guía con matemática resuelta](guide-desktop.png) |
+| ![Resultados de una sesión de prueba del simulacro](mock-results-desktop.png) | ![Una guía con matemática resuelta](guide-desktop.png) |
 
 ## Diseño
 
@@ -116,5 +116,5 @@ aún no ha confirmado su edad y no hay progreso guardado en la nube.
 
 React 19, Vite, Tailwind CSS 4, KaTeX, Supabase (Postgres con seguridad por filas) y
 Vercel. Para regenerar las imágenes y el video: `scripts/release/capture-case-study.mjs`.
-Los resultados del simulacro que se ven son de una pasada de demostración con respuestas
-dispersas.
+Los resultados del simulacro corresponden a una sesión de prueba. La escala de Bisectriz
+de 200 a 800 es una conversión lineal de los aciertos. No predice el puntaje oficial del SAT.

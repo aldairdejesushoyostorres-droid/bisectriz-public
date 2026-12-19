@@ -102,7 +102,35 @@ describe('Olimpiada exam logic', () => {
 });
 
 describe('Olimpiada exam page', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+
+  it('restores the selected year, position, answers and flags on reload, then expires once', async () => {
+    const user = userEvent.setup();
+    const mount = () => renderAt('/olimpiada/examen', <OlimpiadaExamPage loadBank={() => Promise.resolve(fake)} />);
+    const first = mount();
+    await user.click(await screen.findByRole('button', { name: 'Empezar el examen de 1.er año' }));
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }));
+    await user.click(screen.getAllByRole('radio')[0]);
+    await user.click(screen.getByRole('button', { name: 'Marcar para revisar' }));
+    first.unmount();
+    const key = 'timed-draft:secondary';
+    const draft = JSON.parse(sessionStorage.getItem(key));
+    const second = mount();
+    await screen.findByText('Problema 2 de 30');
+    expect(screen.getAllByRole('radio')[0]).toBeChecked();
+    expect(JSON.parse(sessionStorage.getItem(key))).toEqual(draft);
+    second.unmount();
+    draft.active.deadline = Date.now() - 1000;
+    sessionStorage.setItem(key, JSON.stringify(draft));
+    mount();
+    await screen.findByText(/Se acabó el tiempo/);
+    expect(loadExams()).toHaveLength(1);
+    expect(loadExams()[0]).toMatchObject({ right: 1, blank: 29 });
+    expect(sessionStorage.getItem(key)).toBeNull();
+  });
 
   it('runs an exam, then scores, saves and reviews', async () => {
     const user = userEvent.setup();

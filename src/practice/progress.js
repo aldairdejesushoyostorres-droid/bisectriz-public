@@ -23,10 +23,16 @@ export const MODULES = ['sat', 'olympiad', 'primary'];
 export const BEST_FULL = 1;
 export const BEST_HINTED = 0.5;
 
-export const emptyProgress = () => ({ v: PROGRESS_VERSION, answers: {}, streak: {} });
+export const emptyProgress = () => ({ v: PROGRESS_VERSION, answers: {}, streak: {}, days: [] });
 
 const VALID_BEST = new Set([0, BEST_HINTED, BEST_FULL]);
 const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+// Store actual calendar days, including repeated practice on the same item.
+// Bound the size of this field in the 256 KB progress document.
+function activeDays(...lists) {
+  return [...new Set(lists.flat().filter(isDay))].sort().slice(-3660);
+}
 
 function cleanAnswer(a) {
   if (!a || typeof a !== 'object') return null;
@@ -52,7 +58,8 @@ export function normalizeProgress(raw) {
     if (id && clean) answers[id] = clean;
   }
   const streak = raw.streak && typeof raw.streak === 'object' ? raw.streak : {};
-  return { v: PROGRESS_VERSION, answers, streak };
+  const days = activeDays(Array.isArray(raw.days) ? raw.days : [], Object.values(answers).map((a) => a.last));
+  return { v: PROGRESS_VERSION, answers, streak, days };
 }
 
 /** Record one answer: best result, tries, spaced review and the day's streak. */
@@ -73,6 +80,7 @@ export function recordAttempt(progress, { questionId, correct, usedHint = false,
     ...base,
     answers: { ...base.answers, [questionId]: entry },
     streak: advanceStreak(base.streak, now),
+    days: activeDays(base.days, [entry.last]),
   };
 }
 
@@ -121,8 +129,7 @@ function mergeAnswer(a, b) {
   const out = { best: Math.max(a.best, b.best), tries: Math.max(a.tries, b.tries), last: laterDay(a.last, b.last) };
   // Old data only has a calendar date. Within that date, prefer a recorded
   // timestamp, then keep the earliest pending review if both copies still tie.
-  const order = (a.last ?? '').localeCompare(b.last ?? '')
-    || (a.answeredAt ?? 0) - (b.answeredAt ?? 0);
+  const order = compareAnswers(a, b);
   const reviewOrder = a.review && b.review
     ? a.review.due.localeCompare(b.review.due) || a.review.step - b.review.step
     : Number(Boolean(b.review)) - Number(Boolean(a.review));
@@ -134,9 +141,10 @@ function mergeAnswer(a, b) {
 }
 
 function mergeStreak(a = {}, b = {}) {
-  const pick = (a.lastDate && b.lastDate)
-    ? (new Date(a.lastDate) >= new Date(b.lastDate) ? a : b)
-    : (a.lastDate ? a : b);
+  const time = (s) => Date.parse(s.lastDate) || 0;
+  const order = time(a) - time(b) || (a.streak || 0) - (b.streak || 0)
+    || (a.streakFreezes || 0) - (b.streakFreezes || 0);
+  const pick = order >= 0 ? a : b;
   const longest = Math.max(a.longestStreak || 0, b.longestStreak || 0, a.streak || 0, b.streak || 0);
   return { ...pick, longestStreak: longest };
 }
@@ -151,7 +159,7 @@ export function mergeProgress(local, cloud) {
   const b = normalizeProgress(cloud);
   const answers = { ...a.answers };
   for (const [id, entry] of Object.entries(b.answers)) answers[id] = mergeAnswer(answers[id], entry);
-  return { v: PROGRESS_VERSION, answers, streak: mergeStreak(a.streak, b.streak) };
+  return { v: PROGRESS_VERSION, answers, days: activeDays(a.days, b.days), streak: mergeStreak(a.streak, b.streak) };
 }
 
 /**
@@ -164,23 +172,40 @@ export function overview(progresses, now = new Date()) {
     const missed = daysBetween(new Date(lastDate), now) - 1;
     return missed <= (streakFreezes ?? 0) ? streak : 0;
   };
+  const answers = progresses.flatMap((p) => Object.values(p.answers));
+  const days = activeDays(...progresses.map((p) => p.days ?? []), answers.map((a) => a.last));
+  const today = dayKey(now);
+  const calendar = days.filter((day) => day <= today).map((day) => new Date(day + 'T12:00:00'))
+    .filter((date) => Number.isFinite(date.getTime()));
+  // Reuse the earned-freeze rules. Legacy streaks are snapshots, not evidence
+  // of which days were practiced. Extend them only with later recorded days.
+  const replay = (state) => {
+    const last = state.lastDate ? new Date(state.lastDate) : null;
+    return calendar.reduce((current, date) => last && date <= last ? current : advanceStreak(current, date), state);
+  };
   return {
-    answered: progresses.reduce((n, p) => n + Object.keys(p.answers).length, 0),
+    answered: answers.length,
+    unassisted: answers.filter((a) => a.best === BEST_FULL).length,
     due: progresses.reduce((n, p) => n + dueForReview(p, now).length, 0),
-    streak: Math.max(0, ...progresses.map((p) => alive(p.streak))),
+    streak: Math.max(alive(replay({})), ...progresses.map((p) => alive(replay(p.streak)))),
   };
 }
 
-/**
- * The path answered in last ('sat' | 'primary' | 'secondary'), or null for a new
- * student. Days are the only clock, so on a tie the Olimpiada wins over the SAT.
- * Olimpiada ids carry the stage: ol-p5-001, ol-s3-014.
- */
+/** Old data has only a date. Use the answer time where available and a stable
+ * ID tie-break for simultaneous answers, independent of storage order. */
 export function lastPath(sat, olympiad) {
-  const newest = (p) => Object.entries(p.answers).reduce((best, [id, a]) => (a.last && (!best || a.last >= best.last) ? { id, last: a.last } : best), null);
+  const newest = (p) => Object.entries(p.answers).reduce((best, [id, a]) => {
+    if (!a.last) return best;
+    if (!best || compareAnswers(a, best) > 0 || (compareAnswers(a, best) === 0 && id > best.id)) return { ...a, id };
+    return best;
+  }, null);
   const a = newest(sat);
   const b = newest(olympiad);
   if (!a && !b) return null;
-  if (!b || (a && a.last > b.last)) return 'sat';
+  if (!b || (a && compareAnswers(a, b) > 0)) return 'sat';
   return b.id.startsWith('ol-p') ? 'primary' : 'secondary';
+}
+
+function compareAnswers(a, b) {
+  return (a.last ?? '').localeCompare(b.last ?? '') || (a.answeredAt ?? 0) - (b.answeredAt ?? 0);
 }

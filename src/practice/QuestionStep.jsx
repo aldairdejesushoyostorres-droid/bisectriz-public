@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import MathText from '../components/MathText';
 import { useT } from '../i18n';
 import {
-  AnswerChoice, AnswerGroup, AnswerTile, Button, Explanation, Hint, MarginNote, Verdict,
+  Button, Explanation, Hint, MarginNote, Verdict,
 } from '../ui';
-import { cx, FOCUS } from '../ui/cx';
-import { answerLayout, choiceState, isCorrect, plainMath } from './question';
-import OptionBody from './OptionBody';
+import TypedAnswer from './TypedAnswer';
+import { isCorrect, plainMath } from './question';
+import AnswerOptions from './AnswerOptions';
 import Statement from './Statement';
+import ReportProblem from './ReportProblem';
 import { MayHelp, SessionProgress } from './SessionMargin';
 
 // One exercise, from reading to the solution: the statement on graph paper (with its
@@ -29,8 +30,6 @@ export default function QuestionStep({ question, number, total, wide, hintOpen, 
   const unit = sat ? 'exercise' : 'problem';
   const given = question.kind === 'choice' ? selected : typed.trim();
   const correct = checked && isCorrect(question, given);
-  const layout = answerLayout(question, wide, checked);
-  const statementId = `statement-${question.id}`;
 
   // A new exercise starts at its statement (focused, so in view), for keyboard and
   // screen-reader users.
@@ -41,7 +40,7 @@ export default function QuestionStep({ question, number, total, wide, hintOpen, 
     e?.preventDefault();
     if (checked || !given) return;
     setChecked(true);
-    onChecked({ questionId: question.id, correct: isCorrect(question, given) });
+    onChecked?.({ questionId: question.id, correct: isCorrect(question, given) });
   };
   // Study mode: see the solution without answering. Nothing is recorded.
   const reveal = () => {
@@ -71,45 +70,15 @@ export default function QuestionStep({ question, number, total, wide, hintOpen, 
 
         <form onSubmit={check} className="flex flex-col gap-6" lang={question.lang}>
           {question.kind === 'choice' ? (
-            <AnswerGroup name={`answer-${question.id}`} labelledBy={statementId} locked={checked} layout={layout}>
-              {question.options.map((o) => {
-                const state = choiceState(o.letter, { selected, checked, answer: question.answer });
-                return layout === 'tiles' ? (
-                  <AnswerTile
-                    key={o.letter}
-                    letter={o.letter}
-                    value={<MathText text={o.text} />}
-                    label={plainMath(o.text)}
-                    state={state}
-                    size={question.kids ? 'lg' : 'md'}
-                    onSelect={setSelected}
-                  />
-                ) : (
-                  <AnswerChoice key={o.letter} letter={o.letter} state={state} onSelect={setSelected}>
-                    <OptionBody option={o} />
-                  </AnswerChoice>
-                );
-              })}
-            </AnswerGroup>
+            <AnswerOptions question={question} wide={wide} selected={selected} checked={checked} onSelect={setSelected} />
           ) : (
-            <div className="flex max-w-sm flex-col gap-2 font-ui">
-              <label htmlFor={`typed-${question.id}`} className="text-[15px] font-medium text-ink">{t('practice.yourAnswer')}</label>
-              <input
-                id={`typed-${question.id}`}
-                value={typed}
-                onChange={(e) => setTyped(e.target.value)}
-                readOnly={checked}
-                autoComplete="off"
-                spellCheck={false}
-                aria-describedby={`typed-help-${question.id}`}
-                className={cx(
-                  'h-13 rounded-control border bg-surface px-4 font-serif text-xl text-ink tabular-nums',
-                  checked ? (correct ? 'border-2 border-correct' : 'border-2 border-wrong') : 'border-control',
-                  FOCUS,
-                )}
-              />
-              <p id={`typed-help-${question.id}`} className="m-0 text-sm text-muted">{t('practice.typedHelp')}</p>
-            </div>
+            <TypedAnswer
+              question={question}
+              value={typed}
+              onChange={setTyped}
+              locked={checked}
+              tone={checked ? (correct ? 'correct' : 'wrong') : undefined}
+            />
           )}
 
           {checked ? (
@@ -142,6 +111,7 @@ export default function QuestionStep({ question, number, total, wide, hintOpen, 
             <p className="m-0" lang={question.lang}><MathText text={question.explanation} /></p>
           </Explanation>
         ) : null}
+        <ReportProblem id={question.id} lang={question.lang} />
       </div>
 
       <aside aria-label={t('practice.notes')} className="flex flex-col gap-5 lg:border-t lg:border-line lg:pt-4">
@@ -154,7 +124,7 @@ export default function QuestionStep({ question, number, total, wide, hintOpen, 
         ) : null}
         {question.skill ? <MarginNote label={t('practice.skill')}>{t(`satSkills.${question.skill}`)}</MarginNote> : null}
         {(canReveal || (help && question.module === 'olympiad')) && question.topic ? <MarginNote label={t('olimpiadaExam.topicLabel')}>{t(`olimpiadaExam.topics.${question.topic}`)}</MarginNote> : null}
-        {checked && !correct && !revealed ? (
+        {onChecked && checked && !correct && !revealed ? (
           <MarginNote label={t('practice.note')} tone="wrong">{t('practice.review')}</MarginNote>
         ) : null}
         {help ? <MayHelp question={question} /> : null}

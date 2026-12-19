@@ -11,7 +11,7 @@ import { browserStorage } from '../app/browserStorage';
 // Pure functions, except loadExams/saveExam, which never throw.
 import { DIFFICULTIES, gradeKey, pointsFor } from '../data/olimpiada/schema';
 import { localChanged } from './changes';
-import { dayKey } from './review';
+import { completion, completionFields } from './completion';
 
 export const PER_LEVEL = 10;
 export const EXAM_SIZE = PER_LEVEL * DIFFICULTIES.length;
@@ -103,7 +103,9 @@ const isRun = (r) => r && typeof r === 'object'
 export function normalizeExams(raw) {
   if (!raw || typeof raw !== 'object' || raw.v !== EXAM_VERSION || !Array.isArray(raw.runs)) return [];
   return raw.runs.filter(isRun).slice(0, KEEP)
-    .map(({ date, grade, score, max, right, wrong, blank }) => ({ date, grade, score, max, right, wrong, blank }));
+    .map(({ date, grade, score, max, right, wrong, blank, extra, ...rest }) => ({
+      date, grade, score, max, right, wrong, blank, ...completionFields(rest), ...(extra === true ? { extra } : {}),
+    }));
 }
 
 export function loadExams(storage = browserStorage()) {
@@ -117,7 +119,7 @@ export function loadExams(storage = browserStorage()) {
 
 /** Add a finished exam (newest first, the last 10 kept); false when the device refused. */
 export function saveExam(run, { now = new Date(), storage = browserStorage() } = {}) {
-  const entry = { ...run, date: dayKey(now) };
+  const entry = { ...run, ...completion(now) };
   if (!isRun(entry)) return false;
   try {
     const runs = [entry, ...loadExams(storage)].slice(0, KEEP);

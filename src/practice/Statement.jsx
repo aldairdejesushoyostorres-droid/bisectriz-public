@@ -19,7 +19,7 @@ const Statement = forwardRef(function Statement({ question, caption, note, label
         aria-label={label}
         className={cx('rounded-control outline-none', question.kids && 'type-statement-kids')}
       >
-        <MathText text={question.statement} className="block whitespace-normal" />
+        <MathText text={question.statement} className="block overflow-x-auto whitespace-normal" />
       </div>
       {question.figure ? (
         <figure className="m-0 self-center">

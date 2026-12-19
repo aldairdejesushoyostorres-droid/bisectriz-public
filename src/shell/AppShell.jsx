@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n';
 import { useAccount } from '../account/accountContext';
 import { BRAND_NAME, LanguageSwitch, Logo, ThemeSwitch } from '../ui';
@@ -14,7 +14,8 @@ export { GUTTER };
 
 export default function AppShell() {
   const { t } = useLanguage();
-  const { signedIn } = useAccount();
+  const { pathname } = useLocation();
+  const { signedIn, sync } = useAccount();
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
       <a
@@ -61,6 +62,11 @@ export default function AppShell() {
       </header>
 
       <LinkPrompt />
+      {signedIn && pathname !== '/cuenta' && sync?.status === 'updateRequired' ? (
+        <p role="alert" className={cx(GUTTER, 'font-ui text-sm font-medium text-ink')}>
+          {t('account.sync.updateRequired')}
+        </p>
+      ) : null}
 
       <main id="main" tabIndex={-1} className="min-h-dvh flex-1 outline-none">
         <Outlet />

@@ -1,3 +1,4 @@
+import { clearExamDrafts, retainDraftOwner } from '../practice/examDraft';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { setUser as setErrorUser } from '../utils/errorReporting';
 import { ANONYMOUS, AccountContext } from './accountContext';
@@ -47,6 +48,7 @@ export function AccountProvider({ children, loadClient = loadAuth }) {
 
   const enter = useCallback(async (auth, user) => {
     if (userId.current !== user.id) stopSync();
+    retainDraftOwner(user.id);
     userId.current = user.id;
     setErrorUser({ id: user.id });
     setState((s) => ({ ...s, status: 'loading', user, profile: null, linkError: null }));
@@ -71,6 +73,7 @@ export function AccountProvider({ children, loadClient = loadAuth }) {
   }, [enter]);
 
   const leave = useCallback(() => {
+    if (userId.current) clearExamDrafts();
     stopSync();
     userId.current = null;
     setErrorUser(null);

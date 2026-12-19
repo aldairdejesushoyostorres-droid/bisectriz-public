@@ -12,6 +12,7 @@
 //   ALL_SAT_BANKS[category][Easy|Normal|Hard] -> question[]
 
 import { FIGURE_ALTS } from './sat/figureAlts.js';
+import { CHOICE_ORDER } from './sat/choiceOrder.js';
 import SPANISH from './sat/spanish.json' with { type: 'json' };
 import ch03 from './sat/ch03.js';
 import ch04 from './sat/ch04.js';
@@ -79,6 +80,7 @@ const altOf = (src) => FIGURE_ALTS[src.split('/').pop().replace('.svg', '')] ?? 
 export const ALL_SAT_QUESTIONS = RAW_QUESTIONS.map((q) => ({
   ...q,
   es: SPANISH[q.id],
+  ...(CHOICE_ORDER[q.id] ? { choiceOrder: CHOICE_ORDER[q.id] } : {}),
   ...(q.image ? { imageAlt: altOf(q.image) } : {}),
   ...(q.optionImages ? { optionAlts: q.optionImages.map(altOf) } : {}),
 }));

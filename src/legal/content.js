@@ -17,6 +17,7 @@ export const LEGAL = {
       sections: [
         { title: 'Sin cuenta', body: [
           'Puedes practicar sin crear una cuenta. Tu progreso (qué respondiste, qué toca repasar y tu racha), el idioma y el tema se guardan solo en tu dispositivo. No nos llegan.',
+          'Los exámenes en curso guardan temporalmente tus respuestas, marcas y hora de entrega en esta pestaña para poder recargarla. El borrador se elimina al terminar, salir del examen o cambiar de cuenta.',
           'Para borrarlos, borra los datos de este sitio en tu navegador.',
         ] },
         { title: 'Con cuenta (opcional, a partir de los 13 años)', body: [
@@ -71,6 +72,7 @@ export const LEGAL = {
       lead: `${B} is free, ad-free and made for students, many of them minors. So we collect the minimum and never sell or share your data for advertising.`,
       sections: [
         { title: 'Without an account', body: [
+          'During an exam this tab temporarily stores your answers, flags and deadline so you can reload. Finishing, explicitly leaving the exam or changing accounts clears the draft.',
           'You can practice without an account. Your progress (what you answered, what is due for review and your streak), your language and your theme are stored only on your device. They never reach us.',
           "To erase them, clear this site's data in your browser.",
         ] },

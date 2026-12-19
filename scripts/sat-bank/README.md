@@ -50,6 +50,25 @@ Typed answers are graded by `src/utils/answerCheck.js` using the Digital SAT
 rules (fractions equal decimals, rounding/truncation must fill the box), so
 `correctAnswer` only needs one form.
 
+## Displaying the choices
+
+Keep the source options, Spanish translations, figure metadata and originality
+fingerprints in author order. `src/data/sat/choiceOrder.js` holds the reviewed
+display permutations by question ID. For example, `bdca` displays B, D, C, A.
+Unlisted items keep their source order. `fromSAT` assigns the display letters
+after matching the source index to its content and key. This keeps the same
+answer in practice, review, diagnostic, mock and both languages.
+
+When reviewing an edit, check the wording in both languages for references
+to letters or positions such as "the third choice". Leave those positions
+fixed. Keep graph choices in their authored order. To rebalance, move only
+unreferenced options, preferably in questions whose distractors are described
+by value. Check the result with
+`npx vitest run src/data/__tests__/choiceOrder.test.js`. This checks the
+displayed answer counts (maximum spread of one overall, by skill, difficulty,
+domain, domain with difficulty, and original vs new batches). A particular
+random practice session can still have several answers with the same letter.
+
 ## Adding or changing a question
 
 1. Edit the chapter module (a new question goes in `src/data/sat/new/chNN.js`).

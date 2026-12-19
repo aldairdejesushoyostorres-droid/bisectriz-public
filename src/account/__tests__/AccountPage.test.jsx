@@ -235,6 +235,19 @@ describe('signed in', () => {
     expect(loadProgress('sat').answers.q1).toBeUndefined();
   });
 
+  it('does not confirm a normal sign-out or erase local work with a newer cloud document', async () => {
+    saveProgress('sat', recordAttempt(emptyProgress(), { questionId: 'q1', correct: true }));
+    const client = fakeClient();
+    client.pullProgress.mockResolvedValue([{ module: 'sat', data: { v: 2 } }]);
+    await signedIn(client);
+    expect(await screen.findByText(/Actualiza Bisectriz/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+    expect(await screen.findByText('Hay progreso sin guardar')).toBeInTheDocument();
+    expect(client.signOut).not.toHaveBeenCalled();
+    expect(client.pushProgress).not.toHaveBeenCalled();
+    expect(loadProgress('sat').answers.q1).toBeTruthy();
+  });
+
   it('warns before signing out with unsaved work, and keeps it unless told', async () => {
     saveProgress('sat', recordAttempt(emptyProgress(), { questionId: 'q1', correct: true }));
     const client = fakeClient();

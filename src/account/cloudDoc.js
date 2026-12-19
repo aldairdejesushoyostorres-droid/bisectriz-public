@@ -5,10 +5,14 @@ import { browserStorage } from '../app/browserStorage';
 import { DIAGNOSTIC_VERSION, loadDiagnostic, normalizeDiagnostic, replaceDiagnostic } from '../practice/diagnostic';
 import { MOCK_VERSION, loadMocks, normalizeMocks, replaceMocks } from '../practice/mock';
 import { EXAM_VERSION, loadExams, normalizeExams, replaceExams } from '../practice/olimpiadaExam';
-import { mergeProgress } from '../practice/progress';
+import { mergeProgress, PROGRESS_VERSION } from '../practice/progress';
 import { loadProgress, saveProgress } from '../practice/storage';
 
 const KEEP_RUNS = 10;
+
+export function needsUpdate(module, cloud) {
+  return cloud?.v > PROGRESS_VERSION || (module === 'sat' && cloud?.diagnostic?.v > DIAGNOSTIC_VERSION);
+}
 
 export function localDoc(module, storage = browserStorage()) {
   const doc = loadProgress(module, storage);
@@ -20,21 +24,30 @@ export function localDoc(module, storage = browserStorage()) {
   return doc;
 }
 
-/** Both lists without repeats, newest first, the last 10 kept. */
-function mergeRuns(a, b) {
-  const seen = new Set();
-  return [...a, ...b]
-    .filter((run) => {
-      const key = canonical(run);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .sort((x, y) => (x.date === y.date ? 0 : x.date < y.date ? 1 : -1))
-    .slice(0, KEEP_RUNS);
+const descending = (x, y) => x === y ? 0 : x > y ? -1 : 1;
+
+// Stable for legacy records and ties, independent of device connection order.
+function newestFirst(a, b) {
+  return descending(a.date, b.date)
+    || descending(a.completedAt ?? 0, b.completedAt ?? 0)
+    || descending(a.attemptId ?? '', b.attemptId ?? '')
+    || descending(canonical(a), canonical(b));
 }
 
-const newerDiagnostic = (a, b) => (!a ? b : !b ? a : a.date >= b.date ? a : b);
+function mergeRuns(a, b) {
+  const seen = new Set();
+  const scores = new Set();
+  return [...a, ...b].sort(newestFirst).filter((run) => {
+    const key = canonical({ ...run, completedAt: undefined, attemptId: undefined });
+    // An older client may have stripped the ID from a copy of a new run.
+    if (run.attemptId ? seen.has(run.attemptId) : scores.has(key)) return false;
+    if (run.attemptId) seen.add(run.attemptId);
+    scores.add(key);
+    return true;
+  }).slice(0, KEEP_RUNS);
+}
+
+const newerDiagnostic = (a, b) => [a, b].filter(Boolean).sort(newestFirst)[0] ?? null;
 
 /** Join two copies; nothing either of them holds is lost (see mergeProgress). */
 export function mergeDocs(module, local, cloud) {

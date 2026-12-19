@@ -31,13 +31,21 @@ const OTHERS_LEAD = /\n\s*(?:Why the other choices are wrong|Por qué las otras 
 export function fromSAT(q, lang = 'en') {
   const localized = lang === 'es' ? q.es : null;
   const typed = q.type === 'free-response';
-  const options = typed ? [] : (q.options ?? []).map((text, i) => ({
-    letter: SAT_LETTERS[i],
-    text: localized?.options?.[i] ?? text,
-    image: q.optionImages?.[i] ?? null,
-    alt: localized?.optionAlts?.[i] ?? q.optionAlts?.[i] ?? null,
-  }));
-  const right = typed ? null : SAT_LETTERS[q.options?.indexOf(q.correctAnswer)] ?? null;
+  // Keep the source index through localization. All views, including review,
+  // use the same display letters even when a student switches languages.
+  const order = typed ? '' : q.choiceOrder ?? SAT_LETTERS.slice(0, q.options?.length ?? 0);
+  let right = null;
+  const options = Array.from(order, (source, position) => {
+    const i = SAT_LETTERS.indexOf(source);
+    const letter = SAT_LETTERS[position];
+    if (q.options[i] === q.correctAnswer) right = letter;
+    return {
+      letter,
+      text: localized?.options?.[i] ?? q.options[i],
+      image: q.optionImages?.[i] ?? null,
+      alt: localized?.optionAlts?.[i] ?? q.optionAlts?.[i] ?? null,
+    };
+  });
   const [explanation, others = null] = String(localized?.explanation ?? q.explanation ?? '').split(OTHERS_LEAD);
   return {
     id: q.id,

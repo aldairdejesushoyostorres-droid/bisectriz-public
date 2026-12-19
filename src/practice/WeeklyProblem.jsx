@@ -35,6 +35,7 @@ export default function WeeklyProblem({ now = new Date() }) {
         <LanguageSwitch />
       </SessionBar>
       <div className={GUTTER}>
+        <p className="m-0 max-w-prose pt-5 text-sm text-muted">{t('weekly.untracked')}</p>
         <QuestionStep
           key={question.id}
           question={question}
@@ -44,7 +45,6 @@ export default function WeeklyProblem({ now = new Date() }) {
           hintOpen={hintOpen}
           onHintClose={() => setHintOpen(false)}
           canReveal
-          onChecked={() => {}}
           onNext={() => navigate('/semana')}
           nextLabel={t('weekly.back')}
           isLast

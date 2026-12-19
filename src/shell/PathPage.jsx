@@ -44,7 +44,7 @@ function satEntries(t, lang) {
       to: '/sat/simulacro',
       page: t('pathPage.mockCount', { count: MODULE_SIZE * 2 }),
       description: lastMock
-        ? t('mock.last', { date: formatDay(lastMock.date, lang), score: lastMock.score }) + (lastMock.extra ? t('extraTime.suffix') : '')
+        ? t('mock.last', { date: formatDay(lastMock.date, lang), correct: lastMock.right1 + lastMock.right2, total: MODULE_SIZE * 2 }) + (lastMock.extra ? t('extraTime.suffix') : '')
         : t('pathPage.mock', { minutes: MODULE_MINUTES }),
     },
     {

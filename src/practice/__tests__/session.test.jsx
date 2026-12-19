@@ -96,6 +96,26 @@ describe('practice page', () => {
     </LanguageProvider>,
   );
 
+  it('previews commas before grading a written answer and keeps its result', async () => {
+    const user = userEvent.setup();
+    render(
+      <LanguageProvider initial="es">
+        <MemoryRouter>
+          <PracticePage id="sat" loadBank={() => Promise.resolve([sat('ch03-06')])} />
+        </MemoryRouter>
+      </LanguageProvider>,
+    );
+    const input = await screen.findByLabelText('Tu respuesta');
+    await user.type(input, '1,234');
+    expect(input).toHaveAccessibleDescription(/Se leerá como 1234\./);
+    await user.clear(input);
+    await user.type(input, '0,5');
+    expect(input).toHaveAccessibleDescription(/Se leerá como 0\.5\./);
+    await user.click(screen.getByRole('button', { name: 'Comprobar' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Correcto.');
+    expect(loadProgress('sat').answers['ch03-06'].best).toBe(1);
+  });
+
   it('runs a session to the results and saves every answer on the device', async () => {
     const user = userEvent.setup();
     renderPage();
@@ -123,6 +143,26 @@ describe('practice page', () => {
     expect(screen.getByText(/También aparecerán mañana en el repaso del inicio/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Volver a intentar ahora' }));
     await screen.findByLabelText('Ejercicio 1 de 2');
+  });
+
+  it('keeps a reordered selection through a language switch and grades the displayed answer', async () => {
+    const user = userEvent.setup();
+    render(
+      <LanguageProvider initial="es">
+        <MemoryRouter>
+          <PracticePage id="sat" loadBank={() => Promise.resolve([sat('ch03-n01')])} />
+        </MemoryRouter>
+      </LanguageProvider>,
+    );
+    await screen.findByLabelText('Ejercicio 1 de 1');
+    const options = () => within(screen.getByRole('radiogroup')).getAllByRole('radio');
+    // 4(x - 3) = 2x + 10 gives x = 11, now in position D instead of A.
+    expect(options()[3].closest('label')).toHaveTextContent('11');
+    await user.click(options()[3]);
+    await user.click(screen.getByRole('button', { name: 'EN' }));
+    expect(options()[3]).toBeChecked();
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(loadProgress('sat').answers['ch03-n01'].best).toBe(1);
   });
 
   it('records a hinted right answer as half credit', async () => {

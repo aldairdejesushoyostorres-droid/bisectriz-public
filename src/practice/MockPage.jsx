@@ -1,30 +1,35 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useAccount } from '../account/accountContext';
+import { discardDraft, loadDraft, saveDraft } from './examDraft';
 import { useNavigate } from 'react-router-dom';
 import MathText from '../components/MathText';
 import { useLanguage, useT } from '../i18n';
 import {
-  AnswerChoice, AnswerGroup, Button, Explanation, Icon, IndexRow, LanguageSwitch, MarginNote, Notice, Score, SessionBar,
+  Button, Explanation, Icon, IndexRow, LanguageSwitch, MarginNote, Notice, Score, SessionBar,
   ToolButton, Verdict,
 } from '../ui';
 import { cx, FOCUS } from '../ui/cx';
 import { GUTTER } from '../shell/AppShell';
 import usePageTitle from '../shell/usePageTitle';
 import Calculator from './Calculator';
-import OptionBody from './OptionBody';
+import AnswerOptions from './AnswerOptions';
+import TypedAnswer from './TypedAnswer';
 import Statement from './Statement';
+import ReportProblem from './ReportProblem';
 import useWide from './useWide';
 import ExtraTimeOption from './ExtraTimeOption';
 import { withExtraTime } from './extraTime';
 import {
-  MODULE_MINUTES, clock, domainResults, estimateScore, pickModule, routeAfter, saveMock,
+  MODULE_MINUTES, MODULE_SIZE, clock, domainResults, estimateScore, pickModule, practiceTargets, routeAfter, saveMock,
 } from './mock';
+import { skillPracticeTo } from './diagnostic';
 import { recordAttempt } from './progress';
-import { answerLayout, choiceState, fromSAT, isCorrect, plainMath } from './question';
+import { fromSAT, isCorrect, plainMath } from './question';
 import { dayKey, formatDay } from './review';
 import { loadProgress, saveProgress } from './storage';
 
 // The SAT mock test (/sat/simulacro): rules, module 1, a pause, module 2 (easier or
-// harder after module 1), then the estimated score and the review exercise by
+// harder after module 1), then the results and the review exercise by
 // exercise. Like the real test there is no feedback and no hint while it runs; the
 // calculator is allowed. Answers are recorded as practice when a module is handed
 // in, so a miss comes back for review like any other.
@@ -94,30 +99,6 @@ export function AnswerSheet({ questions, current, given, flagged, results, onJum
   );
 }
 
-function TypedAnswer({ question, value, onChange, locked, tone }) {
-  const t = useT();
-  return (
-    <div className="flex max-w-sm flex-col gap-2 font-ui">
-      <label htmlFor={`typed-${question.id}`} className="text-[15px] font-medium text-ink">{t('practice.yourAnswer')}</label>
-      <input
-        id={`typed-${question.id}`}
-        value={value}
-        onChange={(e) => onChange?.(e.target.value)}
-        readOnly={locked}
-        autoComplete="off"
-        spellCheck={false}
-        aria-describedby={`typed-help-${question.id}`}
-        className={cx(
-          'h-13 rounded-control border bg-surface px-4 font-serif text-xl text-ink tabular-nums',
-          tone === 'correct' ? 'border-2 border-correct' : tone === 'wrong' ? 'border-2 border-wrong' : 'border-control',
-          FOCUS,
-        )}
-      />
-      <p id={`typed-help-${question.id}`} className="m-0 text-sm text-muted">{t('practice.typedHelp')}</p>
-    </div>
-  );
-}
-
 // One module under the clock. The deadline is fixed when it starts; when it passes,
 // the module is handed in as it stands. The Olimpiada exam reuses it: `ns` names its
 // texts (title, where, leave*, handIn*, keepWorking, rulesNote), `caption` the line
@@ -135,18 +116,19 @@ function ConfirmPanel({ title, action, className, children }) {
 }
 
 export function ExamModule({
-  questions, number, minutes, onHandIn, onLeave, ns = 'mock', calculator = true,
+  questions, number, minutes, draft, resume, onHandIn, onLeave, ns = 'mock', calculator = true,
   caption = (t, i) => [t('practice.exerciseCaption', { n: i + 1 }), t('mock.module', { n: number })].join(', '),
 }) {
   const t = useT();
   const wide = useWide();
-  const [index, setIndex] = useState(0);
-  const [given, setGiven] = useState({});
-  const [flagged, setFlagged] = useState(() => new Set());
+  const [index, setIndex] = useState(resume?.index ?? 0);
+  const [given, setGiven] = useState(resume?.given ?? {});
+  const [flagged, setFlagged] = useState(() => new Set(resume?.flagged));
+  const [draftFailed, setDraftFailed] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
-  const [deadline] = useState(() => Date.now() + minutes * 60 * 1000);
+  const [deadline] = useState(() => resume?.deadline ?? Date.now() + minutes * 60 * 1000);
   const [now, setNow] = useState(() => Date.now());
   const givenRef = useRef(given);
   const handedIn = useRef(false);
@@ -157,17 +139,29 @@ export function ExamModule({
   const handIn = useCallback((timeUp) => {
     if (handedIn.current) return;
     handedIn.current = true;
-    onHandIn(givenRef.current, { timeUp });
-  }, [onHandIn]);
+    onHandIn(givenRef.current, { timeUp: timeUp || Date.now() >= deadline });
+  }, [onHandIn, deadline]);
+
+  useLayoutEffect(() => {
+    if (handedIn.current || !draft) return;
+    const saved = saveDraft(draft, { index, given, flagged: [...flagged], deadline });
+    setDraftFailed(!saved);
+  }, [draft, index, given, flagged, deadline]);
 
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    const id = setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', tick);
+    };
   }, []);
   useEffect(() => { if (left <= 0) handIn(true); }, [left, handIn]);
   useEffect(() => { statementRef.current?.focus(); }, [index]);
 
   const answer = (value) => {
+    if (Date.now() >= deadline) return handIn(true);
     const next = { ...givenRef.current, [question.id]: value };
     givenRef.current = next;
     setGiven(next);
@@ -180,8 +174,6 @@ export function ExamModule({
   const go = (i) => { setIndex(i); setConfirming(false); };
 
   const blank = questions.filter((q) => !given[q.id]).length;
-  const layout = answerLayout(question, wide, false);
-  const statementId = `statement-${question.id}`;
   const value = given[question.id] ?? '';
 
   return (
@@ -202,13 +194,22 @@ export function ExamModule({
         <LanguageSwitch />
       </SessionBar>
       <div className={GUTTER}>
+        {draftFailed || resume ? (
+          <p role="status" className="m-0 mt-4 font-ui text-sm text-muted">
+            {t(draftFailed ? 'timed.unsaved' : 'timed.restored')}
+          </p>
+        ) : null}
         {leaving ? (
           <ConfirmPanel
             title={t(`${ns}.leaveTitle`)}
             action={(
               <div className="flex flex-wrap gap-3">
                 <Button variant="quiet" onClick={() => { setLeaving(false); statementRef.current?.focus(); }}>{t(`${ns}.keepWorking`)}</Button>
-                <Button variant="link" onClick={onLeave}>{t(`${ns}.leave`)}</Button>
+                <Button variant="link" onClick={() => {
+                  if (Date.now() >= deadline) return handIn(true);
+                  if (draft) discardDraft(draft.scope);
+                  onLeave();
+                }}>{t(`${ns}.leave`)}</Button>
               </div>
             )}
             className="mt-6 max-w-xl"
@@ -228,13 +229,7 @@ export function ExamModule({
             />
             <div className="flex flex-col gap-6" lang={question.lang}>
               {question.kind === 'choice' ? (
-                <AnswerGroup key={question.id} name={`answer-${question.id}`} labelledBy={statementId} layout={layout}>
-                  {question.options.map((o) => (
-                    <AnswerChoice key={o.letter} letter={o.letter} state={choiceState(o.letter, { selected: value, checked: false })} onSelect={answer}>
-                      <OptionBody option={o} />
-                    </AnswerChoice>
-                  ))}
-                </AnswerGroup>
+                <AnswerOptions key={question.id} question={question} wide={wide} selected={value} onSelect={answer} />
               ) : (
                 <TypedAnswer key={question.id} question={question} value={value} onChange={(v) => answer(v.trim() ? v : '')} />
               )}
@@ -320,13 +315,7 @@ export function Review({
             />
             <div className="flex flex-col gap-4" lang={question.lang}>
               {question.kind === 'choice' ? (
-                <AnswerGroup name={`review-${question.id}`} locked layout={answerLayout(question, wide, true)}>
-                  {question.options.map((o) => (
-                    <AnswerChoice key={o.letter} letter={o.letter} state={choiceState(o.letter, { selected: mine, checked: true, answer: question.answer })}>
-                      <OptionBody option={o} />
-                    </AnswerChoice>
-                  ))}
-                </AnswerGroup>
+                <AnswerOptions question={question} wide={wide} selected={mine} checked />
               ) : (
                 <TypedAnswer question={question} value={mine} locked tone={right ? 'correct' : 'wrong'} />
               )}
@@ -337,6 +326,7 @@ export function Review({
                 <p className="m-0" lang={question.lang}><MathText text={question.explanation} /></p>
               </Explanation>
             ) : null}
+            <ReportProblem key={`report-${question.id}`} id={question.id} lang={question.lang} />
             <div className="flex flex-wrap gap-3">
               <Button variant="quiet" disabled={index === 0} onClick={() => setIndex(index - 1)}>{t('mock.previous')}</Button>
               {index < questions.length - 1
@@ -354,20 +344,36 @@ export function Review({
   );
 }
 
-function Results({ run, questions, results, saveFailed, onReview, onAgain }) {
+function Results({ run, questions, results, given, saveFailed, onReview, onAgain }) {
   const { t, lang } = useLanguage();
   const domains = domainResults(questions, results);
+  const correct = run.right1 + run.right2;
+  const targets = practiceTargets(questions, results, given);
+  const firstMistake = questions.findIndex((q) => given[q.id] && !results[q.id]);
+  const blank = questions.filter((q) => !given[q.id]).length;
   return (
     <div className={GUTTER}>
       <div className="grid gap-12 py-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-24">
         <section className="flex flex-col gap-6">
           <h1 className="type-caption m-0 text-muted">{t('mock.resultsCaption', { date: formatDay(run.date, lang) })}</h1>
-          <Score correct={run.score} total={800} label={t('mock.scoreLabel', { score: run.score })} />
-          <p className="type-body m-0 max-w-[44ch] text-muted">{t('mock.estimateNote')}</p>
+          <div>
+            <p className="m-0 font-ui text-base font-medium text-ink">{t('mock.correct')}</p>
+            <Score correct={correct} total={questions.length} label={t('progress.score', { correct, total: questions.length })} />
+            <p className="m-0 mt-2 font-ui text-sm text-muted">
+              {t('mock.breakdown', { wrong: questions.length - correct - blank, blank })}
+            </p>
+          </div>
+          <div className="max-w-[46ch] border-t border-line pt-4 font-ui">
+            <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-base font-medium text-ink">
+              {t('mock.practiceScore')} <span className="whitespace-nowrap text-xl tabular-nums">{run.score}/800</span>
+            </p>
+            <p className="m-0 mt-2 text-sm text-muted">{t('mock.estimateNote')}</p>
+          </div>
           {run.extra ? <p className="m-0 max-w-[44ch] font-ui text-sm text-muted">{t('extraTime.resultNote')}</p> : null}
           {saveFailed ? <Notice tone="error" title={t('practice.saveFailedTitle')} className="max-w-xl">{t('mock.saveFailed')}</Notice> : null}
           <div className="flex flex-wrap gap-3">
-            <Button onClick={() => onReview(0)}>{t('mock.reviewAll')}</Button>
+            {firstMistake >= 0 ? <Button onClick={() => onReview(firstMistake)}>{t('mock.firstMistake')}</Button> : null}
+            <Button variant={firstMistake >= 0 ? 'quiet' : 'ink'} onClick={() => onReview(0)}>{t('mock.reviewAll')}</Button>
             <Button variant="quiet" onClick={onAgain}>{t('mock.again')}</Button>
             <Button variant="quiet" to="/sat">{t('pathPage.backToPath')}</Button>
           </div>
@@ -376,8 +382,8 @@ function Results({ run, questions, results, saveFailed, onReview, onAgain }) {
           <div>
             <h2 className="type-caption m-0 mb-2 text-muted">{t('mock.byModule')}</h2>
             <ul className="m-0 list-none divide-y divide-line border-t border-ink p-0">
-              <li><IndexRow size="md" title={t('mock.module', { n: 1 })} page={`${run.right1}/22`} /></li>
-              <li><IndexRow size="md" title={t(`mock.route.${run.route}`)} page={`${run.right2}/22`} /></li>
+              <li><IndexRow size="md" title={t('mock.module', { n: 1 })} page={`${run.right1}/${MODULE_SIZE}`} /></li>
+              <li><IndexRow size="md" title={t(`mock.route.${run.route}`)} page={`${run.right2}/${MODULE_SIZE}`} /></li>
             </ul>
           </div>
           <div>
@@ -390,6 +396,18 @@ function Results({ run, questions, results, saveFailed, onReview, onAgain }) {
               ))}
             </ul>
           </div>
+          {targets.length ? (
+            <div>
+              <h2 className="type-caption m-0 mb-2 text-muted">{t('mock.targets')}</h2>
+              <ul className="m-0 list-none divide-y divide-line border-t border-ink p-0">
+                {targets.map((skill) => (
+                  <li key={skill}>
+                    <IndexRow size="md" title={t(`satSkills.${skill}`)} page={t('diagnostic.practise')} pageTone="accent" to={skillPracticeTo(skill)} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </section>
       </div>
     </div>
@@ -420,23 +438,48 @@ function Intro({ onStart, extra, onExtra, minutes }) {
   );
 }
 
-function Pause({ timeUp, onStart, minutes }) {
+function Pause({ timeUp, onStart, minutes, pauseFailed }) {
+  const [leaving, setLeaving] = useState(false);
+  const navigate = useNavigate();
   const t = useT();
   return (
     <div className={GUTTER}>
       <div className="flex max-w-3xl flex-col gap-6 py-12 sm:py-20">
         <h1 className="type-display m-0">{t('mock.pauseTitle')}</h1>
+        {pauseFailed ? <p role="status">{t('timed.unsaved')}</p> : null}
         {timeUp ? <p role="status" className="type-body m-0 text-ink">{t('mock.timeUp', { n: 1 })}</p> : null}
         <p className="type-body m-0 max-w-[48ch] text-muted">{t('mock.pauseBody', { minutes })}</p>
-        <div>
-          <Button size="lg" onClick={onStart}>{t('mock.begin', { n: 2 })}</Button>
-        </div>
+        {leaving ? (
+          <ConfirmPanel
+            title={t('mock.leaveTitle')}
+            action={(
+              <div className="flex flex-wrap gap-3">
+                <Button variant="quiet" onClick={() => setLeaving(false)}>{t('mock.keepWorking')}</Button>
+                <Button variant="link" onClick={() => { discardDraft('sat'); navigate('/sat'); }}>{t('mock.leave')}</Button>
+              </div>
+            )}
+          >
+            {t('mock.leaveBody')}
+          </ConfirmPanel>
+        ) : (
+          <div className="flex flex-wrap gap-3">
+            <Button size="lg" onClick={onStart}>{t('mock.begin', { n: 2 })}</Button>
+            <Button variant="quiet" onClick={() => setLeaving(true)}>{t('mock.leave')}</Button>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-export default function MockPage({ loadBank = loadSAT, minutes = MODULE_MINUTES }) {
+export default function MockPage(props) {
+  const { status, user } = useAccount();
+  const t = useT();
+  if (status === 'loading') return <p role="status">{t('practice.loading')}</p>;
+  return <MockAttempt key={user?.id ?? 'guest'} owner={user?.id ?? null} {...props} />;
+}
+
+function MockAttempt({ owner, loadBank = loadSAT, minutes = MODULE_MINUTES }) {
   const { t, lang } = useLanguage();
   usePageTitle(t('mock.title'));
   const navigate = useNavigate();
@@ -455,17 +498,35 @@ export default function MockPage({ loadBank = loadSAT, minutes = MODULE_MINUTES 
   const [saveFailed, setSaveFailed] = useState(false);
   const [reviewFrom, setReviewFrom] = useState(0);
   const [extra, setExtra] = useState(false);
+  const [restored, setRestored] = useState(null);
+  const [pauseFailed, setPauseFailed] = useState(false);
   const moduleMinutes = withExtraTime(minutes, extra);
 
   useEffect(() => {
     let live = true;
     loadBank()
-      .then((raw) => { if (live) setBank(raw); })
+      .then((raw) => {
+        if (!live) return;
+        const saved = loadDraft('sat', owner, raw, MODULE_SIZE, minutes);
+        if (saved) {
+          setFirstRaw(saved.first);
+          setSecondRaw(saved.second);
+          setExtra(saved.extra);
+          setGiven(saved.completed);
+          setTimeUp(saved.timeUp);
+          setSaveFailed(saved.saveFailed);
+          setRestored(saved.active);
+          setPhase(saved.phase);
+        }
+        setBank(raw);
+      })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [loadBank, attempt]);
+  }, [loadBank, attempt, owner, minutes]);
 
   const start = () => {
+    setRestored(null);
+    setPauseFailed(false);
     setFirstRaw(pickModule(bank, 'first', { answers: loadProgress('sat').answers }));
     setSecondRaw([]);
     setGiven({});
@@ -476,12 +537,18 @@ export default function MockPage({ loadBank = loadSAT, minutes = MODULE_MINUTES 
   const handInFirst = useCallback((answers, { timeUp: late }) => {
     setGiven((g) => ({ ...g, ...answers }));
     setTimeUp(late);
-    setSaveFailed(!record(first, answers));
+    const failedSave = !record(first, answers);
+    setSaveFailed(failedSave);
     const route = routeAfter(rightIn(first, answers));
     const raw = pickModule(bank, route, { answers: loadProgress('sat').answers, exclude: first.map((q) => q.id) });
     setSecondRaw(raw);
+    setRestored(null);
+    setPauseFailed(!saveDraft({
+      scope: 'sat', owner, phase: 'pause', first: firstRaw, second: raw,
+      completed: answers, extra, timeUp: late, saveFailed: failedSave,
+    }));
     setPhase('pause');
-  }, [bank, first]);
+  }, [bank, first, firstRaw, extra, owner]);
   const handInSecond = useCallback((answers) => {
     const all = { ...given, ...answers };
     setGiven(all);
@@ -489,8 +556,9 @@ export default function MockPage({ loadBank = loadSAT, minutes = MODULE_MINUTES 
     const right1 = rightIn(first, all);
     const right2 = rightIn(second, all);
     const route = routeAfter(right1);
-    const entry = { score: estimateScore(right1, right2, route), route, right1, right2, ...(extra ? { extra: true } : {}) };
+    const entry = { score: estimateScore(right1, right2), route, right1, right2, ...(extra ? { extra: true } : {}) };
     const savedRun = saveMock(entry);
+    discardDraft('sat');
     setSaveFailed((f) => f || !saved || !savedRun);
     setRun({ ...entry, date: dayKey(new Date()) });
     setPhase('results');
@@ -521,11 +589,20 @@ export default function MockPage({ loadBank = loadSAT, minutes = MODULE_MINUTES 
     </SessionBar>
   );
 
-  if (phase === 'module1') {
-    return <ExamModule key="m1" questions={first} number={1} minutes={moduleMinutes} onHandIn={handInFirst} onLeave={() => navigate('/sat')} />;
-  }
-  if (phase === 'module2') {
-    return <ExamModule key="m2" questions={second} number={2} minutes={moduleMinutes} onHandIn={handInSecond} onLeave={() => navigate('/sat')} />;
+  if (phase === 'module1' || phase === 'module2') {
+    const isFirst = phase === 'module1';
+    return (
+      <ExamModule
+        key={phase}
+        questions={isFirst ? first : second}
+        number={isFirst ? 1 : 2}
+        minutes={moduleMinutes}
+        resume={restored}
+        draft={{ scope: 'sat', owner, phase, first: firstRaw, second: secondRaw, completed: given, extra, saveFailed }}
+        onHandIn={isFirst ? handInFirst : handInSecond}
+        onLeave={() => navigate('/sat')}
+      />
+    );
   }
   if (phase === 'review') {
     return <Review questions={questions} given={given} results={results} start={reviewFrom} onClose={() => setPhase('results')} />;
@@ -535,7 +612,7 @@ export default function MockPage({ loadBank = loadSAT, minutes = MODULE_MINUTES 
       {phase === 'intro' ? (
         <>{bar(t('mock.short'))}<Intro onStart={start} extra={extra} onExtra={setExtra} minutes={moduleMinutes} /></>
       ) : phase === 'pause' ? (
-        <>{bar(t('mock.module', { n: 2 }))}<Pause timeUp={timeUp} minutes={moduleMinutes} onStart={() => setPhase('module2')} /></>
+        <>{bar(t('mock.module', { n: 2 }))}<Pause pauseFailed={pauseFailed} timeUp={timeUp} minutes={moduleMinutes} onStart={() => setPhase('module2')} /></>
       ) : (
         <>
           {bar(t('results.title'))}
@@ -543,6 +620,7 @@ export default function MockPage({ loadBank = loadSAT, minutes = MODULE_MINUTES 
             run={run}
             questions={questions}
             results={results}
+            given={given}
             saveFailed={saveFailed}
             onReview={(i) => { setReviewFrom(i); setPhase('review'); }}
             onAgain={start}
