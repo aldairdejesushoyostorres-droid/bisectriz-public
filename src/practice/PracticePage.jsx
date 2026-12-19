@@ -12,6 +12,7 @@ import { fromOlimpiada, fromSAT, pickSession } from './question';
 import ReviewSchedule from './ReviewSchedule';
 import { loadProgress, saveProgress } from './storage';
 import { SAT_SKILLS } from '../data/satSkills';
+import { loadSAT, loadSelected } from './satCatalog';
 
 // The practice route of a path (/sat/practicar, /olimpiada/practicar, /primaria/practicar): it loads that
 // path's bank on demand (the banks are large and stay out of the home page), picks a
@@ -20,16 +21,12 @@ import { SAT_SKILLS } from '../data/satSkills';
 // The Olimpiada takes a year, topic and level, and study mode (olimpiadaFilters.js).
 export const SESSION_SIZE = 10;
 
-const loadSAT = () => import('virtual:sat-practice-catalog').then((m) => m.default);
 const loadOlimpiada = () => import('../data/olimpiada').then((m) => m.OLIMPIADA_PROBLEMS);
 const reviewModule = (q) => q.stage ? 'olympiad' : 'sat';
 
 async function loadQuestions(bank, ids) {
   const byId = new Map(bank.map((question) => [question.id, question]));
-  return Promise.all(ids.map((id) => {
-    const question = byId.get(id);
-    return question.loadQuestion ? question.loadQuestion() : question;
-  }));
+  return loadSelected(ids.map((id) => byId.get(id)));
 }
 
 function pickReviewIds(bank) {

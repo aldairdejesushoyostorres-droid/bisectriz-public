@@ -77,6 +77,17 @@ describe('diagnostic logic', () => {
 describe('diagnostic page', () => {
   beforeEach(() => localStorage.clear());
 
+  it('fetches just the selected exercise for each skill', async () => {
+    const requested = [];
+    const index = ALL_SAT_QUESTIONS.map((q) => ({
+      id: q.id, satSkill: q.satSkill, difficulty: q.difficulty,
+      loadQuestion: async () => { requested.push(q.satSkill); return q; },
+    }));
+    renderAt('/sat/diagnostico', <DiagnosticPage loadBank={async () => index} />);
+    await screen.findByRole('button', { name: 'Comprobar' });
+    expect(requested).toEqual(SAT_SKILLS.map((s) => s.id));
+  });
+
   // Two skills, both multiple choice with a hint: linear functions (key d) and
   // equivalent expressions (key c).
   const bank = [sat('ch04-02'), sat('ch08-01')];

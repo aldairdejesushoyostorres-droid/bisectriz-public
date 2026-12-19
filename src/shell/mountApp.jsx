@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { BrowserRouter } from 'react-router-dom';
+import SearchHead from './SearchHead';
 // Self-hosted fonts (no request to Google): Newsreader for headings, statements and
 // numerals; Instrument Sans for the interface. The Latin subset covers ES and EN.
 import '@fontsource/newsreader/latin-400.css';
@@ -31,6 +32,7 @@ export function mount(root) {
           <LanguageProvider>
             <AccountProvider>
               <BrowserRouter>
+                <SearchHead />
                 <AppRoutes />
               </BrowserRouter>
             </AccountProvider>
